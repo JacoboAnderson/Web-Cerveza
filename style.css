@@ -21,6 +21,15 @@ header {
   margin: 0 auto 22px auto;
 }
 
+.logo-img {
+  display: block;
+  max-width: 110px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 10px auto;
+  filter: invert(1);
+}
+
 .brand-code {
   font-family: 'Oswald', sans-serif;
   font-size: 3.4rem;
