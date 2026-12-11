@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9410 CERVEZA | Sorpresa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand-code">9410</div>
+    <div class="brand-sub">CERVEZA • USHUAIA</div>
+    <div class="double-line"></div>
+  </header>
+
+  <main>
+    <!-- Tarjeta principal: arranque random + navegación por categorías -->
+    <section id="card" class="card">
+      <div class="card-header">
+        <span id="badge" class="badge">SORPRESA</span>
+        <span id="counter" class="counter">#01</span>
+      </div>
+      <h2 id="card-title">CARGANDO...</h2>
+      <p id="card-text"></p>
+      <button id="btn-random" class="btn-primary">TIRAR OTRA SORPRESA</button>
+    </section>
+
+    <!-- Menú para elegir secciones -->
+    <nav class="menu" aria-label="Secciones">
+      <button class="menu-btn" onclick="mostrarCategoria('frase')">FRASES</button>
+      <button class="menu-btn" onclick="mostrarCategoria('juego')">MINIJUEGOS</button>
+      <button class="menu-btn" onclick="mostrarCategoria('reto')">RETOS</button>
+      <button class="menu-btn" onclick="mostrarExtra()">EXTRAS</button>
+    </nav>
+
+    <!-- Módulo interactivo: Regla rápida + Cronómetro de 10s -->
+    <section class="interactive-box">
+      <div class="interactive-top">
+        <span class="badge">INTERACTIVO</span>
+        <button id="btn-rule" class="btn-secondary" type="button">SORTEAR REGLA</button>
+      </div>
+      <p id="rule-display" class="rule-text">Tocá "SORTEAR REGLA" para activar una regla de ronda.</p>
+
+      <div class="timer-bar">
+        <span id="timer-display" class="timer-num">10.0s</span>
+        <button id="btn-timer" class="btn-secondary" type="button">INICIAR 10s</button>
+      </div>
+    </section>
+
+    <!-- Sección de extras -->
+    <section id="extras-box" class="extras hidden">
+      <h3>DATOS DE LA LATA • 9410</h3>
+      <div class="double-line-small"></div>
+      <ul>
+        <li><strong>ESTILO:</strong> American Lager • 4,5% VOL • 473 ML</li>
+        <li><strong>SERVICIO:</strong> Entre 3°C y 5°C.</li>
+        <li><strong>PLAYLIST:</strong> <a href="https://open.spotify.com" target="_blank" rel="noopener">Abrir música para la previa →</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="double-line-small"></div>
+    <p>BEBER CON MODERACIÓN. PROHIBIDA SU VENTA A MENORES DE 18 AÑOS.</p>
+    <p>USHUAIA • TIERRA DEL FUEGO • INDUSTRIA ARGENTINA</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
