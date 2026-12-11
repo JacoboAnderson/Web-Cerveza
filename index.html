@@ -11,13 +11,14 @@
 </head>
 <body>
   <header>
+    <img src="img/logo.png" alt="Logo 9410 Cerveza" class="logo-img">
     <div class="brand-code">9410</div>
     <div class="brand-sub">CERVEZA • USHUAIA</div>
     <div class="double-line"></div>
   </header>
 
   <main>
-    <!-- Tarjeta principal: arranque random + navegación por categorías -->
+    <!-- Pantalla inicial: una sola tarjeta con el recurso aleatorio -->
     <section id="card" class="card">
       <div class="card-header">
         <span id="badge" class="badge">SORPRESA</span>
@@ -25,40 +26,63 @@
       </div>
       <h2 id="card-title">CARGANDO...</h2>
       <p id="card-text"></p>
-      <button id="btn-random" class="btn-primary">TIRAR OTRA SORPRESA</button>
-    </section>
-
-    <!-- Menú para elegir secciones -->
-    <nav class="menu" aria-label="Secciones">
-      <button class="menu-btn" onclick="mostrarCategoria('frase')">FRASES</button>
-      <button class="menu-btn" onclick="mostrarCategoria('juego')">MINIJUEGOS</button>
-      <button class="menu-btn" onclick="mostrarCategoria('reto')">RETOS</button>
-      <button class="menu-btn" onclick="mostrarExtra()">EXTRAS</button>
-    </nav>
-
-    <!-- Módulo interactivo: Regla rápida + Cronómetro de 10s -->
-    <section class="interactive-box">
-      <div class="interactive-top">
-        <span class="badge">INTERACTIVO</span>
-        <button id="btn-rule" class="btn-secondary" type="button">SORTEAR REGLA</button>
-      </div>
-      <p id="rule-display" class="rule-text">Tocá "SORTEAR REGLA" para activar una regla de ronda.</p>
-
-      <div class="timer-bar">
-        <span id="timer-display" class="timer-num">10.0s</span>
-        <button id="btn-timer" class="btn-secondary" type="button">INICIAR 10s</button>
+      <div class="card-actions">
+        <button id="btn-random" class="btn-primary" type="button">TIRAR OTRA SORPRESA</button>
+        <button id="btn-more" class="btn-more" type="button" aria-expanded="false">MÁS</button>
       </div>
     </section>
 
-    <!-- Sección de extras -->
-    <section id="extras-box" class="extras hidden">
-      <h3>DATOS • 9410</h3>
-      <div class="double-line-small"></div>
-      <ul>
-        <li><strong>ESTILO:</strong> lorem ipsum</li>
-        <li><strong>SERVICIO:</strong> lorem ipsum</li>
-        <li><strong>PLAYLIST:</strong> <a href="https://open.spotify.com" target="_blank" rel="noopener">Abrir música para la previa →</a></li>
-      </ul>
+    <!-- Panel desplegable oculto al inicio -->
+    <section id="more-panel" class="more-panel hidden">
+      <div class="panel-title">ELEGIR CATEGORÍA</div>
+      <nav class="menu" aria-label="Categorías">
+        <button class="menu-btn" type="button" onclick="mostrarCategoria('frase')">FRASES</button>
+        <button class="menu-btn" type="button" onclick="mostrarCategoria('juego')">MINIJUEGOS</button>
+        <button class="menu-btn" type="button" onclick="mostrarCategoria('reto')">RETOS</button>
+        <button class="menu-btn" type="button" onclick="mostrarCategoria('otra')">OTRAS COSAS</button>
+      </nav>
+
+      <!-- Módulo interactivo -->
+      <div class="interactive-box">
+        <div class="interactive-top">
+          <span class="badge">INTERACTIVO</span>
+          <button id="btn-rule" class="btn-secondary" type="button">SORTEAR REGLA</button>
+        </div>
+        <p id="rule-display" class="rule-text">Tocá "SORTEAR REGLA" para activar una regla de ronda.</p>
+
+        <div class="timer-bar">
+          <span id="timer-display" class="timer-num">10.0s</span>
+          <button id="btn-timer" class="btn-secondary" type="button">INICIAR 10s</button>
+        </div>
+      </div>
+
+      <!-- Botón para abrir/cerrar el box de extras -->
+      <button id="btn-extras-toggle" class="btn-extras-trigger" type="button">
+        EXTRAS (CALCULADORA Y EXCUSAS)
+      </button>
+
+      <!-- Box desplegable con contenido nuevo -->
+      <div id="extras-box" class="extras hidden">
+        <h3>CALCULADORA DE PREVIA</h3>
+        <div class="double-line-small"></div>
+        <div class="calc-controls">
+          <label>
+            PERSONAS
+            <input id="calc-people" type="number" min="1" max="50" value="4">
+          </label>
+          <label>
+            HORAS
+            <input id="calc-hours" type="number" min="1" max="12" value="3">
+          </label>
+          <button id="btn-calc" class="btn-secondary" type="button">CALCULAR</button>
+        </div>
+        <p id="calc-result" class="calc-result">Estimado sugerido: 18 latas (473 ml) para la ronda.</p>
+
+        <h3 class="mt-16">GENERADOR DE EXCUSAS</h3>
+        <div class="double-line-small"></div>
+        <p id="excuse-display" class="rule-text">¿Necesitás zafar de un trago o de un compromiso?</p>
+        <button id="btn-excuse" class="btn-secondary full-w" type="button">TIRAR EXCUSA</button>
+      </div>
     </section>
   </main>
 
