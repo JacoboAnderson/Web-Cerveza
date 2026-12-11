@@ -1,99 +1,276 @@
-const contenido = [
-  // FRASES
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "PRONÓSTICO DEL FIN DEL MUNDO", texto: "En Ushuaia podés tener cuatro estaciones en una tarde, pero el estado ideal siempre es birra fría." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "CÓDIGO POSTAL", texto: "9410: donde termina la Ruta 3 y empieza la verdadera previa." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "VERDAD DE BARRA", texto: "El que trajo las latas tiene inmunidad diplomática por los próximos 20 minutos." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "CLÁSICO FUEGUINO", texto: "'Hoy nos juntamos tranqui un rato' — las últimas palabras antes de ver amanecer." },
-
-  // MINIJUEGOS
-  { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "CATEGORÍAS AL TOQUE", texto: "El que escaneó tira un tema (ej: lugares de Tierra del Fuego, bandas, autos). En ronda dicen uno sin repetir. El que duda más de 3 segundos, toma." },
-  { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "YO NUNCA (EDICIÓN SUR)", texto: "El dueño de esta lata dice un 'Yo nunca...' real. Todos los que sí lo hicieron toman un trago." },
-  { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "EL MEDUSA", texto: "Todos miran hacia abajo. A la cuenta de tres miran a alguien de la ronda. Si dos cruzan miradas, gritan y toman." },
-
-  // RETOS
-  { tipo: "reto", etiqueta: "RETO", titulo: "DUELO DE MIRADAS", texto: "Elegí a alguien de la mesa. El primero que se ríe o parpadea toma." },
-  { tipo: "reto", etiqueta: "RETO", titulo: "BRINDIS CONTRA RELOJ", texto: "Usá el reloj de 10 segundos acá abajo para armar un brindis. Si llegás a tiempo y convence, toman todos; si no, tomás vos." },
-  { tipo: "reto", etiqueta: "RETO", titulo: "CONFESIÓN O TRAGO", texto: "Contá la peor excusa que metiste para no salir o tomate media lata de una." }
-];
-
-const reglasRonda = [
-  "MANO IZQUIERDA: Por 10 minutos solo se toma con la mano izquierda.",
-  "SIN SÍ NI NO: Durante dos rondas nadie puede decir 'sí' ni 'no'. El que cae toma.",
-  "SIN APODOS: Prohibido llamar a alguien por su apodo durante una ronda.",
-  "BRINDIS FORMAL: Antes de cada trago hay que chocar y decir 'Salud' en voz alta."
-];
-
-const badgeEl = document.getElementById("badge");
-const counterEl = document.getElementById("counter");
-const titleEl = document.getElementById("card-title");
-const textEl = document.getElementById("card-text");
-const btnRandom = document.getElementById("btn-random");
-const extrasBox = document.getElementById("extras-box");
-
-const btnRule = document.getElementById("btn-rule");
-const ruleDisplay = document.getElementById("rule-display");
-const btnTimer = document.getElementById("btn-timer");
-const timerDisplay = document.getElementById("timer-display");
-
-let ultimoIndice = -1;
-let intervaloTimer = null;
-
-function renderizarItem(item, indexGlobal) {
-  extrasBox.classList.add("hidden");
-  badgeEl.textContent = item.etiqueta;
-  counterEl.textContent = `#${String(indexGlobal + 1).padStart(2, '0')}`;
-  titleEl.textContent = item.titulo;
-  textEl.textContent = item.texto;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-function mostrarAleatorio(filtroTipo = null) {
-  const pool = filtroTipo
-    ? contenido.filter(item => item.tipo === filtroTipo)
-    : contenido;
-
-  let indice;
-  do {
-    indice = Math.floor(Math.random() * pool.length);
-  } while (pool.length > 1 && contenido.indexOf(pool[indice]) === ultimoIndice);
-
-  const itemElegido = pool[indice];
-  ultimoIndice = contenido.indexOf(itemElegido);
-  renderizarItem(itemElegido, ultimoIndice);
+body {
+  background-color: #0d0d0d;
+  color: #f4f4f4;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px 18px;
+  text-align: center;
 }
 
-function mostrarCategoria(tipo) {
-  mostrarAleatorio(tipo);
+header {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto 22px auto;
 }
 
-function mostrarExtra() {
-  extrasBox.classList.toggle("hidden");
+.logo-img {
+  display: block;
+  max-width: 96px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 8px auto;
+  filter: invert(1);
 }
 
-btnRule.addEventListener("click", () => {
-  const idx = Math.floor(Math.random() * reglasRonda.length);
-  ruleDisplay.textContent = reglasRonda[idx];
-});
+.brand-code {
+  font-family: 'Oswald', sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
 
-btnTimer.addEventListener("click", () => {
-  if (intervaloTimer) {
-    clearInterval(intervaloTimer);
-    intervaloTimer = null;
-  }
-  let restante = 10.0;
-  timerDisplay.textContent = "10.0s";
-  btnTimer.textContent = "REINICIAR 10s";
+.brand-sub {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: #cccccc;
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
 
-  intervaloTimer = setInterval(() => {
-    restante = Math.max(0, restante - 0.1);
-    timerDisplay.textContent = `${restante.toFixed(1)}s`;
-    if (restante <= 0) {
-      clearInterval(intervaloTimer);
-      intervaloTimer = null;
-      timerDisplay.textContent = "¡TIEMPO!";
-      btnTimer.textContent = "INICIAR 10s";
-    }
-  }, 100);
-});
+.double-line {
+  border-top: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+  height: 9px;
+  width: 100%;
+}
 
-window.addEventListener("DOMContentLoaded", () => mostrarAleatorio());
-btnRandom.addEventListener("click", () => mostrarAleatorio());
+.double-line-small {
+  border-top: 1px solid #555;
+  border-bottom: 1px solid #555;
+  height: 4px;
+  margin: 10px 0;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.card, .more-panel, .interactive-box, .extras {
+  background: #141414;
+  border: 2px solid #ffffff;
+  padding: 20px;
+  text-align: left;
+}
+
+.more-panel, .interactive-box, .extras {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  color: #cccccc;
+}
+
+.card-header, .interactive-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  background: #ffffff;
+  color: #0d0d0d;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  letter-spacing: 1px;
+}
+
+.counter {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.9rem;
+  color: #888888;
+}
+
+#card-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+#card-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #dddddd;
+  margin-bottom: 22px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #0d0d0d;
+  border: 2px solid #ffffff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 13px 14px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.btn-primary:active {
+  background: #0d0d0d;
+  color: #ffffff;
+}
+
+.btn-more {
+  background: #0d0d0d;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 13px 18px;
+  cursor: pointer;
+}
+
+.btn-more:active, .btn-more.active {
+  background: #ffffff;
+  color: #0d0d0d;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.menu-btn, .btn-secondary, .btn-extras-trigger {
+  background: #0d0d0d;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  padding: 11px 12px;
+  cursor: pointer;
+}
+
+.menu-btn:active, .btn-secondary:active, .btn-extras-trigger:active {
+  background: #ffffff;
+  color: #0d0d0d;
+}
+
+.btn-extras-trigger {
+  width: 100%;
+  font-weight: 700;
+}
+
+.rule-text, .calc-result {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #dddddd;
+}
+
+.timer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #333;
+  padding-top: 12px;
+}
+
+.timer-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.calc-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+
+.calc-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: #cccccc;
+}
+
+.calc-controls input {
+  background: #0d0d0d;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  padding: 8px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.mt-16 {
+  margin-top: 14px;
+}
+
+.full-w {
+  width: 100%;
+}
+
+.extras h3 {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.05rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  max-width: 420px;
+  width: 100%;
+  margin: 24px auto 0 auto;
+  font-size: 0.72rem;
+  color: #888888;
+  line-height: 1.4;
+}
