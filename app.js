@@ -1,20 +1,22 @@
 const contenido = [
-  // FRASES
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "PRONÓSTICO DEL FIN DEL MUNDO", texto: "En Ushuaia podés tener cuatro estaciones en una tarde, pero el estado ideal siempre es birra fría." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "CÓDIGO POSTAL", texto: "9410: donde termina la Ruta 3 y empieza la verdadera previa." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "VERDAD DE BARRA", texto: "El que trajo las latas tiene inmunidad diplomática por los próximos 20 minutos." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "CLÁSICO FUEGUINO", texto: "'Hoy nos juntamos tranqui un rato' — las últimas palabras antes de ver amanecer." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "LEY DE LA RONDA", texto: "Si nadie sabe quién paga la próxima tanda, paga el último que miró el celular." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "TEMPERATURA AMBIENTE", texto: "Acá el frío sobra; lo único que falta es que alguien destape otra." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "PLAN ORIGINAL", texto: "Todo plan que empieza con 'pasamos a tomar una sola' termina reescribiendo la historia." },
-  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "ESQUINA DEL SUR", texto: "Más al sur no hay ruta; más al sur hay carácter." },
+  // FRASES (CON GIRO, IRONÍA Y PROFECÍAS DE NOCHE)
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "¡VALE OTRA BIRRA!", texto: "Naaa mentira, mirá si te vamos a regalar una birra. Andá a buscarla y pagala vos." },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "PRONÓSTICO DE LA NOCHE", texto: "Hoy es tu noche de suerte... o al menos de buenas anécdotas para contar después." },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "LECTURA DE LATA", texto: "Esta cerveza dice que hoy vas a terminar mandando un mensaje que mañana te va a dar vergüenza. ¡Salud!" },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "PROMESA CUMPLIDA", texto: "Ganaste una ronda gratis... en tu imaginación. La realidad dice que te toca poner plata." },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "CLÁSICO DE PREVIA", texto: "'Yo hoy tomo dos y me voy temprano' — dicho por alguien que ya está pensando en la próxima tanda." },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "CONSEJO NO SOLICITADO", texto: "Si estás dudando si mandar ese mensaje, tomá otro trago. Tampoco es que vaya a mejorar con agua." },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "VEREDICTO DEL FIN DEL MUNDO", texto: "En Ushuaia el frío avisa, pero esta birra no se hace cargo de lo que decidas después de la tercera." },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "MODO CONFIANZA", texto: "Hoy tenés carisma de sobra y criterio dudoso. Combinación peligrosa, disfrutala." },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "LEY DE LA MESA", texto: "El que dice 'yo no estoy en pedo' suele ser el primero en perder el hilo de la charla." },
+  { tipo: "frase", etiqueta: "FRASE 9410", titulo: "CIERRE DE NOCHE", texto: "A las tres de la mañana todos los planes parecen brillantes y todos los kebabs/panchos parecen necesarios." },
 
   // MINIJUEGOS
   { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "CATEGORÍAS AL TOQUE", texto: "El que escaneó tira un tema (lugares de Tierra del Fuego, bandas, autos, comidas). En ronda dicen uno sin repetir. El que duda más de 3 segundos, toma." },
   { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "YO NUNCA (EDICIÓN SUR)", texto: "El dueño de esta lata dice un 'Yo nunca...' real. Todos los que sí lo hicieron toman un trago." },
   { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "EL MEDUSA", texto: "Todos miran hacia abajo. A la cuenta de tres miran a alguien de la ronda. Si dos cruzan miradas, gritan y toman." },
   { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "CADENA DE PALABRAS", texto: "Cada uno dice una palabra conectada con la anterior (ej: Lenga -> Fuego -> Asado). Quien repita o corte la lógica, toma." },
-  { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "LA BOTELLA / LATA INVISIBLE", texto: "Pasás la ronda diciendo a quién le toca tomar el próximo trago. Si repetís a alguien ya elegido en la vuelta, tomás vos." },
+  { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "LA LATA INVISIBLE", texto: "Pasás la ronda diciendo a quién le toca tomar el próximo trago. Si repetís a alguien ya elegido en la vuelta, tomás vos." },
   { tipo: "juego", etiqueta: "MINIJUEGO", titulo: "VERDADERO O HUMO", texto: "Contá una anécdota tuya. El resto vota si es real o inventada. Los que le pifien a la mayoría, toman." },
 
   // RETOS
@@ -153,5 +155,8 @@ btnExcuse.addEventListener("click", () => {
   excuseDisplay.textContent = excusas[idx];
 });
 
-window.addEventListener("DOMContentLoaded", () => mostrarAleatorio());
+// Siempre arranca con una frase aleatoria
+window.addEventListener("DOMContentLoaded", () => mostrarAleatorio("frase"));
+
+// El botón principal sigue sorteando entre todo el contenido
 btnRandom.addEventListener("click", () => mostrarAleatorio());
