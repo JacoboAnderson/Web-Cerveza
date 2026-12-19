@@ -1,960 +1,1953 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>9410 • Cerveza Ushuaia</title>
+  <title>9410 • CERVEZA • USHUAIA</title>
+  <meta name="description" content="La previa oficial de 9410 Cerveza Ushuaia. Sin anuncios, gratis y directo al grano." />
+  <meta name="theme-color" content="#0A0A0A" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Space Grotesk + JetBrains Mono + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#0A0A0A',
+            surface: '#121212',
+            surfaceHover: '#1A1A1A',
+            borderSubtle: '#262626',
+            borderStrong: '#404040',
+            amberBeer: '#EAB308',
+            amberBeerDark: '#CA8A04',
+            alertRed: '#EF4444',
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --surface-2: #1c1c1c;
-      --ink: #f5f5f5;
-      --muted: #a3a3a3;
-      --line: rgba(255, 255, 255, 0.14);
-      --accent: #facc15;
-      --accent-ink: #0a0a0a;
-      --danger: #ef4444;
-      --ok: #22c55e;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
+    /* Ajustes base y prevención de rebote horizontal */
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
+      background-color: #0A0A0A;
+      color: #F5F5F5;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+    /* Animaciones suaves para transiciones de vista y tarjetas */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .brand strong { font-size: 20px; letter-spacing: 2px; }
-    .brand span { font-size: 11px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
-
-    .menu-btn {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 1px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .animate-view {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.72);
-    }
-    .drawer-backdrop.open { display: block; }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -320px;
-      width: min(320px, 86vw);
-      height: 100vh;
-      z-index: 70;
-      background: var(--surface);
-      border-left: 1px solid var(--line);
-      padding: 20px 16px;
-      transition: right 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-    }
-    .drawer.open { right: 0; }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 6px;
+    @keyframes pulseBorderRed {
+      0%, 100% { border-color: rgba(239, 68, 68, 0.45); }
+      50% { border-color: rgba(239, 68, 68, 0.95); }
     }
 
-    .nav-item {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .nav-item.active {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .nav-sep {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--muted);
-      margin: 10px 0 4px;
+    .emergency-pulse {
+      animation: pulseBorderRed 2.5s infinite;
     }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 18px 16px 64px;
+    /* Scrollbar minimalista */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
     }
-
-    .welcome-screen {
-      min-height: calc(100vh - 90px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 20px;
-      padding: 18px 4px;
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
     }
-    .welcome-badge {
-      display: inline-block;
-      width: fit-content;
-      background: rgba(250, 204, 21, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-    }
-    .welcome-title {
-      font-size: clamp(30px, 7vw, 44px);
-      line-height: 1.06;
-      margin: 0;
-      font-weight: 900;
-    }
-    .welcome-sub {
-      font-size: 17px;
-      line-height: 1.5;
-      color: #d4d4d4;
-      margin: 0;
-    }
-    .welcome-cta-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 16px;
-      font-size: 15px;
-      line-height: 1.45;
-    }
-    .welcome-cta-box strong { color: var(--accent); display: block; margin-bottom: 4px; }
-
-    .section { display: none; }
-    .section.active { display: block; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .tag {
-      display: inline-block;
-      background: var(--surface-2);
-      color: var(--accent);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
-    h2 { margin: 0 0 8px; font-size: 22px; }
-    h3 { margin: 0 0 8px; font-size: 17px; }
-    p { margin: 0 0 10px; color: #d4d4d4; line-height: 1.5; }
-    .muted { color: var(--muted); font-size: 13px; }
-
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .btn {
-      background: var(--ink);
-      color: var(--bg);
-      border: none;
-      border-radius: 10px;
-      padding: 11px 15px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn.accent { background: var(--accent); color: var(--accent-ink); }
-    .btn.ghost {
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-    .btn.danger { background: var(--danger); color: #fff; }
-    .btn.sm { padding: 7px 11px; font-size: 12px; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .chip {
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    .big-display {
-      text-align: center;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 14px;
-      margin: 12px 0;
-    }
-    .letter-big {
-      font-size: 64px;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .timer-big {
-      font-size: 42px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-    }
-
-    .wheel-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      margin: 12px 0;
-    }
-    .pointer {
-      width: 0;
-      height: 0;
-      border-left: 13px solid transparent;
-      border-right: 13px solid transparent;
-      border-top: 24px solid var(--accent);
-      margin-bottom: -18px;
-      z-index: 2;
-    }
-    canvas#wheelCanvas {
-      width: min(320px, 82vw);
-      height: min(320px, 82vw);
-      border-radius: 50%;
-      border: 3px solid var(--accent);
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 560px) {
-      .games-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    input, select {
-      background: var(--bg);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
-    .footer-note {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-      line-height: 1.6;
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 4px;
     }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand" onclick="goSection('welcome')">
-      <strong>9410</strong>
-      <span>CERVEZA • USHUAIA</span>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amberBeer selection:text-black">
+
+  <!-- HEADER FIJO Y LIMPIO -->
+  <header class="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- Identidad de marca -->
+      <button onclick="navigateTo('inicio')" class="text-left focus:outline-none group">
+        <div class="flex items-baseline gap-2">
+          <span class="font-display font-bold text-2xl tracking-tight text-white group-hover:text-amberBeer transition-colors">9410</span>
+          <span class="font-mono text-[11px] tracking-widest uppercase text-neutral-400">CERVEZA • USHUAIA</span>
+        </div>
+      </button>
+
+      <!-- Botón Menú Desplegable -->
+      <button 
+        id="menuToggleBtn"
+        onclick="toggleMenu()"
+        aria-expanded="false"
+        aria-controls="mainDrawer"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-lg border border-borderSubtle bg-surface hover:bg-surfaceHover active:scale-95 transition-all text-xs font-mono font-bold tracking-wider uppercase text-white"
+      >
+        <span id="menuBtnLabel">MENÚ</span>
+        <svg id="menuIconOpen" class="w-4 h-4 text-amberBeer" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-4 h-4 text-amberBeer hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
     </div>
-    <button class="menu-btn" onclick="toggleDrawer(true)">MENÚ ☰</button>
+
+    <!-- MENÚ DESPLEGABLE (DRAWER) -->
+    <nav id="mainDrawer" class="hidden border-b border-borderSubtle bg-surface/98 backdrop-blur-xl shadow-2xl">
+      <div class="max-w-lg mx-auto px-4 py-4 space-y-1.5">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-neutral-500 px-2 pb-1">
+          Elegí qué activar en la ronda
+        </div>
+
+        <button onclick="navigateTo('bienvenida')" data-nav="bienvenida" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">00. BIENVENIDA 9410</div>
+            <div class="text-xs text-neutral-400">Pausa inicial, frases y guía rápida</div>
+          </div>
+          <span class="font-mono text-xs text-amberBeer">→</span>
+        </button>
+
+        <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors bg-white/5 text-white">
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">01. INICIO & ORÁCULO 9410</div>
+            <div class="text-xs text-neutral-400">Frases del momento, regla de ronda y cronómetro</div>
+          </div>
+          <span class="font-mono text-xs text-amberBeer">→</span>
+        </button>
+
+        <button onclick="navigateTo('juegos')" data-nav="juegos" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">02. JUEGOS PARA TOMAR</div>
+            <div class="text-xs text-neutral-400">15 juegos explicados + Basta!, Quién Soy? y Ruleta</div>
+          </div>
+          <span class="font-mono text-xs text-neutral-500">→</span>
+        </button>
+
+        <button onclick="navigateTo('retos')" data-nav="retos" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">03. RETOS Y PRENDAS</div>
+            <div class="text-xs text-neutral-400">30 consignas suaves, picantes o absurdas</div>
+          </div>
+          <span class="font-mono text-xs text-neutral-500">→</span>
+        </button>
+
+        <button onclick="navigateTo('herramientas')" data-nav="herramientas" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">04. HERRAMIENTAS DE PREVIA</div>
+            <div class="text-xs text-neutral-400">Calculadora de latas, excusas, test y sorteo</div>
+          </div>
+          <span class="font-mono text-xs text-neutral-500">→</span>
+        </button>
+
+        <button onclick="navigateTo('reglacasa')" data-nav="reglacasa" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">05. REGLA DE LA CASA</div>
+            <div class="text-xs text-neutral-400">Fijá la ley oficial de esta juntada</div>
+          </div>
+          <span class="font-mono text-xs text-neutral-500">→</span>
+        </button>
+      </div>
+    </nav>
   </header>
 
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">
-      <strong>NAVEGACIÓN 9410</strong>
-      <button class="btn ghost sm" onclick="toggleDrawer(false)">✕</button>
+  <!-- BANNER PERSISTENTE SI HAY REGLA DE LA CASA FIJADA -->
+  <div id="pinnedHouseRuleBar" class="hidden bg-amberBeer/10 border-b border-amberBeer/30">
+    <div class="max-w-lg mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amberBeer text-black shrink-0">LEY DE HOY</span>
+        <p id="pinnedHouseRuleText" class="text-xs text-neutral-200 truncate font-medium"></p>
+      </div>
+      <button onclick="navigateTo('reglacasa')" class="font-mono text-[10px] uppercase text-amberBeer underline shrink-0">Editar</button>
     </div>
-    <button class="nav-item active" data-nav="welcome" onclick="goSection('welcome')">Bienvenida</button>
-    <div class="nav-sep">Núcleo de la mesa</div>
-    <button class="nav-item" data-nav="oraculo" onclick="goSection('oraculo')">Oráculo 9410</button>
-    <button class="nav-item" data-nav="juegos" onclick="goSection('juegos')">Juegos para Tomar</button>
-    <button class="nav-item" data-nav="basta" onclick="goSection('basta')">Basta! Express</button>
-    <button class="nav-item" data-nav="quiensoy" onclick="goSection('quiensoy')">¿Quién Soy?</button>
-    <button class="nav-item" data-nav="ruleta" onclick="goSection('ruleta')">Ruleta 9410</button>
-    <button class="nav-item" data-nav="retos" onclick="goSection('retos')">Retos y Prendas</button>
-    <div class="nav-sep">Utilidades & Humor</div>
-    <button class="nav-item" data-nav="herramientas" onclick="goSection('herramientas')">Herramientas</button>
-    <button class="nav-item" data-nav="emergencia" onclick="goSection('emergencia')">Botón de Emergencia</button>
-    <button class="nav-item" data-nav="reglacasa" onclick="goSection('reglacasa')">Regla de la Casa</button>
-  </aside>
+  </div>
 
-  <main class="container">
-    <!-- 1. PANTALLA DE BIENVENIDA -->
-    <section class="section active" id="sec-welcome">
-      <div class="welcome-screen">
-        <span class="welcome-badge">Bienvenida • Pausa 9410</span>
-        <h1 class="welcome-title" id="welcomeHeadline">La lata no venía con instrucciones, pero la noche sí.</h1>
-        <p class="welcome-sub" id="welcomeSub">Bienvenido al lado interactivo de 9410. Pasá, chusmeá y dejá que te resolvamos la previa.</p>
-        <div class="welcome-cta-box">
-          <strong>Tocá MENÚ y comenzá a disfrutar la experiencia 9410!</strong>
-          <span>Que se diviertan — elegí un juego, tirá una frase o probá las herramientas sin apuro.</span>
-        </div>
-        <div class="row">
-          <button class="btn accent" onclick="toggleDrawer(true)">ABRIR MENÚ ☰</button>
-          <button class="btn ghost" onclick="nextWelcome()">OTRA BIENVENIDA</button>
-          <button class="btn ghost" onclick="goSection('oraculo')">ENTRAR DIRECTO</button>
-        </div>
-      </div>
-    </section>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 py-6">
 
-    <!-- 2. ORÁCULO 9410 -->
-    <section class="section" id="sec-oraculo">
-      <div class="card">
-        <span class="tag">Oráculo 9410</span>
-        <div class="chips" id="oraculoFilters"></div>
-        <div class="big-display">
-          <div class="muted" id="oraculoMeta">FRase #1 • ARRANQUE</div>
-          <h2 id="oraculoTitle" style="margin-top:6px;">Arranque frío</h2>
-          <p id="oraculoText" style="font-size:17px; color:#fff;"></p>
+    <!-- =================================================================== -->
+    <!-- VISTA 1: INICIO / ORÁCULO 9410 + REGLA DE RONDA + CRONÓMETRO + SOS -->
+    <!-- =================================================================== -->
+    
+    <!-- =================================================================== -->
+    <!-- VISTA 0: BIENVENIDA (PAUSA INICIAL)                                 -->
+    <!-- =================================================================== -->
+    <section id="view-bienvenida" class="view-section space-y-5 animate-view">
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-6 shadow-xl space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded bg-amberBeer/15 text-amberBeer font-mono text-[11px] font-bold uppercase tracking-wider">
+            BIENVENIDA • 9410
+          </span>
+          <span id="welcomeCounter" class="font-mono text-xs text-neutral-500 font-bold">#01 / 08</span>
         </div>
-        <div class="row">
-          <button class="btn accent" onclick="drawOracle()">TIRAR OTRA</button>
-          <button class="btn ghost" onclick="shareOracle()">COMPARTIR</button>
-        </div>
-      </div>
 
-      <div class="card">
-        <span class="tag">Regla de Ronda + Cronómetro</span>
-        <p id="roundRuleText">Tocá "SORTEAR REGLA" para activar una ley temporal en la mesa.</p>
-        <div class="row">
-          <button class="btn ghost" onclick="drawRule()">SORTEAR REGLA</button>
-          <button class="btn accent" id="btnTimer10" onclick="toggleTimer('timer10', 10)">INICIAR 10.0s</button>
-          <span class="timer-big" id="timer10" style="font-size:24px; align-self:center; margin-left:auto;">10.0s</span>
-        </div>
-      </div>
-    </section>
+        <h1 id="welcomeTitle" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white leading-tight">
+          La lata no venía con instrucciones, pero la noche sí.
+        </h1>
 
-    <!-- 3. JUEGOS PARA TOMAR -->
-    <section class="section" id="sec-juegos">
-      <div class="card">
-        <span class="tag">Consignas en vivo</span>
-        <h3>Generador rápido de mesa</h3>
-        <div class="chips">
-          <button class="chip active" onclick="setPromptMode('yonunca', this)">Yo Nunca</button>
-          <button class="chip" onclick="setPromptMode('verdad', this)">Verdad o Trago</button>
-          <button class="chip" onclick="setPromptMode('cultura', this)">Cultura Chupística</button>
-        </div>
-        <div class="big-display">
-          <p id="promptOutput" style="font-size:18px; color:#fff; margin:0;">Tocá generar para arrancar la ronda.</p>
-        </div>
-        <button class="btn accent" onclick="drawPrompt()">GENERAR CONSIGNA</button>
-      </div>
+        <p id="welcomeBody" class="text-neutral-300 text-base leading-relaxed">
+          Bienvenido al lado interactivo de 9410. Pasá, chusmeá y dejá que te resolvamos la previa.
+        </p>
 
-      <div class="games-grid" id="gamesList"></div>
-    </section>
+        <div class="p-4 rounded-xl bg-bg border-l-4 border-amberBeer space-y-1">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">
+            CÓMO ARRANCAR
+          </div>
+          <p class="text-sm text-neutral-200 leading-relaxed m-0">
+            Tocá <strong class="text-white">MENÚ</strong> y comenzá a disfrutar la experiencia 9410! Que se diviertan.
+          </p>
+        </div>
 
-    <!-- 4. BASTA! EXPRESS -->
-    <section class="section" id="sec-basta">
-      <div class="card">
-        <span class="tag">Basta! Express • 15 Segundos</span>
-        <div class="big-display">
-          <div class="muted">LETRA DE LA RONDA</div>
-          <div class="letter-big" id="bastaLetter">M</div>
-          <div class="muted" style="margin-top:10px;">CATEGORÍA</div>
-          <h2 id="bastaCategory">Excusas para llegar tarde</h2>
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <button
+            onclick="toggleMenu()"
+            class="col-span-2 py-3.5 px-4 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-[0.98] text-black font-display font-bold text-sm tracking-wider uppercase transition-all"
+          >
+            TOCAR MENÚ
+          </button>
+          <button
+            onclick="nextWelcome()"
+            class="col-span-1 py-3.5 px-3 rounded-xl bg-bg hover:bg-surfaceHover active:scale-[0.98] border border-borderSubtle text-white font-mono text-xs font-bold uppercase transition-all"
+          >
+            OTRA
+          </button>
         </div>
-        <div class="row" style="align-items:center;">
-          <button class="btn accent" id="btnBastaTimer" onclick="toggleTimer('bastaTimer', 15)">INICIAR 15.0s</button>
-          <span class="timer-big" id="bastaTimer">15.0s</span>
-          <button class="btn ghost" style="margin-left:auto;" onclick="newBastaRound()">NUEVA RONDA</button>
-        </div>
-      </div>
-    </section>
 
-    <!-- 5. ¿QUIÉN SOY? -->
-    <section class="section" id="sec-quiensoy">
-      <div class="card">
-        <span class="tag">¿Quién Soy?</span>
-        <p>Mostrale la palabra solo al que adivina. El resto pregunta por sí o por no.</p>
-        <div class="big-display">
-          <div class="tag" id="whoCategory">COMIDA FUEGUINA</div>
-          <div id="whoWord" style="font-size:32px; font-weight:900; margin:10px 0;">• • • • •</div>
-        </div>
-        <div class="row">
-          <button class="btn accent" id="btnRevealWho" onclick="toggleRevealWho()">MOSTRAR PALABRA</button>
-          <button class="btn ghost" onclick="nextWhoWord()">SIGUIENTE PALABRA</button>
-        </div>
-        <div class="row" style="align-items:center; margin-top:14px;">
-          <span class="muted">PREGUNTAS: <strong id="whoCount">0</strong> / 20</span>
-          <button class="btn ghost sm" onclick="addWhoCount(1)">+1</button>
-          <button class="btn ghost sm" onclick="resetWhoCount()">RESET</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. RULETA 9410 -->
-    <section class="section" id="sec-ruleta">
-      <div class="card">
-        <span class="tag">Ruleta 9410</span>
-        <div class="wheel-wrap">
-          <div class="pointer"></div>
-          <canvas id="wheelCanvas" width="400" height="400"></canvas>
-        </div>
-        <div class="row" style="justify-content:center;">
-          <button class="btn accent" id="btnSpinWheel" onclick="spinWheel()">GIRAR RULETA</button>
-        </div>
-        <div class="big-display">
-          <div class="muted">RESULTADO DE LA MESA</div>
-          <h3 id="wheelResult" style="margin-top:6px;">Tocá girar para ver qué decide el faro.</h3>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. RETOS Y PRENDAS -->
-    <section class="section" id="sec-retos">
-      <div class="card">
-        <span class="tag">Retos y Prendas</span>
-        <div class="chips" id="retoChips">
-          <button class="chip active" onclick="setRetoLevel('suave', this)">Suaves</button>
-          <button class="chip" onclick="setRetoLevel('picante', this)">Picantes</button>
-          <button class="chip" onclick="setRetoLevel('absurdo', this)">Absurdos</button>
-        </div>
-        <div class="big-display">
-          <div class="muted" id="retoCounter">RETO #1</div>
-          <p id="retoText" style="font-size:18px; color:#fff; margin-top:8px;"></p>
-        </div>
-        <button class="btn accent" onclick="drawReto()">SACAR RETO</button>
-      </div>
-    </section>
-
-    <!-- 8. HERRAMIENTAS -->
-    <section class="section" id="sec-herramientas">
-      <div class="card">
-        <span class="tag">Calculadora de previa</span>
-        <div class="row">
-          <input type="number" id="calcPeople" value="4" min="1" max="50" style="width:110px;" />
-          <input type="number" id="calcHours" value="3" min="1" max="24" style="width:110px;" />
-          <button class="btn accent" onclick="calcPrevia()">CALCULAR</button>
-        </div>
-        <p id="calcResult" style="margin-top:12px;">Estimado sugerido: 18 latas (473 ml) para la ronda.</p>
-      </div>
-
-      <div class="card">
-        <span class="tag">Generador de excusas</span>
-        <p id="excuseText">¿Necesitás zafar de un trago o de un compromiso?</p>
-        <div class="row">
-          <button class="btn accent" onclick="drawExcuse()">TIRAR EXCUSA</button>
-          <button class="btn ghost" onclick="copyText(document.getElementById('excuseText').textContent)">COPIAR</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="tag">Detector "¿Estoy para seguir?"</span>
-        <p id="checkQuestion">Paso 1/3: Decí en voz alta "tres tristes tigres" sin frenar.</p>
-        <div class="row">
-          <button class="btn ghost" onclick="answerCheck('bien')">Salió limpio</button>
-          <button class="btn ghost" onclick="answerCheck('maso')">Más o menos</button>
-          <button class="btn ghost" onclick="answerCheck('agua')">Paso agua</button>
-        </div>
-        <p id="checkVerdict" class="muted" style="margin-top:10px;"></p>
-      </div>
-
-      <div class="card">
-        <span class="tag">Sorteador de responsable</span>
-        <div class="row">
-          <input type="text" id="victimInput" placeholder="Nombre (ej. Lucas)" />
-          <button class="btn ghost" onclick="addVictim()">AGREGAR</button>
-          <button class="btn accent" onclick="pickVictim()">SORTEAR</button>
-        </div>
-        <p id="victimList" class="muted" style="margin-top:10px;"></p>
-        <h3 id="victimPicked"></h3>
-      </div>
-    </section>
-
-    <!-- 9. BOTÓN DE EMERGENCIA -->
-    <section class="section" id="sec-emergencia">
-      <div class="card" style="text-align:center;">
-        <span class="tag">Protocolo crítico</span>
-        <h2>En caso de emergencia</h2>
-        <button class="btn danger" style="padding:18px 24px; font-size:16px; margin:10px 0;" onclick="triggerEmergency()">
-          TOCAR EN CASO DE EMERGENCIA
+        <button
+          onclick="navigateTo('inicio')"
+          class="w-full py-2.5 rounded-xl bg-transparent hover:bg-white/5 border border-borderSubtle font-mono text-xs uppercase tracking-wider text-neutral-400 hover:text-white transition-all"
+        >
+          Ir directo al Oráculo 9410 →
         </button>
-        <div class="big-display">
-          <p id="emergencyReply" style="font-size:18px; color:#fff; margin:0;">Ahora no, en caso de emergencia!</p>
+      </div>
+    </section>
+
+    <section id="view-inicio" class="view-section hidden space-y-6 animate-view">
+      
+      <!-- Filtro rápido por momento de la noche -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+        <button onclick="setQuoteFilter('todas')" data-qfilter="todas" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-white text-black transition-all shrink-0">Todas (48)</button>
+        <button onclick="setQuoteFilter('Arranque')" data-qfilter="Arranque" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Arranque</button>
+        <button onclick="setQuoteFilter('Mitad de noche')" data-qfilter="Mitad de noche" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Mitad de noche</button>
+        <button onclick="setQuoteFilter('Cierre')" data-qfilter="Cierre" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Cierre</button>
+        <button onclick="setQuoteFilter('Patagonia')" data-qfilter="Patagonia" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Modo Ushuaia</button>
+      </div>
+
+      <!-- TARJETA PROTAGONISTA: ORÁCULO 9410 (Sin cajas anidadas) -->
+      <article class="bg-surface border border-borderSubtle rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <!-- Detalle sutil superior -->
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded bg-white text-black font-mono text-[11px] font-extrabold tracking-wider uppercase">
+              ORÁCULO 9410
+            </span>
+            <span id="quoteCategoryTag" class="px-2.5 py-1 rounded bg-amberBeer/15 text-amberBeer font-mono text-[11px] font-bold uppercase tracking-wider">
+              CIERRE
+            </span>
+          </div>
+          <span id="quoteNumber" class="font-mono text-xs text-neutral-500 font-bold">#10</span>
+        </div>
+
+        <h1 id="quoteTitle" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white uppercase leading-tight mb-3">
+          CIERRE DE NOCHE
+        </h1>
+
+        <p id="quoteBody" class="text-neutral-300 text-base sm:text-lg leading-relaxed mb-7 min-h-[4.5rem]">
+          A las tres de la mañana todos los planes parecen brillantes y todos los panchos o kebabs parecen una necesidad vital.
+        </p>
+
+        <!-- Botonera principal -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button 
+            onclick="nextQuote()" 
+            class="col-span-2 py-3.5 px-4 rounded-xl bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-bold text-sm tracking-wider uppercase transition-all shadow-sm"
+          >
+            TIRAR OTRA
+          </button>
+          <button 
+            onclick="shareCurrentQuote()" 
+            class="col-span-1 py-3.5 px-3 rounded-xl bg-bg hover:bg-surfaceHover active:scale-[0.98] border border-borderSubtle text-white font-mono font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-1.5"
+          >
+            <span>ENVIAR</span>
+            <svg class="w-3.5 h-3.5 text-amberBeer" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- BLOQUE INTEGRADO: REGLA DE RONDA + CRONÓMETRO 10s -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberBeer">● REGLA DE RONDA</span>
+          <button 
+            onclick="drawRoundRule()" 
+            class="px-3 py-1.5 rounded-lg bg-bg hover:bg-surfaceHover active:scale-95 border border-borderSubtle font-mono text-xs font-bold uppercase tracking-wider text-white transition-all"
+          >
+            SORTEAR REGLA
+          </button>
+        </div>
+
+        <p id="roundRuleText" class="text-sm sm:text-base text-neutral-200 leading-relaxed">
+          Tocá <span class="text-white font-semibold">"SORTEAR REGLA"</span> para activar una ley temporal en la mesa.
+        </p>
+
+        <!-- Separador sutil -->
+        <div class="border-t border-borderSubtle pt-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">CRONÓMETRO RÁPIDO</div>
+            <div id="timerDisplay" class="font-mono text-3xl font-extrabold tracking-tight text-white">10.0s</div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button 
+              id="timerResetBtn"
+              onclick="resetTimer()" 
+              class="hidden px-3 py-2.5 rounded-xl bg-bg border border-borderSubtle font-mono text-xs text-neutral-400 hover:text-white uppercase"
+            >
+              Reset
+            </button>
+            <button 
+              id="timerStartBtn"
+              onclick="toggleTimer()" 
+              class="px-5 py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-95 text-black font-mono text-xs font-extrabold uppercase tracking-wider transition-all"
+            >
+              INICIAR 10s
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCESOS RÁPIDOS DISCRETOS A LAS OTRAS SECCIONES -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button onclick="navigateTo('juegos')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
+          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">15 JUEGOS</div>
+          <div class="font-display font-bold text-sm text-white">Para tomar</div>
+        </button>
+        <button onclick="navigateTo('retos')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
+          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">30 CARTAS</div>
+          <div class="font-display font-bold text-sm text-white">Retos</div>
+        </button>
+        <button onclick="navigateTo('herramientas')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
+          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">4 UTILS</div>
+          <div class="font-display font-bold text-sm text-white">Previa</div>
+        </button>
+      </div>
+
+      <!-- BOTÓN DE EMERGENCIA CON HUMOR -->
+      <div class="pt-1">
+        <button 
+          onclick="triggerEmergency()" 
+          class="w-full py-3.5 px-4 rounded-xl bg-alertRed/10 hover:bg-alertRed/20 active:scale-[0.99] border border-alertRed/50 emergency-pulse text-alertRed font-mono text-xs font-bold tracking-widest uppercase transition-all flex items-center justify-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-alertRed animate-ping"></span>
+          <span>EN CASO DE EMERGENCIA TOCAR AQUÍ</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 2: JUEGOS PARA TOMAR (15 JUEGOS + GENERADORES EN VIVO)        -->
+    <!-- =================================================================== -->
+    <section id="view-juegos" class="view-section hidden space-y-5 animate-view">
+      <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">GUÍA DE MESA 9410</span>
+          <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Juegos para Tomar</h2>
+        </div>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+      </div>
+
+      <!-- Filtro por cantidad de jugadores -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button onclick="filterGames('todos')" data-gfilter="todos" class="gfilter-btn px-3 py-1.5 rounded-lg bg-white text-black font-mono text-xs font-bold uppercase shrink-0">Todos (15)</button>
+        <button onclick="filterGames('pareja')" data-gfilter="pareja" class="gfilter-btn px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs uppercase shrink-0">De a 2+</button>
+        <button onclick="filterGames('grupo')" data-gfilter="grupo" class="gfilter-btn px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs uppercase shrink-0">Grupo (4+)</button>
+        <button onclick="filterGames('sin-elementos')" data-gfilter="sin-elementos" class="gfilter-btn px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs uppercase shrink-0">Sin cartas/dados</button>
+      </div>
+
+      <!-- Generadores Rápidos para Juegos en Vivo -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-4 space-y-3">
+        <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">
+          ASISTENTE EN VIVO (SIN PENSAR CONSIGNAS)
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="generateGamePrompt('yonunca')" class="py-2.5 px-2 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle font-mono text-[11px] font-bold text-white uppercase transition-all">
+            Yo Nunca
+          </button>
+          <button onclick="generateGamePrompt('verdad')" class="py-2.5 px-2 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle font-mono text-[11px] font-bold text-white uppercase transition-all">
+            Verdad/Trago
+          </button>
+          <button onclick="generateGamePrompt('cultura')" class="py-2.5 px-2 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle font-mono text-[11px] font-bold text-white uppercase transition-all">
+            Categoría
+          </button>
+        </div>
+        <div id="livePromptBox" class="hidden pt-2 border-t border-borderSubtle">
+          <div id="livePromptTag" class="font-mono text-[10px] uppercase text-amberBeer mb-1">YO NUNCA</div>
+          <p id="livePromptText" class="text-sm text-white font-medium leading-relaxed"></p>
+        </div>
+      </div>
+
+      
+      <!-- BASTA! EXPRESS (DEL VIDEO) -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">NUEVO • BASTA! EXPRESS</span>
+          <span id="bastaTimerDisplay" class="font-mono text-sm font-extrabold text-white">15.0s</span>
+        </div>
+        <div class="grid grid-cols-3 gap-3 items-center bg-bg border border-borderSubtle rounded-xl p-4">
+          <div class="text-center border-r border-borderSubtle pr-2">
+            <div class="font-mono text-[10px] uppercase text-neutral-500">LETRA</div>
+            <div id="bastaLetter" class="font-display font-bold text-4xl text-amberBeer">M</div>
+          </div>
+          <div class="col-span-2">
+            <div class="font-mono text-[10px] uppercase text-neutral-500">CATEGORÍA</div>
+            <div id="bastaCategory" class="font-display font-bold text-base text-white">Excusas para llegar tarde</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="newBastaRound()" class="py-3 rounded-xl bg-white hover:bg-neutral-200 text-black font-display font-bold text-xs uppercase tracking-wider">NUEVA LETRA</button>
+          <button id="bastaTimerBtn" onclick="toggleBastaTimer()" class="py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-mono text-xs font-extrabold uppercase tracking-wider">INICIAR 15s</button>
+        </div>
+      </div>
+
+      <!-- ¿QUIÉN SOY? (DEL VIDEO) -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">NUEVO • ¿QUIÉN SOY?</span>
+          <span class="font-mono text-xs text-neutral-400">PREGUNTAS: <strong id="whoCount" class="text-white">0</strong>/20</span>
+        </div>
+        <div class="bg-bg border border-borderSubtle rounded-xl p-4 text-center space-y-1">
+          <div id="whoCat" class="font-mono text-[10px] uppercase text-amberBeer">COMIDA FUEGUINA</div>
+          <div id="whoWord" class="font-display font-bold text-2xl text-white">• • • • •</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="whoRevealBtn" onclick="toggleWhoReveal()" class="py-3 rounded-xl bg-white hover:bg-neutral-200 text-black font-display font-bold text-xs uppercase tracking-wider">MOSTRAR PALABRA</button>
+          <button onclick="nextWhoWord()" class="py-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-white font-mono text-xs font-bold uppercase tracking-wider">SIGUIENTE</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="stepWhoCount(1)" class="px-3 py-1.5 rounded-lg bg-bg border border-borderSubtle font-mono text-xs text-white">+1 Pregunta</button>
+          <button onclick="stepWhoCount(-1)" class="px-3 py-1.5 rounded-lg bg-bg border border-borderSubtle font-mono text-xs text-neutral-400">-1</button>
+          <button onclick="resetWhoCount()" class="ml-auto px-3 py-1.5 rounded-lg bg-bg border border-borderSubtle font-mono text-xs text-neutral-400">Reset</button>
+        </div>
+      </div>
+
+      <!-- RULETA 9410 (DEL VIDEO) -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">NUEVO • RULETA 9410</span>
+          <span class="font-mono text-[10px] uppercase text-neutral-500">AZAR DE MESA</span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amberBeer -mb-3 z-10"></div>
+          <canvas id="ruletaCanvas" width="320" height="320" class="w-64 h-64 rounded-full border-2 border-amberBeer"></canvas>
+        </div>
+        <button id="ruletaSpinBtn" onclick="spinRuleta()" class="w-full py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider">GIRAR RULETA</button>
+        <div id="ruletaResult" class="bg-bg border border-borderSubtle rounded-xl p-3 text-center font-display font-bold text-base text-white">
+          Tocá girar para ver qué decide el faro.
+        </div>
+      </div>
+
+      <!-- Contenedor de Acordeón de 12 Juegos -->
+      <div id="gamesListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 3: RETOS Y PRENDAS (30 CONSIGNAS POR INTENSIDAD)              -->
+    <!-- =================================================================== -->
+    <section id="view-retos" class="view-section hidden space-y-5 animate-view">
+      <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">30 PRENDAS LISTAS</span>
+          <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Retos y Prendas</h2>
+        </div>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+      </div>
+
+      <!-- Selector de Intensidad -->
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="setDareIntensity('Suave')" data-dintensity="Suave" class="dintensity-btn py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase transition-all">
+          Suave
+        </button>
+        <button onclick="setDareIntensity('Picante')" data-dintensity="Picante" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all">
+          Picante
+        </button>
+        <button onclick="setDareIntensity('Absurdo')" data-dintensity="Absurdo" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all">
+          Absurdo
+        </button>
+      </div>
+
+      <!-- Carta de Reto -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <span id="dareBadge" class="px-2.5 py-1 rounded bg-amberBeer/15 text-amberBeer font-mono text-xs font-bold uppercase">
+            NIVEL: SUAVE
+          </span>
+          <span id="dareCounter" class="font-mono text-xs text-neutral-500">#01 / 10</span>
+        </div>
+
+        <p id="dareText" class="text-lg sm:text-xl font-medium text-white leading-relaxed min-h-[5rem]">
+          Mostrá la última foto de tu galería sin explicar el contexto, o tomá dos tragos largos.
+        </p>
+
+        <div class="bg-bg/80 rounded-xl p-3.5 border border-borderSubtle">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-1">PENALIDAD SI ARRUGÁS</span>
+          <span id="darePenalty" class="font-mono text-xs text-amberBeer font-bold">2 tragos de tu 9410 + elegís al próximo.</span>
+        </div>
+
+        <button 
+          onclick="nextDare()" 
+          class="w-full py-3.5 rounded-xl bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-bold text-sm uppercase tracking-wider transition-all"
+        >
+          SACAR OTRO RETO
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 4: HERRAMIENTAS DE PREVIA (4 UTILIDADES CON HUMOR)            -->
+    <!-- =================================================================== -->
+    <section id="view-herramientas" class="view-section hidden space-y-5 animate-view">
+      <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">UTILIDADES CON HUMOR</span>
+          <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Herramientas</h2>
+        </div>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+      </div>
+
+      <!-- Pestañas internas de herramientas -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button onclick="switchTool('calc')" data-toolbtn="calc" class="tool-btn py-2.5 px-2 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase">Calculadora</button>
+        <button onclick="switchTool('excusas')" data-toolbtn="excusas" class="tool-btn py-2.5 px-2 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase">Excusas</button>
+        <button onclick="switchTool('test')" data-toolbtn="test" class="tool-btn py-2.5 px-2 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase">¿Estoy bien?</button>
+        <button onclick="switchTool('victima')" data-toolbtn="victima" class="tool-btn py-2.5 px-2 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase">Sorteador</button>
+      </div>
+
+      <!-- HERRAMIENTA 1: CALCULADORA DE PREVIA 9410 -->
+      <div id="tool-calc" class="tool-panel bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white uppercase">Calculadora de Previa 9410</h3>
+          <p class="text-xs text-neutral-400">Calculá el stock exacto en latas de 473 ml para no quedarte corto a mitad de noche.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1.5">Personas</label>
+            <input id="calcPeople" type="number" min="1" max="100" value="4" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white font-mono text-base focus:border-amberBeer focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1.5">Horas</label>
+            <input id="calcHours" type="number" min="1" max="24" value="3" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white font-mono text-base focus:border-amberBeer focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1.5">Ritmo de la mesa</label>
+          <select id="calcPace" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white font-mono text-xs uppercase focus:border-amberBeer focus:outline-none">
+            <option value="1.1">Tranqui (charla y picada)</option>
+            <option value="1.5" selected>Normal (previa estándar)</option>
+            <option value="2.1">Sed Patagónica (viernes post-semana larga)</option>
+          </select>
+        </div>
+
+        <button onclick="calculatePrevia()" class="w-full py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider transition-all">
+          CALCULAR STOCK
+        </button>
+
+        <div id="calcResultBox" class="pt-3 border-t border-borderSubtle space-y-2">
+          <div class="flex items-baseline justify-between">
+            <span class="font-mono text-xs text-neutral-400 uppercase">Sugerido:</span>
+            <span id="calcCansOutput" class="font-display font-bold text-2xl text-white">18 latas (473 ml)</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-mono text-neutral-400">
+            <span id="calcLitersOutput">8.5 litros totales</span>
+            <span id="calcIceOutput">Hielo: 1 bolsa de 4 kg</span>
+          </div>
+          <p id="calcHumorDiagnosis" class="text-xs text-amberBeer italic pt-1">
+            Diagnóstico: Stock equilibrado. Alcanza para arreglar el país dos veces y pedir comida sin apuro.
+          </p>
+        </div>
+      </div>
+
+      <!-- HERRAMIENTA 2: GENERADOR DE EXCUSAS EXPRESS -->
+      <div id="tool-excusas" class="tool-panel hidden bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white uppercase">Generador de Excusas Express</h3>
+          <p class="text-xs text-neutral-400">Para salir elegante de cualquier situación comprometida.</p>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1.5">¿De qué necesitás zafar?</label>
+          <select id="excuseSituation" onchange="generateExcuse()" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white font-mono text-xs uppercase focus:border-amberBeer focus:outline-none">
+            <option value="irse">Irme temprano sin quedar como ortiva</option>
+            <option value="trago">Zafar de un trago o prenda</option>
+            <option value="tarde">Justificar por qué llegué tarde</option>
+            <option value="manana">Mandar al grupo mañana al mediodía</option>
+          </select>
+        </div>
+
+        <div class="bg-bg border border-borderSubtle rounded-xl p-4 min-h-[5.5rem] flex items-center">
+          <p id="excuseOutput" class="text-sm sm:text-base text-white leading-relaxed">
+            "Me acaba de escribir mi viejo que se quedó sin batería en la puerta y tiene las llaves adentro. Me voy volando."
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="generateExcuse()" class="py-3 rounded-xl bg-white hover:bg-neutral-200 text-black font-display font-bold text-xs uppercase tracking-wider">
+            OTRA EXCUSA
+          </button>
+          <button onclick="copyExcuse()" class="py-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-white font-mono font-bold text-xs uppercase tracking-wider">
+            COPIAR TEXTO
+          </button>
+        </div>
+      </div>
+
+      <!-- HERRAMIENTA 3: TEST "¿ESTOY PARA SEGUIR?" -->
+      <div id="tool-test" class="tool-panel hidden bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white uppercase">Test: "¿Estoy para seguir?"</h3>
+          <p class="text-xs text-neutral-400">3 pruebas rápidas de coordinación, lectura y criterio.</p>
+        </div>
+
+        <div id="sobrietyTestContainer" class="space-y-4">
+          <!-- Paso 1 -->
+          <div id="testStep1" class="space-y-3">
+            <div class="font-mono text-xs text-amberBeer uppercase">PRUEBA 1/3 • REFLEJOS</div>
+            <p class="text-sm text-neutral-200">Tocá el botón <span class="text-white font-bold">VERDE</span> apenas cambie de color (o probá tu velocidad de reacción):</p>
+            <button id="reflexBtn" onclick="handleReflexClick()" class="w-full py-6 rounded-xl bg-neutral-800 border border-borderSubtle font-mono text-sm font-bold uppercase text-white transition-all">
+              TOCAR PARA INICIAR REFLEJOS
+            </button>
+          </div>
+
+          <!-- Paso 2 -->
+          <div id="testStep2" class="hidden space-y-3">
+            <div class="font-mono text-xs text-amberBeer uppercase">PRUEBA 2/3 • DICCIÓN EN VOZ ALTA</div>
+            <p class="text-xs text-neutral-400">Leé esto en voz alta frente a la mesa sin trabarte:</p>
+            <div class="p-4 rounded-xl bg-bg border border-borderSubtle font-display font-bold text-base text-white text-center">
+              "El cielo de Ushuaia está enladrillado, ¿quién lo desenladrillará?"
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="finishStep2(true)" class="py-3 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase">Lo dije impecable</button>
+              <button onclick="finishStep2(false)" class="py-3 rounded-xl bg-bg border border-borderSubtle text-neutral-300 font-mono text-xs uppercase">Me trabé un poco</button>
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div id="testStep3" class="hidden space-y-3">
+            <div class="font-mono text-xs text-amberBeer uppercase">PRUEBA 3/3 • CRITERIO NOCTURNO</div>
+            <p class="text-sm text-white font-medium">Son las 3:45 AM. ¿Qué te parece mejor idea ahora mismo?</p>
+            <div class="space-y-2">
+              <button onclick="finishTest(1)" class="w-full p-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-left text-xs text-neutral-200">A) Tomar un vaso de agua y pedir algo de comer.</button>
+              <button onclick="finishTest(2)" class="w-full p-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-left text-xs text-neutral-200">B) Mandarle un audio de 4 minutos a mi ex.</button>
+              <button onclick="finishTest(3)" class="w-full p-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-left text-xs text-neutral-200">C) Organizar un viaje a Tolhuin mañana a las 7 AM.</button>
+            </div>
+          </div>
+
+          <!-- Resultado Final -->
+          <div id="testResultBox" class="hidden space-y-3 bg-bg p-4 rounded-xl border border-borderSubtle">
+            <div id="testVerdictTitle" class="font-display font-bold text-lg text-amberBeer uppercase">VEREDICTO</div>
+            <p id="testVerdictBody" class="text-sm text-neutral-200 leading-relaxed"></p>
+            <p class="text-[11px] font-mono text-neutral-500 pt-1 border-t border-borderSubtle">
+              Recordatorio 9410: Si tomaste, no manejes. Agua entre birras siempre suma.
+            </p>
+            <button onclick="resetSobrietyTest()" class="w-full py-2.5 rounded-lg bg-surface border border-borderSubtle font-mono text-xs uppercase text-white">
+              REPETIR TEST
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERRAMIENTA 4: SORTEADOR DE VÍCTIMA / REPARTIDOR DE CULPAS -->
+      <div id="tool-victima" class="tool-panel hidden bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white uppercase">Repartidor de Culpas</h3>
+          <p class="text-xs text-neutral-400">Cargá los nombres de la mesa y dejá que 9410 decida quién se hace cargo.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="playerNameInput" type="text" placeholder="Nombre (ej. Lucas)" onkeydown="if(event.key==='Enter') addPlayer()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white text-sm focus:border-amberBeer focus:outline-none" />
+          <button onclick="addPlayer()" class="px-4 py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase">Sumar</button>
+        </div>
+
+        <div id="playersChips" class="flex flex-wrap gap-1.5 min-h-[2rem]"></div>
+
+        <div>
+          <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1.5">¿Para qué sorteamos?</label>
+          <select id="dutySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white font-mono text-xs uppercase focus:border-amberBeer focus:outline-none">
+            <option value="abrir la próxima ronda de 9410">Abrir / servir la próxima ronda</option>
+            <option value="poner el próximo tema en el parlante">Elegir el próximo tema</option>
+            <option value="hacerse cargo de pedir la comida">Pedir la comida / juntar la plata</option>
+            <option value="ir a buscar hielo o vasos">Ir a buscar hielo o vasos</option>
+            <option value="tomar un trago de honor ahora mismo">Tomar un trago de honor ahora</option>
+          </select>
+        </div>
+
+        <button onclick="spinVictim()" class="w-full py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider">
+          SORTEAR RESPONSABLE
+        </button>
+
+        <div id="victimResultBox" class="hidden bg-bg border border-amberBeer/40 rounded-xl p-4 text-center space-y-1">
+          <div class="font-mono text-[10px] uppercase text-amberBeer">EL ORÁCULO SEÑALA A</div>
+          <div id="victimWinnerName" class="font-display font-bold text-2xl text-white uppercase">LUCAS</div>
+          <p id="victimDutyText" class="text-xs text-neutral-300"></p>
         </div>
       </div>
     </section>
 
-    <!-- 10. REGLA DE LA CASA -->
-    <section class="section" id="sec-reglacasa">
-      <div class="card">
-        <span class="tag">Ley local</span>
-        <h2>Regla de la casa</h2>
-        <div class="row">
-          <input type="text" id="houseRuleInput" placeholder="Ej. Prohibido decir 'literal'" style="flex:1; min-width:200px;" />
-          <button class="btn accent" onclick="saveHouseRule()">GUARDAR</button>
+    <!-- =================================================================== -->
+    <!-- VISTA 5: REGLA DE LA CASA (PERSISTENTE EN LOCALSTORAGE)             -->
+    <!-- =================================================================== -->
+    <section id="view-reglacasa" class="view-section hidden space-y-5 animate-view">
+      <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">LEY PERSONALIZADA</span>
+          <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Regla de la Casa</h2>
         </div>
-        <div class="big-display">
-          <p id="houseRuleDisplay" style="font-size:18px; color:var(--accent); margin:0;">Sin regla activa todavía.</p>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+      </div>
+
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <p class="text-sm text-neutral-300 leading-relaxed">
+          Escribí una regla inventada por el grupo para esta noche. Va a quedar fijada arriba en toda la app para que nadie se haga el distraído.
+        </p>
+
+        <textarea 
+          id="houseRuleInput" 
+          rows="3" 
+          maxlength="140"
+          placeholder="Ej: Prohibido mirar el celular mientras alguien habla. El que lo toca paga la próxima ronda."
+          class="w-full p-3.5 rounded-xl bg-bg border border-borderSubtle text-white text-sm focus:border-amberBeer focus:outline-none resize-none"
+        ></textarea>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="saveHouseRule()" class="py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-xs uppercase tracking-wider">
+            FIJAR REGLA
+          </button>
+          <button onclick="clearHouseRule()" class="py-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-neutral-400 hover:text-white font-mono text-xs uppercase tracking-wider">
+            BORRAR REGLA
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-borderSubtle">
+          <div class="font-mono text-[10px] uppercase text-neutral-500 mb-2">IDEAS RÁPIDAS PARA COPIAR</div>
+          <div class="space-y-1.5">
+            <button onclick="applyPresetHouseRule('Prohibido decir la palabra literal o tipo. El que la dice toma un trago.')" class="w-full text-left p-2.5 rounded-lg bg-bg hover:bg-surfaceHover text-xs text-neutral-300 transition-colors">
+              + Prohibido decir "literal" o "tipo".
+            </button>
+            <button onclick="applyPresetHouseRule('Cada vez que suena un tema viejo, todos brindan antes de cantar el estribillo.')" class="w-full text-left p-2.5 rounded-lg bg-bg hover:bg-surfaceHover text-xs text-neutral-300 transition-colors">
+              + Brindis obligatorio en cada clásico musical.
+            </button>
+            <button onclick="applyPresetHouseRule('Nadie puede nombrar a su ex ni al trabajo después de las 12.')" class="w-full text-left p-2.5 rounded-lg bg-bg hover:bg-surfaceHover text-xs text-neutral-300 transition-colors">
+              + Veda total de hablar del trabajo o de ex parejas.
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <footer class="footer-note">
-      BEBER CON MODERACIÓN. PROHIBIDA SU VENTA A MENORES DE 18 AÑOS.<br />
-      USHUAIA • TIERRA DEL FUEGO • INDUSTRIA ARGENTINA
-    </footer>
   </main>
 
+  <!-- MODAL DE EMERGENCIA (RESPUESTAS IRÓNICAS SIN GROSERÍAS) -->
+  <div id="emergencyModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface border border-alertRed/60 rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-2xl animate-view">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded bg-alertRed text-white font-mono text-[11px] font-bold uppercase tracking-wider">
+          PROTOCOLO 9410 • SOS
+        </span>
+        <button onclick="closeEmergency()" class="text-neutral-400 hover:text-white font-mono text-sm">✕</button>
+      </div>
+
+      <p id="emergencyMessageText" class="font-display font-bold text-xl text-white leading-snug">
+        Ahora no, el botón dice claramente "en caso de emergencia".
+      </p>
+
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="nextEmergencyMessage()" class="flex-1 py-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-white font-mono text-xs font-bold uppercase">
+          INSISTIR
+        </button>
+        <button onclick="closeEmergency()" class="flex-1 py-3 rounded-xl bg-white text-black font-display font-bold text-xs uppercase">
+          ENTENDIDO
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN (REEMPLAZA ALERT) -->
+  <div id="toastNotification" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-white text-black font-mono text-xs font-bold shadow-xl">
+    Copiado al portapapeles
+  </div>
+
+  <!-- FOOTER LEGAL LIMPIO -->
+  <footer class="border-t border-borderSubtle py-5 px-4 mt-8">
+    <div class="max-w-lg mx-auto text-center space-y-1">
+      <p class="font-mono text-[10px] tracking-wider uppercase text-neutral-500">
+        BEBER CON MODERACIÓN. PROHIBIDA SU VENTA A MENORES DE 18 AÑOS.
+      </p>
+      <p class="font-mono text-[10px] tracking-widest uppercase text-neutral-600">
+        USHUAIA • TIERRA DEL FUEGO • INDUSTRIA ARGENTINA
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BASE DE DATOS COMPLETA Y LÓGICA DE LA APLICACIÓN                      -->
+  <!-- ===================================================================== -->
   <script>
-    const WELCOMES = [
-      { title: "La lata no venía con instrucciones, pero la noche sí.", sub: "Bienvenido al lado interactivo de 9410. Pasá, chusmeá y dejá que te resolvamos la previa." },
-      { title: "No es solo una birra, es la excusa.", sub: "Entraste al universo digital de 9410. Elegí tu próxima movida antes de que alguien ponga un tema horrible." },
-      { title: "Hace frío afuera, así que algo había que inventar.", sub: "El rincón interactivo de 9410 en el Fin del Mundo. Si llegaste hasta acá, ya sos parte de la mesa." },
-      { title: "Código postal de la previa: 9410.", sub: "Sin anuncios ni vueltas: abrí el menú, elegí un juego y que empiece la historia." },
-      { title: "Un QR, cero relleno.", sub: "La mesa ya está servida. Tocá menú y decidí quién paga la próxima ronda." },
-      { title: "Sur, frío y buena compañía.", sub: "9410 acompaña la charla antes de que todos se pongan filosóficos." },
-      { title: "Modo grupo activado.", sub: "Si nadie sabe qué hacer con la lata en la mano, este menú tiene respuestas." },
-      { title: "Bienvenidos al faro de las ideas dudosas.", sub: "Entrá, probá la ruleta y prometemos no guardar registro de nada." }
+    // -----------------------------------------------------------------------
+    // 1. BASE DE DATOS DE FRASES / ORÁCULO 9410 (48 FRASES ORIGINALES)
+    // -----------------------------------------------------------------------
+    const QUOTES_DB = [
+      { id: 1, cat: "Arranque", title: "PRIMERA LATA", body: "La primera 9410 no se toma por sed, se toma para avisarle al cerebro que terminó la jornada laboral." },
+      { id: 2, cat: "Arranque", title: "LEY DE LA PREVIA", body: "Nadie dice 'hoy salimos tranqui' y cumple. Es una frase protocolar para engañar a la conciencia." },
+      { id: 3, cat: "Arranque", title: "EL QUE TRAE HIELO", body: "El amigo que cae con hielo sin que se lo pidan tiene inmunidad diplomática durante toda la noche." },
+      { id: 4, cat: "Arranque", title: "SONIDO DE LATA", body: "Ese 'psssht' al abrir la primera lata arregla un porcentaje altísimo de los problemas de la semana." },
+      { id: 5, cat: "Arranque", title: "PUNTO DE ENCUENTRO", body: "Cuando alguien dice 'estoy saliendo', en realidad recién está buscando las llaves y poniéndose las zapatillas." },
+      { id: 6, cat: "Arranque", title: "LA PICADA INICIAL", body: "Regla básica de supervivencia: nunca subestimes el poder del maní antes de la segunda ronda." },
+      { id: 7, cat: "Arranque", title: "EL DJ DE LA PREVIA", body: "El que agarra primero el Bluetooth tiene el poder absoluto, pero al tercer tema lento pierde la concesión." },
+      { id: 8, cat: "Arranque", title: "BRINDIS DE APERTURA", body: "Por los que dijeron 'voy un ratito nomás' y van a terminar cerrando el lugar." },
+      { id: 9, cat: "Arranque", title: "TEMPERATURA PERFECTA", body: "Una cerveza fría en la mano es la prueba irrefutable de que todavía hay esperanza en la humanidad." },
+      { id: 10, cat: "Cierre", title: "CIERRE DE NOCHE", body: "A las tres de la mañana todos los planes parecen brillantes y todos los panchos o kebabs parecen necesarios." },
+      { id: 11, cat: "Mitad de noche", title: "FILOSOFÍA DE BARRA", body: "Pasada la medianoche, cualquier grupo de amigos está capacitado para resolver la economía mundial en diez minutos." },
+      { id: 12, cat: "Mitad de noche", title: "EL HISTORIADOR", body: "En toda ronda hay un momento exacto en que alguien arranca con '¿te acordás en 2016 cuando...?'." },
+      { id: 13, cat: "Mitad de noche", title: "LA ÚLTIMA Y NOS VAMOS", body: "La frase 'tomamos una más y nos vamos' tiene exactamente la misma validez legal que los términos y condiciones." },
+      { id: 14, cat: "Mitad de noche", title: "VOLUMEN DE VOZ", body: "A mayor cantidad de rondas, menor es la distancia física entre dos personas y más alto hablan." },
+      { id: 15, cat: "Mitad de noche", title: "EL DESAPARECIDO", body: "Siempre hay uno que va al baño y vuelve veinte minutos después con tres amigos nuevos y una anécdota." },
+      { id: 16, cat: "Mitad de noche", title: "CONSEJO DE AMIGO", body: "Si tenés que preguntar '¿che, le mando mensaje?', la respuesta del Oráculo 9410 es siempre: guardá ese teléfono." },
+      { id: 17, cat: "Mitad de noche", title: "PROYECTO MILLONARIO", body: "El 90% de las pymes que se fundan mentalmente en una previa mueren al mediodía siguiente." },
+      { id: 18, cat: "Mitad de noche", title: "EL FOTÓGRAFO", body: "Saquen la foto grupal ahora, porque en una hora nadie va a salir mirando a la misma cámara." },
+      { id: 19, cat: "Mitad de noche", title: "SEGUNDA RONDA", body: "La segunda lata confirma que la noche arrancó en serio. La tercera ya es compromiso con la causa." },
+      { id: 20, cat: "Mitad de noche", title: "EL QUE SABE DE TODO", body: "Después de dos cervezas todos somos directores técnicos, sommeliers y expertos en geopolítica." },
+      { id: 21, cat: "Mitad de noche", title: "EFECTO PARLANTE", body: "Cuando suena un clásico de los 2000, nadie pregunta quién lo puso: se canta y se levanta el vaso." },
+      { id: 22, cat: "Cierre", title: "HORA DE LA VERDAD", body: "A las cuatro de la mañana no existe gente fea ni música mala, solo gente con sueño que no lo quiere admitir." },
+      { id: 23, cat: "Cierre", title: "LOGÍSTICA DE VUELTA", body: "Organizar cómo vuelve cada uno a su casa a las 4 AM requiere más ingeniería que mandar un cohete." },
+      { id: 24, cat: "Cierre", title: "EL VALIENTE", body: "Siempre queda uno que dice '¿y si seguimos en casa?' cuando el resto ya está buscando el abrigo." },
+      { id: 25, cat: "Cierre", title: "AGUA ESTRATÉGICA", body: "Tomarte un vaso de agua antes de dormir es el mejor regalo que tu yo de hoy le puede hacer a tu yo de mañana." },
+      { id: 26, cat: "Cierre", title: "EL MENSAJE DE AVISO", body: "Mandar 'llegué bien' al grupo es el sello oficial de una noche ejecutada con éxito." },
+      { id: 27, cat: "Cierre", title: "DESAYUNO DE CAMPEONES", body: "Si sobró pizza fría de anoche, hoy no se cocina: se celebra." },
+      { id: 28, cat: "Cierre", title: "SILENCIO DE DOMINGO", body: "El grupo de WhatsApp en silencio hasta las 2 de la tarde es señal de que la previa estuvo a la altura." },
+      { id: 29, cat: "Patagonia", title: "CÓDIGO POSTAL 9410", body: "En el fin del mundo el frío se combate con abrigo, buena compañía y una 9410 bien fría igual." },
+      { id: 30, cat: "Patagonia", title: "CLIMA FUEGUINO", body: "En Ushuaia podés salir con sol, brindar con viento de 80 km/h y volver con nieve en la misma noche." },
+      { id: 31, cat: "Patagonia", title: "PREVIA BAJO TECHO", body: "Cuando afuera chifla el viento del canal, la mejor excursión es del sillón a la heladera." },
+      { id: 32, cat: "Patagonia", title: "NOCHE ETERNA DE VERANO", body: "En diciembre te ponés a charlar con una birra y cuando mirás el reloj son las dos de la mañana y sigue claro." },
+      { id: 33, cat: "Patagonia", title: "INVIERNO AUSTRAL", body: "A las cinco de la tarde ya es de noche: técnicamente habilita arrancar la previa mucho antes." },
+      { id: 34, cat: "Patagonia", title: "ORGULLO DEL SUR", body: "De Ushuaia para el mundo. Si aguantás el viento de la costa, aguantás cualquier ronda." },
+      { id: 35, cat: "Patagonia", title: "PLAN DE FINDE", body: "No importa si es centro, Andorra o el Martial: donde se destapa una 9410, se arma punto de encuentro." },
+      { id: 36, cat: "Patagonia", title: "FRÍO NATURAL", body: "La única ventaja de vivir en el fin del mundo es que dejás las latas en el balcón y tenés heladera gratis." },
+      { id: 37, cat: "Arranque", title: "EL PUNTUAL", body: "Llegar puntual a una juntada es llegar quince minutos antes que el dueño de casa termine de ordenar." },
+      { id: 38, cat: "Mitad de noche", title: "DEBATE INÚTIL", body: "Si llevan veinte minutos discutiendo sobre una película que ninguno vio entera, es hora de brindar." },
+      { id: 39, cat: "Mitad de noche", title: "EL TRADUCTOR", body: "Todos tenemos un amigo que después de tres cervezas empieza a hablar en neutro o a imitar acentos." },
+      { id: 40, cat: "Cierre", title: "EL QUE SE QUEDA DORMIDO", body: "Dormirse en el sillón con la luz prendida te convierte automáticamente en patrimonio fotográfico del grupo." },
+      { id: 41, cat: "Arranque", title: "LA PRIMERA IMPRESIÓN", body: "No hay hielo que no se rompa con una buena charla y una cerveza bien servida." },
+      { id: 42, cat: "Mitad de noche", title: "PROMESAS DE GIMNASIO", body: "El lunes arrancamos todos a entrenar, hoy se entrena el codo." },
+      { id: 43, cat: "Cierre", title: "EL ÚLTIMO SORBO", body: "Ese último trago de la lata que quedó tibio es solo para los verdaderos soldados de la ronda." },
+      { id: 44, cat: "Patagonia", title: "RUTA 3 KM FIN", body: "Acá termina la ruta, pero recién empieza la noche." },
+      { id: 45, cat: "Arranque", title: "ETIQUETA DE MESA", body: "Regla de oro: nunca se deja una lata vacía dando vueltas si hay una llena esperando en la heladera." },
+      { id: 46, cat: "Mitad de noche", title: "CONFESIONES", body: "Lo que se dice en la ronda de 9410 queda bajo secreto de sumario hasta el próximo asado." },
+      { id: 47, cat: "Cierre", title: "CONDUCTOR DESIGNADO", body: "Aplauso de pie para el que hoy toma agua o gaseosa para llevar a todos sanos y salvos." },
+      { id: 48, cat: "Patagonia", title: "ESPÍRITU 9410", body: "Sin vueltas, sin humo y con humor: así se disfruta una buena cerveza en el sur." }
     ];
-    let welcomeIdx = 0;
 
-    const ORACLES = [
-      { cat: "ARRANQUE", title: "Primer sorbo", text: "El que se queje del frío en la primera ronda arma la siguiente playlist." },
-      { cat: "ARRANQUE", title: "Ley del brindis", text: "Brindis sin contacto visual directo vale por dos tragos en la próxima." },
-      { cat: "MITAD", title: "Memoria selectiva", text: "Si decís 'yo no fui', tenés que demostrarlo en 5 segundos." },
-      { cat: "MITAD", title: "Debate innecesario", text: "Elijan en 20 segundos si la milanesa a la napolitana es patrimonio nacional." },
-      { cat: "CIERRE", title: "Cierre de noche", text: "A las tres de la mañana todos los planes parecen brillantes y todos los panchos o kebabs parecen necesarios." },
-      { cat: "USHUAIA", title: "Viento del canal", text: "Afuera sopla como si nos debiera plata; adentro se brinda." }
-    ];
-    let oracleFilter = "TODAS";
-
-    const RULES = [
-      "Prohibido decir 'tipo' o 'literal'.",
-      "Solo se puede señalar con el codo.",
-      "Nadie puede decir nombres propios.",
-      "Hay que brindar con la mano menos hábil.",
-      "Cada vez que suene un celular, toma el dueño."
-    ];
-
-    const GAMES = [
-      { name: "Yo Nunca", how: "Por turnos se dice 'Yo nunca...'. Quien sí lo hizo, toma.", punish: "1 trago", joke: "Si bajás el vaso en la primera, andá buscando agua." },
-      { name: "Verdad o Trago", how: "Respondé una pregunta incómoda con sinceridad o tomá.", punish: "1 trago", joke: "La verdad duele, pero la resaca también." },
-      { name: "Cultura Chupística", how: "Se tira una categoría; el que se queda sin ejemplos pierde.", punish: "Fondo o 2 tragos", joke: "Ideal para descubrir quién no sabe ni marcas de fideos." },
-      { name: "El que pestañea", how: "Duelo de miradas sin reírse ni pestañear.", punish: "1 trago", joke: "Dignidad 0, carcajadas 100." },
-      { name: "21", how: "Cuenten hasta 21 sumando de 1 a 3 números; el que dice 21 crea regla.", punish: "1 trago", joke: "Matemática básica puesta a prueba." },
-      { name: "Basta! Express", how: "Letra + categoría en 15 segundos. Sin repetir.", punish: "1 trago", joke: "Velocidad mental bajo presión de birra." },
-      { name: "¿Quién Soy?", how: "Adiviná la palabra secreta con preguntas de sí o no.", punish: "Ronda de cortesía", joke: "Si tardás 20 preguntas en adivinar un choripán, merecés castigo." },
-      { name: "Ruleta 9410", how: "Girás el faro y cumplís lo que marque la flecha.", punish: "Según casillero", joke: "El azar siempre tiene peor humor que el grupo." }
+    // -----------------------------------------------------------------------
+    // 2. REGLAS DE RONDA TEMPORALES (20 REGLAS)
+    // -----------------------------------------------------------------------
+    const ROUND_RULES = [
+      "MANO HÁBIL PROHIBIDA: Durante esta ronda solo se puede agarrar el vaso o la lata con la mano menos hábil.",
+      "SIN NOMBRES PROPIOS: Nadie puede llamar a otro por su nombre. Si lo hacés, tomás un trago.",
+      "EL MAESTRO DEL PULGAR: El último en apoyar el pulgar en la mesa cuando lo haga quien sacó esta regla, toma.",
+      "VEDA DE CELULARES: El primero que desbloquee el teléfono para mirar redes paga un trago largo.",
+      "PALABRA PROHIBIDA: Nadie puede decir 'NO' ni 'SÍ' hasta la próxima ronda.",
+      "PREGUNTA SE RESPONDE CON PREGUNTA: Si alguien te pregunta algo y contestás normal, tomás.",
+      "BRINDIS SILENCIOSO: Cada vez que alguien tome, tiene que mirar fijo a los ojos a otra persona de la mesa.",
+      "ESTATUA: Cuando quien activó esta regla se quede completamente quieto, el último en imitarlo toma.",
+      "SIN SEÑALAR CON EL DEDO: Si querés indicar algo, tenés que usar el codo o el mentón.",
+      "VOCABULARIO CUIDADO: Prohibido decir 'literal', 'tipo' o 'o sea'. Trago por cada infracción.",
+      "EL GUARDIÁN DE LA LATA: Nadie puede apoyar su lata en la mesa sin hacer un pequeño golpe previo.",
+      "MODO LOCUTOR: El que sacó esta regla tiene que hablar como relator de fútbol hasta el próximo turno.",
+      "CERO EXCUSA: Nadie puede decir 'yo no fui' o 'no me acuerdo'.",
+      "LA MIRADA DEL SUR: Antes de tomar, hay que decir 'Salud, 9410' con total seriedad.",
+      "REGLA DEL ECO: El jugador a tu derecha tiene que repetir la última palabra de cada frase que digas.",
+      "PROHIBIDO CRUZAR LOS BRAZOS: El que cruce brazos o piernas durante esta ronda, toma.",
+      "EL REY DE LA MESA: Todos deben tratar de 'Usted' a quien sorteó esta regla hasta el próximo cambio.",
+      "SIN REÍRSE CON DIENTES: Si te reís mostrando los dientes durante los próximos 3 minutos, tomás.",
+      "CAMBIO DE LUGAR: Todos rotan un asiento hacia la izquierda ahora mismo. El último toma.",
+      "LA ÚLTIMA PALABRA: Nadie puede quedarse callado más de 5 segundos si le hablan."
     ];
 
-    const PROMPTS = {
+    // -----------------------------------------------------------------------
+    // 3. RESPUESTAS DEL BOTÓN DE EMERGENCIA (16 RESPUESTAS IRÓNICAS)
+    // -----------------------------------------------------------------------
+    const EMERGENCY_MESSAGES = [
+      "Ahora no, el botón dice claramente 'en caso de emergencia'.",
+      "Si es una emergencia real, soltá el teléfono y llamá a quien corresponda. Si es porque se acabó la birra, ahí sí es grave.",
+      "Alerta desactivada: tener sed no califica como catástrofe civil, pero abrite otra 9410 por las dudas.",
+      "¿Emergencia? Emergencia es que alguien haya puesto música lenta a las 2 de la mañana.",
+      "Sistema 9410 informa: tu dedo funciona perfectamente. Podés seguir participando de la ronda.",
+      "Falsa alarma. Nadie necesita un héroe ahora mismo, lo que hace falta es más hielo.",
+      "Si tocaste esto para zafar de tomar un trago, el reglamento indica que ahora tomás doble.",
+      "Tranquilo. Respirá hondo, mirá alrededor y confirmá que nadie esté mandando un mensaje del que se va a arrepentir.",
+      "Este botón es decorativo para gente ansiosa. Ya cumpliste tu cuota de curiosidad por hoy.",
+      "Emergencia detectada: nivel de charla filosófica peligrosamente alto. Se recomienda brindar urgente.",
+      "No pasa nada grave, pero ya que tocaste acá, te toca contar una anécdota corta.",
+      "El protocolo de emergencia de Ushuaia sugiere ponerse campera si salís afuera y pedir comida si tenés hambre.",
+      "¿De verdad pensaste que iba a pasar algo? Seguí disfrutando la juntada.",
+      "Aviso del sistema: el botón rojo siempre tienta, pero la respuesta sigue siendo que tomes un sorbo.",
+      "Estado de la noche: bajo control. No hace falta evacuar, hace falta brindar.",
+      "Si llegaste hasta acá tocando botones al azar, ya es hora de tomar un vaso de agua."
+    ];
+
+    // -----------------------------------------------------------------------
+    // 4. BASE DE DATOS DE 15 JUEGOS PARA TOMAR + CONSIGNAS EN VIVO
+    // -----------------------------------------------------------------------
+    const GAMES_DB = [
+      {
+        id: "yonunca",
+        name: "Yo Nunca (Edición 9410)",
+        players: "3 a 15 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "Por turnos, cada uno dice 'Yo nunca...' seguido de algo que nunca haya hecho (o que sospeche que los demás sí). Todos los que SÍ lo hicieron toman un trago.",
+        penalty: "1 trago por cada vez que te sientas identificado. Si nadie toma, toma el que tiró la frase por poco creativo.",
+        verdict: "Veredicto 9410: El juego más rápido para enterarte de secretos que nadie te iba a contar sobrio."
+      },
+      {
+        id: "verdadotrago",
+        name: "Verdad o Trago",
+        players: "2 a 12 jugadores",
+        tags: ["pareja", "grupo", "sin-elementos"],
+        how: "Un jugador le hace una pregunta directa e incómoda a otro. El interpelado tiene dos caminos: responder con total honestidad o tomar dos tragos largos sin dar explicaciones.",
+        penalty: "2 tragos largos si elegís el silencio.",
+        verdict: "Veredicto 9410: Ideal para medir cuánto vale la dignidad de tus amigos frente a dos sorbos de cerveza."
+      },
+      {
+        id: "cultura",
+        name: "Cultura Chupística",
+        players: "3 a 15 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "El que empieza dice: 'Cultura chupística pide nombres de...' y elige una categoría (ej: bandas nacionales, provincias, marcas de autos). En ronda, cada uno dice uno sin repetir ni demorar más de 3 segundos.",
+        penalty: "El primero que repite, se queda en blanco o tira fruta toma un trago y arranca la siguiente categoría.",
+        verdict: "Veredicto 9410: Increíble cómo después de dos latas te olvidás hasta el nombre de tu propia provincia."
+      },
+      {
+        id: "mayormenor",
+        name: "Mayor o Menor",
+        players: "2 a 10 jugadores",
+        tags: ["pareja", "grupo"],
+        how: "Con un mazo de cartas boca abajo, se da vuelta la primera. El jugador debe adivinar si la siguiente carta será mayor o menor. Si acierta, sigue o pasa; si erra, toma según la diferencia.",
+        penalty: "1 trago si errás. Si sale exactamente el mismo número, tomás doble por yeta.",
+        verdict: "Veredicto 9410: Estadística básica aplicada al entretenimiento nocturno. Cuidado con el 7, es una trampa."
+      },
+      {
+        id: "cascada",
+        name: "La Cascada",
+        players: "4 a 15 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "A la cuenta de tres, todos empiezan a tomar al mismo tiempo. El que inició la cascada puede dejar de tomar cuando quiera, pero el de su derecha no puede parar hasta que pare el primero, y así sucesivamente en cadena.",
+        penalty: "El último de la ronda siempre se lleva la peor parte.",
+        verdict: "Veredicto 9410: Elegí bien al lado de quién te sentás antes de empezar este juego."
+      },
+      {
+        id: "medusa",
+        name: "Medusa (Mirada Mortal)",
+        players: "4 a 15 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "Todos bajan la cabeza mirando la mesa. A la cuenta de '1, 2, 3, ¡Medusa!', todos levantan la vista y miran fijo a otra persona de la ronda. Si dos personas se cruzan la mirada, gritan y toman.",
+        penalty: "1 trago cada uno de los que cruzaron miradas. Si nadie coincide, se repite al instante.",
+        verdict: "Veredicto 9410: Rondas de 5 segundos con alta tasa de tentadas."
+      },
+      {
+        id: "dosverdades",
+        name: "Dos Verdades y Una Mentira",
+        players: "3 a 12 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "Un jugador cuenta tres anécdotas o datos sobre sí mismo: dos son reales y uno es inventado. El resto debate y vota cuál es la mentira.",
+        penalty: "Los que no aciertan toman un trago. Si nadie descubre la mentira, toman todos menos el narrador.",
+        verdict: "Veredicto 9410: Excelente para descubrir quién de la mesa tiene talento oculto para actuar."
+      },
+      {
+        id: "moneda",
+        name: "La Moneda / Tapita al Vaso",
+        players: "2 a 10 jugadores",
+        tags: ["pareja", "grupo"],
+        how: "Se coloca un vaso vacío en el centro. Por turnos, cada jugador intenta hacer rebotar una moneda o tapita en la mesa para embocarla adentro.",
+        penalty: "Si embocás, elegís quién toma. Si embocás tres seguidas, inventás una regla nueva para toda la mesa.",
+        verdict: "Veredicto 9410: La puntería mejora misteriosamente en la segunda lata y desaparece en la cuarta."
+      },
+      {
+        id: "elpulgar",
+        name: "El Maestro del Pulgar",
+        players: "4 a 15 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "Un jugador es designado como el Maestro del Pulgar. En cualquier momento de la charla, apoya discretamente su pulgar en el borde de la mesa. El resto debe imitarlo apenas lo note.",
+        penalty: "El último en apoyar el pulgar toma un trago y pasa a ser el nuevo Maestro.",
+        verdict: "Veredicto 9410: Genera una paranoia hermosa en medio de cualquier conversación."
+      },
+      {
+        id: "preguntarapida",
+        name: "Bomba de 10 Segundos",
+        players: "2 a 12 jugadores",
+        tags: ["pareja", "grupo", "sin-elementos"],
+        how: "Usando el cronómetro de 10s de la pantalla de Inicio, un jugador le pide al de al lado que nombre 3 cosas de un tema antes de que llegue a cero (ej: '3 excusas para faltar al laburo').",
+        penalty: "Si suena el cero antes de terminar la tercera respuesta, toma el que respondía.",
+        verdict: "Veredicto 9410: La presión del reloj hace que te olvides hasta cómo te llamás."
+      },
+      {
+        id: "impostor",
+        name: "El Impostor de la Ronda",
+        players: "4 a 12 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "Todos menos uno acuerdan en secreto una palabra clave (ej: 'Pingüino'). En ronda, cada uno dice una palabra relacionada sin ser demasiado obvio. El impostor tiene que disimular que sabe de qué hablan.",
+        penalty: "Si descubren al impostor, toma él. Si el impostor pasa desapercibido o adivina la palabra, toman todos los demás.",
+        verdict: "Veredicto 9410: Ideal para poner a prueba la cara de póker del grupo."
+      },
+      {
+        id: "paranoia",
+        name: "Paranoia",
+        players: "4 a 15 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "Un jugador le hace una pregunta al oído al de su derecha cuya respuesta sea alguien de la mesa (ej: '¿Quién tiene más chances de perder el documento hoy?'). El que responde dice el nombre en voz alta.",
+        penalty: "Si alguien quiere saber cuál fue la pregunta, tiene que tomar un trago para comprar el derecho a escucharla.",
+        verdict: "Veredicto 9410: La curiosidad siempre gana y nadie se queda sin saber qué preguntaron."
+      },
+      {
+        id: "basta",
+        name: "Basta! Express (15s)",
+        players: "2 a 15 jugadores",
+        tags: ["pareja", "grupo", "sin-elementos"],
+        how: "Usá el bloque Basta! Express de arriba: sale una letra y una categoría. Todos tienen 15 segundos para decir una palabra válida sin repetir.",
+        penalty: "1 trago o prenda el que se queda en blanco o repite.",
+        verdict: "Veredicto 9410: Ideal para cortar charlas largas con reflejos."
+      },
+      {
+        id: "quiensoy",
+        name: "¿Quién Soy?",
+        players: "3 a 15 jugadores",
+        tags: ["grupo", "sin-elementos"],
+        how: "Un jugador revela la palabra secreta solo para sí (o la pone en la frente del resto) y el grupo responde solo Sí o No hasta 20 preguntas.",
+        penalty: "Si no adivina en 20 preguntas, toma 2 tragos.",
+        verdict: "Veredicto 9410: Clásico infalible con guiños bien fueguinos."
+      },
+      {
+        id: "ruleta9410",
+        name: "Ruleta 9410",
+        players: "2 a 15 jugadores",
+        tags: ["pareja", "grupo", "sin-elementos"],
+        how: "Girás la ruleta de canvas en esta misma pantalla y cumplís lo que marque la flecha.",
+        penalty: "Según casillero: brindis, salvavidas, tragos o elección.",
+        verdict: "Veredicto 9410: Sin excusas contra el azar."
+      }
+    ];
+
+    const LIVE_PROMPTS = {
       yonunca: [
-        "Yo nunca me fui de un grupo de WhatsApp y volví a pedir que me agreguen.",
-        "Yo nunca mandé un audio equivocado al grupo familiar.",
-        "Yo nunca dije 'ya estoy saliendo' estando en calzoncillos."
+        "Yo nunca me fui de una previa diciendo 'voy al baño' y me fui a dormir a mi casa.",
+        "Yo nunca mandé un mensaje al grupo equivocado hablando mal de alguien que estaba ahí.",
+        "Yo nunca dije 'no tomo más' un domingo y el viernes estaba brindando primero.",
+        "Yo nunca me dormí en una juntada y me desperté cuando ya no quedaba nadie.",
+        "Yo nunca fingí que conocía una canción para no quedar afuera del momento.",
+        "Yo nunca revisé el celular de alguien con el permiso moral de la curiosidad.",
+        "Yo nunca pedí comida a las 4 de la mañana y me dormí antes de que llegue el delivery.",
+        "Yo nunca inventé una excusa médica o familiar para no ir a un cumpleaños."
       ],
       verdad: [
-        "¿Cuál fue el peor consejo que diste este año?",
-        "¿A quién de esta mesa le confiarías las llaves de tu casa?",
-        "¿Qué mentira piadosa decís siempre?"
+        "¿Quién de esta mesa es el que peor maneja las situaciones después de tres cervezas?",
+        "¿Cuál fue la excusa más ridícula que usaste este año para cancelar un plan?",
+        "Si tuvieras que borrarle el historial de búsqueda a alguien de acá para salvarlo, ¿a quién sería?",
+        "¿Qué es lo más absurdo que compraste o hiciste estando en medio de una salida?",
+        "De los presentes, ¿a quién NO le confiarías nunca la música de un viaje largo?",
+        "¿Cuál fue tu peor papelón en una primera cita o salida?",
+        "¿A qué persona de esta ronda llamarías primero si te quedás varado a las 4 AM?"
       ],
       cultura: [
-        "Marcas de galletitas de agua.",
-        "Cosas que encontrás en una mochila vieja.",
-        "Excusas para no ir al gimnasio."
+        "Marcas de cerveza artesanal o industrial",
+        "Excusas clásicas para llegar tarde al trabajo",
+        "Bandas o solistas de rock nacional",
+        "Cosas que nunca pueden faltar en una heladera",
+        "Lugares o barrios de Ushuaia / Tierra del Fuego",
+        "Comidas ideales para bajar el bajón de madrugada",
+        "Películas que todo el mundo vio al menos dos veces",
+        "Cosas que hacés cuando te quedás sin batería en la calle"
       ]
     };
-    let promptMode = "yonunca";
 
-    const BASTA_LETTERS = "ABCDEFGHIJKLMNOPRSTUV";
-    const BASTA_CATS = [
-      "Excusas para llegar tarde",
-      "Cosas que no pueden faltar en una previa",
-      "Comidas de madrugada",
-      "Nombres de mascotas absurdos",
-      "Cosas que llevás al sur"
-    ];
-
-    const WHO_WORDS = [
-      { cat: "COMIDA FUEGUINA", word: "Centolla" },
-      { cat: "LUGAR / ÍCONO", word: "Faro del Fin del Mundo" },
-      { cat: "CLÁSICO DE MESA", word: "Choripán" },
-      { cat: "FAUNA LOCAL", word: "Pingüino" },
-      { cat: "RITUAL", word: "Mate" },
-      { cat: "ABRIGO", word: "Campera de nieve" },
-      { cat: "PERSONAJE", word: "El DJ improvisado" }
-    ];
-    let whoIdx = 0, whoRevealed = false, whoCount = 0;
-
-    const WHEEL_ITEMS = [
-      "BRINDIS OBLIGADO",
-      "ZAFASTE (SALVAVIDAS)",
-      "TOMÁS 3 TRAGOS",
-      "FONDO BLANCO",
-      "REGALÁS TU BIRRA",
-      "TODOS TOMAN 1 TRAGO",
-      "ELEGÍS QUIÉN TOMA 2",
-      "ÚLTIMO EN LLEGAR"
-    ];
-    let wheelAngle = 0, spinning = false;
-
-    const RETOS = {
-      suave: [
-        "Contá tu anécdota más corta en menos de 10 segundos.",
-        "Hacé un brindis formal como si estuvieras en una gala.",
-        "Elegí a alguien para que te acomode la servilleta."
+    // -----------------------------------------------------------------------
+    // 5. BASE DE DATOS DE 30 RETOS Y PRENDAS (10 POR INTENSIDAD)
+    // -----------------------------------------------------------------------
+    const DARES_DB = {
+      Suave: [
+        { text: "Mostrá la última foto de tu galería sin explicar el contexto.", penalty: "2 tragos de tu 9410." },
+        { text: "Dejá que la persona a tu izquierda elija el próximo tema musical.", penalty: "1 trago largo." },
+        { text: "Contá en 15 segundos la anécdota más vergonzosa de tu adolescencia.", penalty: "2 tragos." },
+        { text: "Hacé un brindis formal dedicándole unas palabras emotivas a la lata que tenés en la mano.", penalty: "1 trago + repetís el brindis." },
+        { text: "Mostrá tus 3 emojis más usados recientemente.", penalty: "1 trago." },
+        { text: "Imitá la forma de hablar o un gesto clásico de alguien de la mesa hasta que adivinen quién es.", penalty: "2 tragos." },
+        { text: "Intercambiá una prenda de abrigo o accesorio con el jugador de enfrente por dos rondas.", penalty: "1 trago." },
+        { text: "Decí un cumplido sincero pero exagerado a cada persona de la ronda.", penalty: "2 tragos." },
+        { text: "Mostrá cuál fue tu última búsqueda en Google o YouTube.", penalty: "2 tragos." },
+        { text: "Hacé 10 sentadillas mientras brindás con el grupo.", penalty: "2 tragos." }
       ],
-      picante: [
-        "Mostrá la última foto de tu galería sin dar contexto.",
-        "Leé en voz alta el último mensaje que enviaste.",
-        "Decí qué es lo que más te gusta y lo que menos de la persona a tu derecha."
+      Picante: [
+        { text: "Dejá que el grupo elija a un contacto de tu WhatsApp y mandale solo un signo de pregunta '?'.", penalty: "3 tragos largos." },
+        { text: "Leé en voz alta el último mensaje que enviaste (sin contar el grupo de esta juntada).", penalty: "2 tragos largos." },
+        { text: "Elegí a dos personas de la mesa y decí cuál te cae mejor hoy y por qué.", penalty: "3 tragos." },
+        { text: "Mostrá tu tiempo de uso de pantalla semanal en el celular.", penalty: "2 tragos." },
+        { text: "Mandá un audio de 5 segundos al grupo familiar diciendo 'Hoy se sale fuerte, no me esperen'.", penalty: "3 tragos largos." },
+        { text: "Confesá cuál fue la mentira más grande que dijiste este mes.", penalty: "2 tragos largos." },
+        { text: "Dejá que alguien de la mesa publique una historia en tu Instagram (sin cosas ofensivas, solo humor).", penalty: "Fondo blanco de medio vaso." },
+        { text: "Decí quién de la ronda tiene el peor gusto musical según tu criterio.", penalty: "2 tragos." },
+        { text: "Llamá a un amigo que no vino hoy y cantale el feliz cumpleaños aunque no sea su día.", penalty: "3 tragos." },
+        { text: "Mostrá tu lista de 'Mejores Amigos' o chats archivados.", penalty: "2 tragos largos." }
       ],
-      absurdo: [
-        "Relatá como si fuera un partido del mundial cómo servís una lata.",
-        "Hablá en tono de locutor de radio durante las próximas 2 rondas.",
-        "Pedí permiso para respirar antes de hablar."
+      Absurdo: [
+        { text: "Hablá en tercera persona sobre vos mismo durante los próximos 5 minutos.", penalty: "1 trago cada vez que te olvides." },
+        { text: "Caminá en cámara lenta cada vez que te levantes de la silla hasta que termine la ronda.", penalty: "2 tragos." },
+        { text: "Inventá un jingle publicitario cantado para Cerveza 9410 en 15 segundos.", penalty: "2 tragos largos." },
+        { text: "Mantené una cuchara o servilleta equilibrada en la cabeza durante 2 minutos sin que se caiga.", penalty: "2 tragos." },
+        { text: "Respondé a todo lo que te digan con 'Afirmativo, capitán' durante 3 turnos.", penalty: "1 trago por error." },
+        { text: "Relatá como comentarista deportivo el próximo momento en que alguien sirva o abra una bebida.", penalty: "2 tragos." },
+        { text: "Quedate estatua en la pose que elija el grupo durante 45 segundos.", penalty: "2 tragos." },
+        { text: "Contá un chiste malo con total seriedad; si alguien se ríe, toman todos; si nadie se ríe, tomás vos.", penalty: "2 tragos." },
+        { text: "Tenés que aplaudir dos veces antes de tomar cada sorbo durante los próximos 10 minutos.", penalty: "1 trago extra cada vez que falles." },
+        { text: "Dibujá un pingüino con los ojos cerrados en una servilleta y que el grupo califique la obra.", penalty: "2 tragos si reprueba." }
       ]
     };
-    let retoLevel = "suave";
 
-    const EXCUSES = [
-      "Se me actualizó el GPS de la vida y me mandó por otro lado.",
-      "Quedé atrapado en una charla de ascensor moral.",
-      "El clima del sur me pidió una pausa técnica.",
-      "Prometí cuidar una planta imaginaria."
-    ];
+    // -----------------------------------------------------------------------
+    // 6. BASE DE DATOS DE EXCUSAS EXPRESS (24 EXCUSAS POR CATEGORÍA)
+    // -----------------------------------------------------------------------
+    const EXCUSES_DB = {
+      irse: [
+        "Me acaba de escribir mi viejo que se quedó afuera sin llaves y tengo el juego de repuesto. Me tengo que rajar.",
+        "Mañana a las 8 tengo que acompañar a un familiar a hacer un trámite imposible de reprogramar.",
+        "Me empezó a doler fuerte la muela y prefiero irme ahora antes de quedarme tirado.",
+        "Tengo al perro solo desde temprano y los vecinos ya me mandaron un mensaje medio serio.",
+        "Me acaban de avisar del laburo que mañana entra una urgencia a primera hora y me toca cubrir.",
+        "Se me cortó la luz en casa y tengo cosas en el freezer que necesito ir a revisar ya."
+      ],
+      trago: [
+        "Estoy haciendo descanso estratégico de 15 minutos para llegar entero al final de la noche.",
+        "Tengo el estómago en modo ahorro de energía hasta que llegue algo para picar.",
+        "Por prescripción de mi propio sentido común, este turno me lo salto con agua.",
+        "Estoy guardando capacidad operativa para la próxima ronda oficial de 9410.",
+        "Hoy me tocó ser el auditor técnico de la mesa: alguien tiene que mantener la lucidez.",
+        "Acabo de terminar una lata hace 30 segundos, dame margen reglamentario."
+      ],
+      tarde: [
+        "Había un control vehicular eterno y tuve que dar toda la vuelta por atrás.",
+        "Salí en hora, pero me crucé a un conocido que no veía hace cinco años y no me soltaba más.",
+        "Me quedé sin batería justo antes de salir y tuve que esperar 15 minutos a que reviva el teléfono.",
+        "Hubo un percance doméstico de último minuto con una pérdida de agua en el baño.",
+        "El transporte tardó el doble de lo normal y encima me pasé dos cuadras.",
+        "Estaba convencido de que nos juntábamos media hora más tarde, mala mía total."
+      ],
+      manana: [
+        "Muchachos, oficialmente declaro estado de recuperación hasta las 17 hs. Gran noche.",
+        "El cuerpo me está pasando factura con intereses por la última ronda de anoche.",
+        "Hoy no estoy disponible para decisiones complejas, solo para recibir sobras de comida.",
+        "Excelente logística la de ayer. Hoy mi única actividad física va a ser ir hasta la cocina.",
+        "Si alguien se olvidó algo en casa, avise después del mediodía que ahora no coordino.",
+        "Sobrevivimos. Necesito tres litros de agua y un resumen de lo que pasó después de las 3."
+      ]
+    };
 
-    const EMERGENCIES = [
-      "Ahora no, en caso de emergencia!",
-      "Si es por falta de hielo, ahí sí hablamos en serio.",
-      "Emergencia detectada: falta de birra fría en la mesa.",
-      "No hay sirenas, solo ganas de pedir papas.",
-      "Consultá con el responsable del parlante antes de entrar en pánico."
-    ];
+    // -----------------------------------------------------------------------
+    // ESTADO DE LA APLICACIÓN Y CONTROLADORES
+    // -----------------------------------------------------------------------
+    let currentView = 'bienvenida';
+    let currentQuoteFilter = 'todas';
+    let currentQuoteIndex = 9; // Arranca en #10 Cierre de noche como referencia familiar
+    let roundRuleIndex = -1;
+    let emergencyIndex = 0;
 
-    const timers = {};
-    function toggleTimer(id, startSec) {
-      if (timers[id]) {
-        clearInterval(timers[id]);
-        timers[id] = null;
+    // Timer state
+    let timerSeconds = 10.0;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    // Dares state
+    let currentDareIntensity = 'Suave';
+    let currentDareIndex = 0;
+
+    // Players state (localStorage)
+    let playersList = JSON.parse(localStorage.getItem('9410_players') || '["Lucas", "Sofi", "Nico", "Mati"]');
+
+    // Sobriety Test state
+    let reflexState = 'idle'; // idle | waiting | ready | done
+    let reflexTimeout = null;
+    let reflexStartTime = 0;
+    let reflexScoreMs = 0;
+    let dictionScore = true;
+
+    // -----------------------------------------------------------------------
+    // NAVEGACIÓN Y MENÚ DESPLEGABLE
+    // -----------------------------------------------------------------------
+    function toggleMenu(forceClose = false) {
+      const drawer = document.getElementById('mainDrawer');
+      const btn = document.getElementById('menuToggleBtn');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      const label = document.getElementById('menuBtnLabel');
+
+      const isCurrentlyOpen = !drawer.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : !isCurrentlyOpen;
+
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        label.textContent = 'CERRAR';
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        label.textContent = 'MENÚ';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function navigateTo(viewId) {
+      currentView = viewId;
+      toggleMenu(true);
+
+      // Ocultar todas las vistas
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('animate-view');
+        void target.offsetWidth; // reflow para reiniciar animación
+        target.classList.add('animate-view');
+      }
+
+      // Actualizar estado activo en el drawer
+      document.querySelectorAll('.nav-item').forEach(item => {
+        const navName = item.getAttribute('data-nav');
+        if (navName === viewId) {
+          item.classList.add('bg-white/10', 'text-white');
+          item.classList.remove('text-neutral-300');
+        } else {
+          item.classList.remove('bg-white/10', 'text-white');
+          item.classList.add('text-neutral-300');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -----------------------------------------------------------------------
+    // ORÁCULO 9410 (FRASES)
+    // -----------------------------------------------------------------------
+    function setQuoteFilter(cat) {
+      currentQuoteFilter = cat;
+      document.querySelectorAll('.qfilter-btn').forEach(btn => {
+        if (btn.getAttribute('data-qfilter') === cat) {
+          btn.className = "qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-white text-black transition-all shrink-0";
+        } else {
+          btn.className = "qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0";
+        }
+      });
+      nextQuote();
+    }
+
+    function nextQuote() {
+      const pool = currentQuoteFilter === 'todas'
+        ? QUOTES_DB
+        : QUOTES_DB.filter(q => q.cat === currentQuoteFilter);
+
+      if (pool.length === 0) return;
+
+      let candidate;
+      if (pool.length === 1) {
+        candidate = pool[0];
+      } else {
+        const currentId = QUOTES_DB[currentQuoteIndex]?.id;
+        do {
+          candidate = pool[Math.floor(Math.random() * pool.length)];
+        } while (candidate.id === currentId);
+      }
+
+      currentQuoteIndex = QUOTES_DB.findIndex(q => q.id === candidate.id);
+      renderQuote(candidate);
+    }
+
+    function renderQuote(q) {
+      document.getElementById('quoteCategoryTag').textContent = q.cat.toUpperCase();
+      document.getElementById('quoteNumber').textContent = `#${String(q.id).padStart(2, '0')}`;
+      document.getElementById('quoteTitle').textContent = q.title;
+      document.getElementById('quoteBody').textContent = q.body;
+    }
+
+    function shareCurrentQuote() {
+      const q = QUOTES_DB[currentQuoteIndex];
+      const shareText = `🍺 9410 • CERVEZA USHUAIA (#${String(q.id).padStart(2, '0')})\n"${q.title}: ${q.body}"`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: '9410 Cerveza Ushuaia',
+          text: shareText
+        }).catch(() => copyTextFallback(shareText));
+      } else {
+        copyTextFallback(shareText);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // REGLA DE RONDA + CRONÓMETRO 10s
+    // -----------------------------------------------------------------------
+    function drawRoundRule() {
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * ROUND_RULES.length);
+      } while (nextIdx === roundRuleIndex && ROUND_RULES.length > 1);
+
+      roundRuleIndex = nextIdx;
+      const rule = ROUND_RULES[roundRuleIndex];
+      const parts = rule.split(':');
+      const el = document.getElementById('roundRuleText');
+
+      if (parts.length > 1) {
+        el.innerHTML = `<strong class="text-white font-bold">${parts[0]}:</strong>${parts.slice(1).join(':')}`;
+      } else {
+        el.textContent = rule;
+      }
+    }
+
+    function toggleTimer() {
+      const startBtn = document.getElementById('timerStartBtn');
+      const resetBtn = document.getElementById('timerResetBtn');
+      const display = document.getElementById('timerDisplay');
+
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        startBtn.textContent = 'CONTINUAR';
         return;
       }
-      let current = startSec;
-      const el = document.getElementById(id);
-      el.textContent = current.toFixed(1) + "s";
-      timers[id] = setInterval(() => {
-        current -= 0.1;
-        if (current <= 0) {
-          clearInterval(timers[id]);
-          timers[id] = null;
-          el.textContent = "TIEMPO!";
-          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
-          return;
+
+      if (timerSeconds <= 0) {
+        timerSeconds = 10.0;
+      }
+
+      timerRunning = true;
+      startBtn.textContent = 'PAUSAR';
+      resetBtn.classList.remove('hidden');
+      display.classList.remove('text-alertRed');
+      display.classList.add('text-white');
+
+      timerInterval = setInterval(() => {
+        timerSeconds = Math.max(0, +(timerSeconds - 0.1).toFixed(1));
+        display.textContent = `${timerSeconds.toFixed(1)}s`;
+
+        if (timerSeconds <= 3.0 && timerSeconds > 0) {
+          display.classList.remove('text-white');
+          display.classList.add('text-amberBeer');
         }
-        el.textContent = current.toFixed(1) + "s";
+
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          display.textContent = '0.0s • ¡TIEMPO!';
+          display.classList.remove('text-amberBeer');
+          display.classList.add('text-alertRed');
+          startBtn.textContent = 'OTRA VEZ';
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        }
       }, 100);
     }
 
-    function toggleDrawer(open) {
-      document.getElementById("drawer").classList.toggle("open", open);
-      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 10.0;
+      const display = document.getElementById('timerDisplay');
+      display.textContent = '10.0s';
+      display.className = 'font-mono text-3xl font-extrabold tracking-tight text-white';
+      document.getElementById('timerStartBtn').textContent = 'INICIAR 10s';
+      document.getElementById('timerResetBtn').classList.add('hidden');
     }
 
-    function goSection(name) {
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.getElementById("sec-" + name).classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.nav === name));
-      toggleDrawer(false);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (name === "ruleta") drawWheel();
+    // -----------------------------------------------------------------------
+    // BOTÓN DE EMERGENCIA
+    // -----------------------------------------------------------------------
+    function triggerEmergency() {
+      nextEmergencyMessage();
+      document.getElementById('emergencyModal').classList.remove('hidden');
     }
 
-    function nextWelcome() {
-      welcomeIdx = (welcomeIdx + 1) % WELCOMES.length;
-      document.getElementById("welcomeHeadline").textContent = WELCOMES[welcomeIdx].title;
-      document.getElementById("welcomeSub").textContent = WELCOMES[welcomeIdx].sub;
+    function nextEmergencyMessage() {
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * EMERGENCY_MESSAGES.length);
+      } while (nextIdx === emergencyIndex);
+      emergencyIndex = nextIdx;
+      document.getElementById('emergencyMessageText').textContent = EMERGENCY_MESSAGES[emergencyIndex];
     }
 
-    function renderOracleFilters() {
-      const cats = ["TODAS", "ARRANQUE", "MITAD", "CIERRE", "USHUAIA"];
-      const box = document.getElementById("oraculoFilters");
-      box.innerHTML = "";
-      cats.forEach(c => {
-        const b = document.createElement("button");
-        b.className = "chip" + (c === oracleFilter ? " active" : "");
-        b.textContent = c;
-        b.onclick = () => { oracleFilter = c; renderOracleFilters(); drawOracle(); };
-        box.appendChild(b);
+    function closeEmergency() {
+      document.getElementById('emergencyModal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // SECCIÓN 2: JUEGOS PARA TOMAR
+    // -----------------------------------------------------------------------
+    function renderGamesList(filter = 'todos') {
+      const container = document.getElementById('gamesListContainer');
+      const filtered = filter === 'todos'
+        ? GAMES_DB
+        : GAMES_DB.filter(g => g.tags.includes(filter));
+
+      container.innerHTML = filtered.map((game, idx) => `
+        <details class="group bg-surface border border-borderSubtle rounded-2xl overflow-hidden transition-all" ${idx === 0 ? 'open' : ''}>
+          <summary class="list-none cursor-pointer p-4 flex items-center justify-between gap-3 select-none">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-amberBeer mb-0.5">${game.players}</div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-amberBeer transition-colors">${game.name}</h3>
+            </div>
+            <span class="font-mono text-xs text-neutral-400 group-open:rotate-45 transition-transform text-lg">+</span>
+          </summary>
+          <div class="px-4 pb-4 pt-1 border-t border-borderSubtle/60 space-y-3 text-sm">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-0.5">CÓMO SE JUEGA</span>
+              <p class="text-neutral-300 leading-relaxed">${game.how}</p>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-0.5">EL CASTIGO / TRAGO</span>
+              <p class="text-white font-medium">${game.penalty}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-bg border border-borderSubtle">
+              <p class="text-xs text-amberBeer italic">${game.verdict}</p>
+            </div>
+          </div>
+        </details>
+      `).join('');
+    }
+
+    function filterGames(tag) {
+      document.querySelectorAll('.gfilter-btn').forEach(btn => {
+        if (btn.getAttribute('data-gfilter') === tag) {
+          btn.className = "gfilter-btn px-3 py-1.5 rounded-lg bg-white text-black font-mono text-xs font-bold uppercase shrink-0";
+        } else {
+          btn.className = "gfilter-btn px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs uppercase shrink-0";
+        }
+      });
+      renderGamesList(tag);
+    }
+
+    function generateGamePrompt(type) {
+      const box = document.getElementById('livePromptBox');
+      const tag = document.getElementById('livePromptTag');
+      const text = document.getElementById('livePromptText');
+
+      const labels = {
+        yonunca: 'CONSIGNA • YO NUNCA',
+        verdad: 'PREGUNTA • VERDAD O TRAGO',
+        cultura: 'CATEGORÍA • CULTURA CHUPÍSTICA'
+      };
+
+      const list = LIVE_PROMPTS[type];
+      const randomItem = list[Math.floor(Math.random() * list.length)];
+
+      tag.textContent = labels[type];
+      text.textContent = randomItem;
+      box.classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // SECCIÓN 3: RETOS Y PRENDAS
+    // -----------------------------------------------------------------------
+    function setDareIntensity(level) {
+      currentDareIntensity = level;
+      currentDareIndex = 0;
+
+      document.querySelectorAll('.dintensity-btn').forEach(btn => {
+        if (btn.getAttribute('data-dintensity') === level) {
+          btn.className = "dintensity-btn py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase transition-all";
+        } else {
+          btn.className = "dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all";
+        }
+      });
+
+      renderDare();
+    }
+
+    function nextDare() {
+      const list = DARES_DB[currentDareIntensity];
+      currentDareIndex = (currentDareIndex + 1) % list.length;
+      renderDare();
+    }
+
+    function renderDare() {
+      const list = DARES_DB[currentDareIntensity];
+      const item = list[currentDareIndex];
+      document.getElementById('dareBadge').textContent = `NIVEL: ${currentDareIntensity.toUpperCase()}`;
+      document.getElementById('dareCounter').textContent = `#${String(currentDareIndex + 1).padStart(2, '0')} / ${list.length}`;
+      document.getElementById('dareText').textContent = item.text;
+      document.getElementById('darePenalty').textContent = item.penalty;
+    }
+
+    // -----------------------------------------------------------------------
+    // SECCIÓN 4: HERRAMIENTAS DE PREVIA
+    // -----------------------------------------------------------------------
+    function switchTool(toolId) {
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tool-${toolId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        if (btn.getAttribute('data-toolbtn') === toolId) {
+          btn.className = "tool-btn py-2.5 px-2 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase";
+        } else {
+          btn.className = "tool-btn py-2.5 px-2 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase";
+        }
       });
     }
 
-    function drawOracle() {
-      const pool = oracleFilter === "TODAS" ? ORACLES : ORACLES.filter(o => o.cat === oracleFilter);
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      const num = Math.floor(Math.random() * 48) + 1;
-      document.getElementById("oraculoMeta").textContent = `FRASE #${num} • ${pick.cat}`;
-      document.getElementById("oraculoTitle").textContent = pick.title;
-      document.getElementById("oraculoText").textContent = pick.text;
+    // 4.1 Calculadora de Previa
+    function calculatePrevia() {
+      const people = Math.max(1, parseInt(document.getElementById('calcPeople').value) || 4);
+      const hours = Math.max(1, parseInt(document.getElementById('calcHours').value) || 3);
+      const pace = parseFloat(document.getElementById('calcPace').value) || 1.5;
+
+      const cans = Math.ceil(people * hours * pace);
+      const liters = (cans * 0.473).toFixed(1);
+      const iceBags = Math.max(1, Math.ceil(cans / 15));
+
+      document.getElementById('calcCansOutput').textContent = `${cans} latas (473 ml)`;
+      document.getElementById('calcLitersOutput').textContent = `${liters} litros totales`;
+      document.getElementById('calcIceOutput').textContent = `Hielo: ${iceBags} ${iceBags === 1 ? 'bolsa' : 'bolsas'} de 4 kg`;
+
+      let diag = "";
+      if (cans <= 8) {
+        diag = "Diagnóstico: Previa quirúrgica y civilizada. Ideal para ponerse al día sin perder la compostura.";
+      } else if (cans <= 24) {
+        diag = "Diagnóstico: Stock equilibrado. Alcanza para arreglar el país dos veces y pedir comida sin apuro.";
+      } else if (cans <= 48) {
+        diag = "Diagnóstico: Nivel festival patagónico. Aseguren espacio en la heladera y designen un DJ oficial.";
+      } else {
+        diag = "Diagnóstico: Eso ya no es una previa, es una convención internacional. Hidrátense y coordinen transporte.";
+      }
+      document.getElementById('calcHumorDiagnosis').textContent = diag;
     }
 
-    function shareOracle() {
-      const txt = `${document.getElementById("oraculoTitle").textContent}: ${document.getElementById("oraculoText").textContent} — 9410 Ushuaia`;
-      copyText(txt);
+    // 4.2 Generador de Excusas
+    function generateExcuse() {
+      const sit = document.getElementById('excuseSituation').value;
+      const list = EXCUSES_DB[sit];
+      const randomExcuse = list[Math.floor(Math.random() * list.length)];
+      document.getElementById('excuseOutput').textContent = `"${randomExcuse}"`;
     }
 
-    function drawRule() {
-      document.getElementById("roundRuleText").textContent = RULES[Math.floor(Math.random() * RULES.length)];
+    function copyExcuse() {
+      const raw = document.getElementById('excuseOutput').textContent.replace(/^"|"$/g, '');
+      copyTextFallback(raw);
     }
 
-    function renderGames() {
-      const grid = document.getElementById("gamesList");
-      grid.innerHTML = GAMES.map(g => `
-        <div class="card" style="margin-bottom:0;">
-          <span class="tag">${g.punish}</span>
-          <h3>${g.name}</h3>
-          <p>${g.how}</p>
-          <p class="muted" style="margin:0;">"${g.joke}"</p>
-        </div>
-      `).join("");
+    // 4.3 Test "¿Estoy para seguir?"
+    function handleReflexClick() {
+      const btn = document.getElementById('reflexBtn');
+
+      if (reflexState === 'idle') {
+        reflexState = 'waiting';
+        btn.textContent = 'ESPERÁ QUE SE PONGA VERDE...';
+        btn.className = "w-full py-6 rounded-xl bg-alertRed/20 border border-alertRed text-alertRed font-mono text-sm font-bold uppercase transition-all";
+
+        const delay = 1200 + Math.random() * 2200;
+        reflexTimeout = setTimeout(() => {
+          reflexState = 'ready';
+          reflexStartTime = performance.now();
+          btn.textContent = '¡TOCAR AHORA!';
+          btn.className = "w-full py-6 rounded-xl bg-emerald-500 text-black font-mono text-base font-extrabold uppercase transition-all";
+        }, delay);
+      } else if (reflexState === 'waiting') {
+        clearTimeout(reflexTimeout);
+        reflexState = 'idle';
+        btn.textContent = 'TE APURASTE • TOCÁ PARA REINTENTAR';
+        btn.className = "w-full py-6 rounded-xl bg-neutral-800 border border-borderSubtle font-mono text-xs font-bold uppercase text-amberBeer";
+      } else if (reflexState === 'ready') {
+        reflexScoreMs = Math.round(performance.now() - reflexStartTime);
+        reflexState = 'done';
+        document.getElementById('testStep1').classList.add('hidden');
+        document.getElementById('testStep2').classList.remove('hidden');
+      }
     }
 
-    function setPromptMode(mode, btn) {
-      promptMode = mode;
-      btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      drawPrompt();
+    function finishStep2(passed) {
+      dictionScore = passed;
+      document.getElementById('testStep2').classList.add('hidden');
+      document.getElementById('testStep3').classList.remove('hidden');
     }
 
-    function drawPrompt() {
-      const list = PROMPTS[promptMode];
-      document.getElementById("promptOutput").textContent = list[Math.floor(Math.random() * list.length)];
+    function finishTest(choice) {
+      document.getElementById('testStep3').classList.add('hidden');
+      const resultBox = document.getElementById('testResultBox');
+      const title = document.getElementById('testVerdictTitle');
+      const body = document.getElementById('testVerdictBody');
+
+      resultBox.classList.remove('hidden');
+
+      if (choice === 1 && dictionScore && reflexScoreMs < 550) {
+        title.textContent = `VEREDICTO: IMPECABLE (${reflexScoreMs}ms)`;
+        body.textContent = "Tus reflejos están afilados, tu dicción intacta y tu criterio es brillante. Podés seguir disfrutando tranquilo, pero el vaso de agua nunca falla.";
+      } else if (choice === 2) {
+        title.textContent = "VEREDICTO: MODO AVIÓN URGENTE";
+        body.textContent = `Reaccionaste en ${reflexScoreMs}ms, pero querer mandar ese audio a las 3:45 AM es señal clara de cambiar la cerveza por agua y algo para comer ya mismo.`;
+      } else {
+        title.textContent = `VEREDICTO: MODO PILOTO AUTOMÁTICO (${reflexScoreMs}ms)`;
+        body.textContent = "Tu entusiasmo supera tu coordinación actual. Buen momento para bajar un cambio, hidratarte y dejar las ideas brillantes para mañana al mediodía.";
+      }
     }
+
+    function resetSobrietyTest() {
+      reflexState = 'idle';
+      clearTimeout(reflexTimeout);
+      const btn = document.getElementById('reflexBtn');
+      btn.textContent = 'TOCAR PARA INICIAR REFLEJOS';
+      btn.className = "w-full py-6 rounded-xl bg-neutral-800 border border-borderSubtle font-mono text-sm font-bold uppercase text-white transition-all";
+
+      document.getElementById('testResultBox').classList.add('hidden');
+      document.getElementById('testStep2').classList.add('hidden');
+      document.getElementById('testStep3').classList.add('hidden');
+      document.getElementById('testStep1').classList.remove('hidden');
+    }
+
+    // 4.4 Sorteador de Víctima / Repartidor de Culpas
+    function renderPlayersChips() {
+      const container = document.getElementById('playersChips');
+      if (playersList.length === 0) {
+        container.innerHTML = `<span class="text-xs text-neutral-500 italic">Agregá al menos 2 nombres para sortear.</span>`;
+        return;
+      }
+      container.innerHTML = playersList.map((name, index) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg border border-borderSubtle text-xs font-mono text-white">
+          ${escapeHtml(name)}
+          <button onclick="removePlayer(${index})" class="text-neutral-500 hover:text-alertRed font-bold">×</button>
+        </span>
+      `).join('');
+    }
+
+    function addPlayer() {
+      const input = document.getElementById('playerNameInput');
+      const val = input.value.trim();
+      if (!val) return;
+      playersList.push(val);
+      localStorage.setItem('9410_players', JSON.stringify(playersList));
+      input.value = '';
+      renderPlayersChips();
+    }
+
+    function removePlayer(idx) {
+      playersList.splice(idx, 1);
+      localStorage.setItem('9410_players', JSON.stringify(playersList));
+      renderPlayersChips();
+    }
+
+    function spinVictim() {
+      if (playersList.length < 1) {
+        showToast('Sumá al menos un nombre primero');
+        return;
+      }
+      const winner = playersList[Math.floor(Math.random() * playersList.length)];
+      const duty = document.getElementById('dutySelect').value;
+
+      document.getElementById('victimWinnerName').textContent = winner;
+      document.getElementById('victimDutyText').textContent = `Le toca ${duty}. Sin apelaciones.`;
+      document.getElementById('victimResultBox').classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // SECCIÓN 5: REGLA DE LA CASA (LOCALSTORAGE)
+    // -----------------------------------------------------------------------
+    function loadHouseRule() {
+      const saved = localStorage.getItem('9410_house_rule') || '';
+      const bar = document.getElementById('pinnedHouseRuleBar');
+      const textEl = document.getElementById('pinnedHouseRuleText');
+      const inputEl = document.getElementById('houseRuleInput');
+
+      if (inputEl) inputEl.value = saved;
+
+      if (saved.trim().length > 0) {
+        textEl.textContent = saved;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function saveHouseRule() {
+      const val = document.getElementById('houseRuleInput').value.trim();
+      localStorage.setItem('9410_house_rule', val);
+      loadHouseRule();
+      showToast(val ? 'Regla fijada en la pantalla' : 'Regla eliminada');
+    }
+
+    function clearHouseRule() {
+      localStorage.removeItem('9410_house_rule');
+      document.getElementById('houseRuleInput').value = '';
+      loadHouseRule();
+      showToast('Regla de la casa borrada');
+    }
+
+    function applyPresetHouseRule(ruleText) {
+      document.getElementById('houseRuleInput').value = ruleText;
+      saveHouseRule();
+    }
+
+    // -----------------------------------------------------------------------
+    // UTILIDADES GENERALES (PORTAPAPELES, TOAST, ESCAPE HTML)
+    // -----------------------------------------------------------------------
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copiado al portapapeles');
+      } catch (e) {
+        showToast('No se pudo copiar');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+
+    // -----------------------------------------------------------------------
+    // BIENVENIDA (PAUSA INICIAL)
+    // -----------------------------------------------------------------------
+    const WELCOME_MESSAGES = [
+      { title: "La lata no venía con instrucciones, pero la noche sí.", body: "Bienvenido al lado interactivo de 9410. Pasá, chusmeá y dejá que te resolvamos la previa." },
+      { title: "No es solo una birra, es la excusa.", body: "Entraste al universo digital de 9410. Elegí tu próxima movida antes de que alguien ponga un tema horrible." },
+      { title: "Hace frío afuera, así que algo había que inventar.", body: "El rincón interactivo de 9410 en el Fin del Mundo. Si llegaste hasta acá, ya sos parte de la mesa." },
+      { title: "Código postal de la previa: 9410.", body: "Sin anuncios ni vueltas: abrí el menú, elegí un juego y que empiece la historia." },
+      { title: "Un QR, cero relleno.", body: "La mesa ya está servida. Tocá menú y decidí quién paga la próxima ronda." },
+      { title: "Sur, frío y buena compañía.", body: "9410 acompaña la charla antes de que todos se pongan filosóficos." },
+      { title: "Modo grupo activado.", body: "Si nadie sabe qué hacer con la lata en la mano, este menú tiene respuestas." },
+      { title: "Bienvenidos al faro de las ideas dudosas.", body: "Entrá, probá la ruleta y prometemos no guardar registro de nada." }
+    ];
+    let welcomeIndex = 0;
+
+    function renderWelcome() {
+      const w = WELCOME_MESSAGES[welcomeIndex];
+      const t = document.getElementById('welcomeTitle');
+      const b = document.getElementById('welcomeBody');
+      const c = document.getElementById('welcomeCounter');
+      if (t) t.textContent = w.title;
+      if (b) b.textContent = w.body;
+      if (c) c.textContent = `#${String(welcomeIndex + 1).padStart(2, '0')} / ${String(WELCOME_MESSAGES.length).padStart(2, '0')}`;
+    }
+
+    function nextWelcome() {
+      welcomeIndex = (welcomeIndex + 1) % WELCOME_MESSAGES.length;
+      renderWelcome();
+    }
+
+    // -----------------------------------------------------------------------
+    // BASTA! EXPRESS
+    // -----------------------------------------------------------------------
+    const BASTA_LETTERS = 'ABCDEFGHIJKLMNOPRSTUV';
+    const BASTA_CATEGORIES = [
+      'Excusas para llegar tarde',
+      'Comidas de madrugada',
+      'Cosas que llevás al sur',
+      'Canciones de previa',
+      'Marcas de birra o snacks'
+    ];
+    let bastaSec = 15.0, bastaTimer = null;
 
     function newBastaRound() {
-      document.getElementById("bastaLetter").textContent = BASTA_LETTERS[Math.floor(Math.random() * BASTA_LETTERS.length)];
-      document.getElementById("bastaCategory").textContent = BASTA_CATS[Math.floor(Math.random() * BASTA_CATS.length)];
-      if (timers.bastaTimer) { clearInterval(timers.bastaTimer); timers.bastaTimer = null; }
-      document.getElementById("bastaTimer").textContent = "15.0s";
+      clearInterval(bastaTimer);
+      bastaTimer = null;
+      bastaSec = 15.0;
+      document.getElementById('bastaLetter').textContent = BASTA_LETTERS[Math.floor(Math.random() * BASTA_LETTERS.length)];
+      document.getElementById('bastaCategory').textContent = BASTA_CATEGORIES[Math.floor(Math.random() * BASTA_CATEGORIES.length)];
+      document.getElementById('bastaTimerDisplay').textContent = '15.0s';
+      document.getElementById('bastaTimerBtn').textContent = 'INICIAR 15s';
     }
+
+    function toggleBastaTimer() {
+      const btn = document.getElementById('bastaTimerBtn');
+      const disp = document.getElementById('bastaTimerDisplay');
+      if (bastaTimer) {
+        clearInterval(bastaTimer);
+        bastaTimer = null;
+        btn.textContent = 'CONTINUAR';
+        return;
+      }
+      if (bastaSec <= 0) bastaSec = 15.0;
+      btn.textContent = 'PAUSAR';
+      bastaTimer = setInterval(() => {
+        bastaSec = Math.max(0, +(bastaSec - 0.1).toFixed(1));
+        disp.textContent = `${bastaSec.toFixed(1)}s`;
+        if (bastaSec <= 0) {
+          clearInterval(bastaTimer);
+          bastaTimer = null;
+          disp.textContent = '¡BASTA!';
+          btn.textContent = 'OTRA VEZ';
+          if (navigator.vibrate) navigator.vibrate([160, 80, 160]);
+        }
+      }, 100);
+    }
+
+    // -----------------------------------------------------------------------
+    // ¿QUIÉN SOY?
+    // -----------------------------------------------------------------------
+    const WHO_DECK = [
+      { cat: 'COMIDA FUEGUINA', word: 'Centolla' },
+      { cat: 'LUGAR / ÍCONO', word: 'Faro Les Éclaireurs' },
+      { cat: 'CLÁSICO DE MESA', word: 'Choripán' },
+      { cat: 'FAUNA LOCAL', word: 'Pingüino' },
+      { cat: 'RITUAL', word: 'Mate' },
+      { cat: 'PERSONAJE', word: 'El DJ improvisado' }
+    ];
+    let whoIdx = 0, whoShown = false, whoQuestions = 0;
 
     function renderWho() {
-      const item = WHO_WORDS[whoIdx];
-      document.getElementById("whoCategory").textContent = item.cat;
-      document.getElementById("whoWord").textContent = whoRevealed ? item.word : "• • • • •";
-      document.getElementById("btnRevealWho").textContent = whoRevealed ? "OCULTAR PALABRA" : "MOSTRAR PALABRA";
-      document.getElementById("whoCount").textContent = whoCount;
+      const item = WHO_DECK[whoIdx];
+      document.getElementById('whoCat').textContent = item.cat;
+      document.getElementById('whoWord').textContent = whoShown ? item.word : '• • • • •';
+      document.getElementById('whoRevealBtn').textContent = whoShown ? 'OCULTAR PALABRA' : 'MOSTRAR PALABRA';
+      document.getElementById('whoCount').textContent = whoQuestions;
     }
-    function toggleRevealWho() { whoRevealed = !whoRevealed; renderWho(); }
-    function nextWhoWord() { whoIdx = (whoIdx + 1) % WHO_WORDS.length; whoRevealed = false; renderWho(); }
-    function addWhoCount(n) { if (whoCount < 20) { whoCount += n; renderWho(); } }
-    function resetWhoCount() { whoCount = 0; renderWho(); }
+    function toggleWhoReveal() { whoShown = !whoShown; renderWho(); }
+    function nextWhoWord() { whoIdx = (whoIdx + 1) % WHO_DECK.length; whoShown = false; renderWho(); }
+    function stepWhoCount(d) { whoQuestions = Math.max(0, Math.min(20, whoQuestions + d)); renderWho(); }
+    function resetWhoCount() { whoQuestions = 0; renderWho(); }
 
-    function drawWheel() {
-      const canvas = document.getElementById("wheelCanvas");
-      const ctx = canvas.getContext("2d");
+    // -----------------------------------------------------------------------
+    // RULETA 9410
+    // -----------------------------------------------------------------------
+    const RULETA_SLOTS = [
+      'BRINDIS 9410',
+      'SALVAVIDAS',
+      'TOMÁS 3 TRAGOS',
+      'FONDO BLANCO',
+      'REGALÁS TU BIRRA',
+      'TODOS TOMAN 1',
+      'ELEGÍS VÍCTIMA',
+      'PASÁS TURNO'
+    ];
+    let ruletaAngle = 0, ruletaSpinning = false;
+
+    function drawRuleta() {
+      const canvas = document.getElementById('ruletaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
       const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
-      const n = WHEEL_ITEMS.length;
+      const n = RULETA_SLOTS.length;
       const arc = (Math.PI * 2) / n;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       for (let i = 0; i < n; i++) {
-        const start = wheelAngle + i * arc;
+        const start = ruletaAngle + i * arc;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, r, start, start + arc);
-        ctx.fillStyle = i % 2 === 0 ? "#facc15" : "#181818";
+        ctx.fillStyle = i % 2 === 0 ? '#EAB308' : '#121212';
         ctx.fill();
-        ctx.strokeStyle = "#0a0a0a";
+        ctx.strokeStyle = '#0A0A0A';
         ctx.lineWidth = 2;
         ctx.stroke();
 
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(start + arc / 2);
-        ctx.fillStyle = i % 2 === 0 ? "#0a0a0a" : "#f5f5f5";
-        ctx.font = "bold 12px sans-serif";
-        ctx.textAlign = "right";
-        ctx.fillText(WHEEL_ITEMS[i].slice(0, 18), r - 12, 4);
+        ctx.fillStyle = i % 2 === 0 ? '#0A0A0A' : '#F5F5F5';
+        ctx.font = 'bold 11px monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(RULETA_SLOTS[i], r - 10, 4);
         ctx.restore();
       }
       ctx.beginPath();
-      ctx.arc(cx, cy, 26, 0, Math.PI * 2);
-      ctx.fillStyle = "#0a0a0a";
+      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx.fillStyle = '#0A0A0A';
       ctx.fill();
-      ctx.fillStyle = "#facc15";
-      ctx.font = "bold 11px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("9410", cx, cy + 4);
+      ctx.fillStyle = '#EAB308';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('9410', cx, cy + 4);
     }
 
-    function spinWheel() {
-      if (spinning) return;
-      spinning = true;
-      const extra = Math.PI * 6 + Math.random() * Math.PI * 4;
-      const target = wheelAngle + extra;
-      const start = performance.now();
-      const dur = 2400;
-      const initial = wheelAngle;
+    function spinRuleta() {
+      if (ruletaSpinning) return;
+      ruletaSpinning = true;
+      const startAngle = ruletaAngle;
+      const targetAngle = startAngle + Math.PI * 6 + Math.random() * Math.PI * 4;
+      const startTime = performance.now();
+      const duration = 2200;
 
       function frame(now) {
-        const t = Math.min(1, (now - start) / dur);
+        const t = Math.min(1, (now - startTime) / duration);
         const ease = 1 - Math.pow(1 - t, 3);
-        wheelAngle = initial + (target - initial) * ease;
-        drawWheel();
+        ruletaAngle = startAngle + (targetAngle - startAngle) * ease;
+        drawRuleta();
         if (t < 1) {
           requestAnimationFrame(frame);
         } else {
-          spinning = false;
-          const n = WHEEL_ITEMS.length;
+          ruletaSpinning = false;
+          const n = RULETA_SLOTS.length;
           const arc = (Math.PI * 2) / n;
-          const pointerAngle = (Math.PI * 1.5 - wheelAngle) % (Math.PI * 2);
-          const norm = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
-          const idx = Math.floor(norm / arc) % n;
-          document.getElementById("wheelResult").textContent = WHEEL_ITEMS[idx];
+          const pointer = ((Math.PI * 1.5 - ruletaAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(pointer / arc) % n;
+          document.getElementById('ruletaResult').textContent = 'Resultado: ' + RULETA_SLOTS[idx];
         }
       }
       requestAnimationFrame(frame);
     }
 
-    function setRetoLevel(level, btn) {
-      retoLevel = level;
-      btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      drawReto();
-    }
-
-    function drawReto() {
-      const list = RETOS[retoLevel];
-      const idx = Math.floor(Math.random() * list.length);
-      document.getElementById("retoCounter").textContent = `RETO • ${retoLevel.toUpperCase()}`;
-      document.getElementById("retoText").textContent = list[idx];
-    }
-
-    function calcPrevia() {
-      const p = Math.max(1, Number(document.getElementById("calcPeople").value) || 1);
-      const h = Math.max(1, Number(document.getElementById("calcHours").value) || 1);
-      const cans = Math.ceil(p * h * 1.5);
-      document.getElementById("calcResult").textContent = `Estimado sugerido: ${cans} latas (473 ml) para la ronda.`;
-    }
-
-    function drawExcuse() {
-      document.getElementById("excuseText").textContent = EXCUSES[Math.floor(Math.random() * EXCUSES.length)];
-    }
-
-    function answerCheck(val) {
-      const map = {
-        bien: "Aprobado por el comité de la previa. Seguí con criterio.",
-        maso: "Tolerancia amarilla: intercalá un vaso de agua.",
-        agua: "Excelente decisión. El faro sigue ahí mañana."
-      };
-      document.getElementById("checkVerdict").textContent = map[val];
-    }
-
-    let victims = JSON.parse(localStorage.getItem("9410_victims") || '["Lucas","Sofi","Martín"]');
-    function renderVictims() {
-      document.getElementById("victimList").textContent = "En la bolsa: " + (victims.join(", ") || "nadie");
-    }
-    function addVictim() {
-      const input = document.getElementById("victimInput");
-      const name = input.value.trim();
-      if (!name) return;
-      victims.push(name);
-      localStorage.setItem("9410_victims", JSON.stringify(victims));
-      input.value = "";
-      renderVictims();
-    }
-    function pickVictim() {
-      if (!victims.length) return;
-      const pick = victims[Math.floor(Math.random() * victims.length)];
-      document.getElementById("victimPicked").textContent = "Le tocó a: " + pick;
-    }
-
-    function triggerEmergency() {
-      document.getElementById("emergencyReply").textContent = EMERGENCIES[Math.floor(Math.random() * EMERGENCIES.length)];
-    }
-
-    function saveHouseRule() {
-      const val = document.getElementById("houseRuleInput").value.trim();
-      if (!val) return;
-      localStorage.setItem("9410_house_rule", val);
-      document.getElementById("houseRuleDisplay").textContent = val;
-    }
-
-    function copyText(txt) {
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-    }
-
-    renderOracleFilters();
-    drawOracle();
-    renderGames();
-    drawPrompt();
-    renderWho();
-    drawWheel();
-    drawReto();
-    renderVictims();
-    const savedRule = localStorage.getItem("9410_house_rule");
-    if (savedRule) document.getElementById("houseRuleDisplay").textContent = savedRule;
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWelcome();
+      renderQuote(QUOTES_DB[currentQuoteIndex]);
+      renderGamesList('todos');
+      renderDare();
+      renderPlayersChips();
+      loadHouseRule();
+      renderWho();
+      drawRuleta();
+    });
   </script>
 </body>
 </html>
