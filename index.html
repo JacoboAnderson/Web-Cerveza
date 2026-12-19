@@ -663,41 +663,39 @@
           <div id="victimWinnerName" class="font-display font-bold text-2xl text-white uppercase">LUCAS</div>
           <p id="victimDutyText" class="text-xs text-neutral-300"></p>
         </div>
-      </div>
-
-      <!-- HERRAMIENTA 5: PERSONALIZÁ TU PROPIA RULETA -->
-      <div class="bg-surface border border-amberBeer/40 rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-amberBeer">EDICIÓN LIBRE</span>
-            <h3 class="font-display font-bold text-lg text-white uppercase">Personalizá tu propia ruleta</h3>
+      
+        <div class="pt-5 mt-5 border-t border-borderSubtle space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-amberBeer">EDICIÓN LIBRE</span>
+              <h4 class="font-display font-bold text-base text-white uppercase">Personalizá tu propia ruleta</h4>
+            </div>
+            <span class="px-2 py-1 rounded bg-amberBeer text-black font-mono text-[10px] font-extrabold uppercase">NUEVO</span>
           </div>
-          <span class="px-2 py-1 rounded bg-amberBeer text-black font-mono text-[10px] font-extrabold uppercase">NUEVO</span>
-        </div>
-        <p class="text-xs text-neutral-400">Cargá las opciones que quiera la mesa (mínimo 2) y girá tu propio faro.</p>
+          <p class="text-xs text-neutral-400">Cargá las opciones que quiera la mesa (mínimo 2) y girá tu propio faro.</p>
 
-        <div class="flex gap-2">
-          <input id="customWheelInput" type="text" placeholder="Ej: Fondo blanco, Elegís DJ, Invitás ronda..." onkeydown="if(event.key==='Enter') addCustomWheelOption()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white text-sm focus:border-amberBeer focus:outline-none" />
-          <button onclick="addCustomWheelOption()" class="px-4 py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase">Sumar</button>
-        </div>
+          <div class="flex gap-2">
+            <input id="customWheelInput" type="text" placeholder="Ej: Fondo blanco, Elegís DJ, Invitás ronda..." onkeydown="if(event.key==='Enter') addCustomWheelOption()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white text-sm focus:border-amberBeer focus:outline-none" />
+            <button onclick="addCustomWheelOption()" class="px-4 py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase">Sumar</button>
+          </div>
 
-        <div id="customWheelChips" class="flex flex-wrap gap-1.5 min-h-[2rem]"></div>
+          <div id="customWheelChips" class="flex flex-wrap gap-1.5 min-h-[2rem]"></div>
 
-        <div class="flex flex-col items-center gap-2 py-1">
-          <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amberBeer -mb-3 z-10"></div>
-          <canvas id="customRuletaCanvas" width="320" height="320" class="w-64 h-64 rounded-full border-2 border-amberBeer"></canvas>
-        </div>
+          <div class="flex flex-col items-center gap-2 py-1">
+            <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amberBeer -mb-3 z-10"></div>
+            <canvas id="customRuletaCanvas" width="320" height="320" class="w-64 h-64 rounded-full border-2 border-amberBeer"></canvas>
+          </div>
 
-        <div class="grid grid-cols-3 gap-2">
-          <button onclick="spinCustomRuleta()" class="col-span-2 py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider">GIRAR MI RULETA</button>
-          <button onclick="resetCustomWheelOptions()" class="col-span-1 py-3 rounded-xl bg-bg border border-borderSubtle text-neutral-300 font-mono text-xs uppercase">Reset</button>
-        </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="spinCustomRuleta()" class="col-span-2 py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider">GIRAR MI RULETA</button>
+            <button onclick="resetCustomWheelOptions()" class="col-span-1 py-3 rounded-xl bg-bg border border-borderSubtle text-neutral-300 font-mono text-xs uppercase">Reset</button>
+          </div>
 
-        <div id="customRuletaResult" class="bg-bg border border-borderSubtle rounded-xl p-3.5 text-center font-display font-bold text-base text-white">
-          Cargá tus opciones y girá.
+          <div id="customRuletaResult" class="bg-bg border border-borderSubtle rounded-xl p-3.5 text-center font-display font-bold text-base text-white">
+            Cargá tus opciones y girá.
+          </div>
         </div>
       </div>
-
     </section>
 
     <!-- =================================================================== -->
@@ -1578,6 +1576,7 @@
     function switchTool(toolId) {
       document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tool-${toolId}`).classList.remove('hidden');
+      if (toolId === 'victima') { renderCustomWheelChips(); drawCustomRuleta(); }
 
       document.querySelectorAll('.tool-btn').forEach(btn => {
         if (btn.getAttribute('data-toolbtn') === toolId) {
