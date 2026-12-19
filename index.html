@@ -415,66 +415,6 @@
         </div>
       </div>
 
-      
-      <!-- BASTA! EXPRESS (DEL VIDEO) -->
-      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">NUEVO • BASTA! EXPRESS</span>
-          <span id="bastaTimerDisplay" class="font-mono text-sm font-extrabold text-white">15.0s</span>
-        </div>
-        <div class="grid grid-cols-3 gap-3 items-center bg-bg border border-borderSubtle rounded-xl p-4">
-          <div class="text-center border-r border-borderSubtle pr-2">
-            <div class="font-mono text-[10px] uppercase text-neutral-500">LETRA</div>
-            <div id="bastaLetter" class="font-display font-bold text-4xl text-amberBeer">M</div>
-          </div>
-          <div class="col-span-2">
-            <div class="font-mono text-[10px] uppercase text-neutral-500">CATEGORÍA</div>
-            <div id="bastaCategory" class="font-display font-bold text-base text-white">Excusas para llegar tarde</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="newBastaRound()" class="py-3 rounded-xl bg-white hover:bg-neutral-200 text-black font-display font-bold text-xs uppercase tracking-wider">NUEVA LETRA</button>
-          <button id="bastaTimerBtn" onclick="toggleBastaTimer()" class="py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-mono text-xs font-extrabold uppercase tracking-wider">INICIAR 15s</button>
-        </div>
-      </div>
-
-      <!-- ¿QUIÉN SOY? (DEL VIDEO) -->
-      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">NUEVO • ¿QUIÉN SOY?</span>
-          <span class="font-mono text-xs text-neutral-400">PREGUNTAS: <strong id="whoCount" class="text-white">0</strong>/20</span>
-        </div>
-        <div class="bg-bg border border-borderSubtle rounded-xl p-4 text-center space-y-1">
-          <div id="whoCat" class="font-mono text-[10px] uppercase text-amberBeer">COMIDA FUEGUINA</div>
-          <div id="whoWord" class="font-display font-bold text-2xl text-white">• • • • •</div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="whoRevealBtn" onclick="toggleWhoReveal()" class="py-3 rounded-xl bg-white hover:bg-neutral-200 text-black font-display font-bold text-xs uppercase tracking-wider">MOSTRAR PALABRA</button>
-          <button onclick="nextWhoWord()" class="py-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-white font-mono text-xs font-bold uppercase tracking-wider">SIGUIENTE</button>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="stepWhoCount(1)" class="px-3 py-1.5 rounded-lg bg-bg border border-borderSubtle font-mono text-xs text-white">+1 Pregunta</button>
-          <button onclick="stepWhoCount(-1)" class="px-3 py-1.5 rounded-lg bg-bg border border-borderSubtle font-mono text-xs text-neutral-400">-1</button>
-          <button onclick="resetWhoCount()" class="ml-auto px-3 py-1.5 rounded-lg bg-bg border border-borderSubtle font-mono text-xs text-neutral-400">Reset</button>
-        </div>
-      </div>
-
-      <!-- RULETA 9410 (DEL VIDEO) -->
-      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">NUEVO • RULETA 9410</span>
-          <span class="font-mono text-[10px] uppercase text-neutral-500">AZAR DE MESA</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amberBeer -mb-3 z-10"></div>
-          <canvas id="ruletaCanvas" width="320" height="320" class="w-64 h-64 rounded-full border-2 border-amberBeer"></canvas>
-        </div>
-        <button id="ruletaSpinBtn" onclick="spinRuleta()" class="w-full py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider">GIRAR RULETA</button>
-        <div id="ruletaResult" class="bg-bg border border-borderSubtle rounded-xl p-3 text-center font-display font-bold text-base text-white">
-          Tocá girar para ver qué decide el faro.
-        </div>
-      </div>
-
       <!-- Contenedor de Acordeón de 12 Juegos -->
       <div id="gamesListContainer" class="space-y-3"></div>
     </section>
@@ -699,8 +639,8 @@
 
         <div id="playersChips" class="flex flex-wrap gap-1.5 min-h-[2rem]"></div>
 
-        <div>
-          <label class="block font-mono text-[11px] uppercase text-neutral-400 mb-1.5">¿Para qué sorteamos?</label>
+        <div class="space-y-2">
+          <label class="block font-mono text-[11px] uppercase text-neutral-400">¿Para qué sorteamos?</label>
           <select id="dutySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white font-mono text-xs uppercase focus:border-amberBeer focus:outline-none">
             <option value="abrir la próxima ronda de 9410">Abrir / servir la próxima ronda</option>
             <option value="poner el próximo tema en el parlante">Elegir el próximo tema</option>
@@ -708,6 +648,10 @@
             <option value="ir a buscar hielo o vasos">Ir a buscar hielo o vasos</option>
             <option value="tomar un trago de honor ahora mismo">Tomar un trago de honor ahora</option>
           </select>
+          <div class="flex gap-2">
+            <input id="customDutyInput" type="text" placeholder="O escribí tu propia tarea (ej. contar un chiste malo)" onkeydown="if(event.key==='Enter') addCustomDuty()" class="flex-1 px-3.5 py-2 rounded-xl bg-bg border border-borderSubtle text-white text-xs focus:border-amberBeer focus:outline-none" />
+            <button onclick="addCustomDuty()" class="px-3.5 py-2 rounded-xl bg-surfaceHover border border-borderSubtle text-amberBeer font-mono text-xs font-bold uppercase">+ Tarea</button>
+          </div>
         </div>
 
         <button onclick="spinVictim()" class="w-full py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider">
@@ -720,6 +664,40 @@
           <p id="victimDutyText" class="text-xs text-neutral-300"></p>
         </div>
       </div>
+
+      <!-- HERRAMIENTA 5: PERSONALIZÁ TU PROPIA RULETA -->
+      <div class="bg-surface border border-amberBeer/40 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-amberBeer">EDICIÓN LIBRE</span>
+            <h3 class="font-display font-bold text-lg text-white uppercase">Personalizá tu propia ruleta</h3>
+          </div>
+          <span class="px-2 py-1 rounded bg-amberBeer text-black font-mono text-[10px] font-extrabold uppercase">NUEVO</span>
+        </div>
+        <p class="text-xs text-neutral-400">Cargá las opciones que quiera la mesa (mínimo 2) y girá tu propio faro.</p>
+
+        <div class="flex gap-2">
+          <input id="customWheelInput" type="text" placeholder="Ej: Fondo blanco, Elegís DJ, Invitás ronda..." onkeydown="if(event.key==='Enter') addCustomWheelOption()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white text-sm focus:border-amberBeer focus:outline-none" />
+          <button onclick="addCustomWheelOption()" class="px-4 py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase">Sumar</button>
+        </div>
+
+        <div id="customWheelChips" class="flex flex-wrap gap-1.5 min-h-[2rem]"></div>
+
+        <div class="flex flex-col items-center gap-2 py-1">
+          <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amberBeer -mb-3 z-10"></div>
+          <canvas id="customRuletaCanvas" width="320" height="320" class="w-64 h-64 rounded-full border-2 border-amberBeer"></canvas>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="spinCustomRuleta()" class="col-span-2 py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider">GIRAR MI RULETA</button>
+          <button onclick="resetCustomWheelOptions()" class="col-span-1 py-3 rounded-xl bg-bg border border-borderSubtle text-neutral-300 font-mono text-xs uppercase">Reset</button>
+        </div>
+
+        <div id="customRuletaResult" class="bg-bg border border-borderSubtle rounded-xl p-3.5 text-center font-display font-bold text-base text-white">
+          Cargá tus opciones y girá.
+        </div>
+      </div>
+
     </section>
 
     <!-- =================================================================== -->
@@ -1040,27 +1018,27 @@
         name: "Basta! Express (15s)",
         players: "2 a 15 jugadores",
         tags: ["pareja", "grupo", "sin-elementos"],
-        how: "Usá el bloque Basta! Express de arriba: sale una letra y una categoría. Todos tienen 15 segundos para decir una palabra válida sin repetir.",
-        penalty: "1 trago o prenda el que se queda en blanco o repite.",
-        verdict: "Veredicto 9410: Ideal para cortar charlas largas con reflejos."
+        how: "Letra + categoría con reloj de 15 segundos.",
+        penalty: "1 trago si te quedás en blanco o repetís.",
+        verdict: "Veredicto 9410: Reflejos bajo presión."
       },
       {
         id: "quiensoy",
         name: "¿Quién Soy?",
         players: "3 a 15 jugadores",
         tags: ["grupo", "sin-elementos"],
-        how: "Un jugador revela la palabra secreta solo para sí (o la pone en la frente del resto) y el grupo responde solo Sí o No hasta 20 preguntas.",
-        penalty: "Si no adivina en 20 preguntas, toma 2 tragos.",
-        verdict: "Veredicto 9410: Clásico infalible con guiños bien fueguinos."
+        how: "Mostrale la palabra solo al que adivina; el resto responde Sí o No hasta 20 preguntas.",
+        penalty: "2 tragos si no adivina.",
+        verdict: "Veredicto 9410: Clásico fueguino."
       },
       {
         id: "ruleta9410",
         name: "Ruleta 9410",
         players: "2 a 15 jugadores",
         tags: ["pareja", "grupo", "sin-elementos"],
-        how: "Girás la ruleta de canvas en esta misma pantalla y cumplís lo que marque la flecha.",
-        penalty: "Según casillero: brindis, salvavidas, tragos o elección.",
-        verdict: "Veredicto 9410: Sin excusas contra el azar."
+        how: "Girás el faro sin puntos y cumplís lo que marque.",
+        penalty: "Según casillero.",
+        verdict: "Veredicto 9410: Azar de mesa."
       }
     ];
 
@@ -1417,14 +1395,106 @@
     // -----------------------------------------------------------------------
     // SECCIÓN 2: JUEGOS PARA TOMAR
     // -----------------------------------------------------------------------
+    function renderInteractiveGameBody(game) {
+      if (game.id === 'basta') {
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-white text-black font-mono text-[10px] font-extrabold uppercase">BASTA! EXPRESS</span>
+              <span class="font-mono text-xs font-bold text-neutral-400">15 SEGUNDOS</span>
+            </div>
+            <div class="bg-bg border border-borderSubtle rounded-xl p-4 text-center">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">LETRA DE LA RONDA</div>
+              <div id="bastaLetter" class="font-display font-bold text-5xl text-amberBeer mt-1">M</div>
+            </div>
+            <div class="bg-bg border border-borderSubtle rounded-xl p-3.5 text-center">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">CATEGORÍA</div>
+              <div id="bastaCategory" class="font-display font-bold text-base text-white mt-0.5">Excusas para llegar tarde</div>
+            </div>
+            <div class="bg-bg border border-borderSubtle rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">RELOJ BASTA!</div>
+                <div id="bastaTimerDisplay" class="font-mono text-2xl font-extrabold text-white">15.0s</div>
+              </div>
+              <button id="bastaTimerBtn" onclick="toggleBastaTimer()" class="px-4 py-2.5 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-mono text-xs font-extrabold uppercase">INICIAR 15S</button>
+            </div>
+            <button onclick="newBastaRound()" class="w-full py-3.5 rounded-xl bg-white hover:bg-neutral-200 text-black font-display font-bold text-xs uppercase tracking-wider">NUEVA RONDA</button>
+          </div>
+        `;
+      }
+      if (game.id === 'quiensoy') {
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded bg-white text-black font-mono text-[10px] font-extrabold uppercase">¿QUÉ SOY?</span>
+              <span id="whoCat" class="px-2.5 py-1 rounded bg-amberBeer/15 border border-amberBeer/40 text-amberBeer font-mono text-[10px] font-bold uppercase">COMIDA FUEGUINA</span>
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              Mostrale la palabra solo al que adivina. El resto pregunta por sí o por no: <em class="text-neutral-400">"¿Es comida? ¿Es blanco? ¿Es un superhéroe?"</em>
+            </p>
+            <div class="bg-bg border border-borderSubtle rounded-xl p-5 text-center">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-1">PALABRA SECRETA</div>
+              <div id="whoWord" class="font-display font-bold text-3xl text-white">Centolla</div>
+            </div>
+            <button id="whoRevealBtn" onclick="toggleWhoReveal()" class="w-full py-3.5 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-xs uppercase tracking-wider">OCULTAR PALABRA</button>
+            <div class="bg-bg border border-borderSubtle rounded-xl p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-mono text-[10px] uppercase text-neutral-500">PREGUNTAS</div>
+                <div class="font-mono text-xl font-extrabold text-white"><span id="whoCount">0</span> / 20</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="resetWhoCount()" class="px-3 py-2 rounded-lg bg-surface border border-borderSubtle font-mono text-xs uppercase text-neutral-300">RESET</button>
+                <button onclick="stepWhoCount(1)" class="px-4 py-2 rounded-lg bg-white text-black font-mono text-xs font-extrabold">+1</button>
+              </div>
+            </div>
+            <button onclick="nextWhoWord()" class="w-full py-3 rounded-xl bg-bg hover:bg-surfaceHover border border-borderSubtle text-white font-mono text-xs font-bold uppercase tracking-wider">SIGUIENTE PALABRA</button>
+          </div>
+        `;
+      }
+      if (game.id === 'ruleta9410') {
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-white text-black font-mono text-[10px] font-extrabold uppercase">RULETA 9410</span>
+              <span class="font-mono text-[11px] font-bold uppercase text-amberBeer">SIN PUNTOS</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 py-1">
+              <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amberBeer -mb-3 z-10"></div>
+              <canvas id="ruletaCanvas" width="320" height="320" class="w-64 h-64 rounded-full border-2 border-amberBeer"></canvas>
+            </div>
+            <button id="ruletaSpinBtn" onclick="spinRuleta()" class="w-full py-3.5 rounded-xl bg-amberBeer hover:bg-amberBeerDark text-black font-display font-bold text-sm uppercase tracking-wider">GIRAR RULETA</button>
+            <div class="bg-bg border border-borderSubtle rounded-xl p-3.5">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-1">RESULTADO DE LA MESA</div>
+              <div id="ruletaResult" class="font-display font-bold text-base text-white">Tocá girar para que el faro decida.</div>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="space-y-3 text-sm">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-0.5">CÓMO SE JUEGA</span>
+            <p class="text-neutral-300 leading-relaxed">${game.how}</p>
+          </div>
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-0.5">EL CASTIGO / TRAGO</span>
+            <p class="text-white font-medium">${game.penalty}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-bg border border-borderSubtle">
+            <p class="text-xs text-amberBeer italic">${game.verdict}</p>
+          </div>
+        </div>
+      `;
+    }
+
     function renderGamesList(filter = 'todos') {
       const container = document.getElementById('gamesListContainer');
       const filtered = filter === 'todos'
         ? GAMES_DB
         : GAMES_DB.filter(g => g.tags.includes(filter));
 
-      container.innerHTML = filtered.map((game, idx) => `
-        <details class="group bg-surface border border-borderSubtle rounded-2xl overflow-hidden transition-all" ${idx === 0 ? 'open' : ''}>
+      container.innerHTML = filtered.map((game) => `
+        <details class="group bg-surface border border-borderSubtle rounded-2xl overflow-hidden transition-all" ontoggle="if(this.open && '${game.id}'==='ruleta9410'){drawRuleta();}if(this.open && '${game.id}'==='quiensoy'){renderWho();}">
           <summary class="list-none cursor-pointer p-4 flex items-center justify-between gap-3 select-none">
             <div>
               <div class="font-mono text-[10px] uppercase tracking-wider text-amberBeer mb-0.5">${game.players}</div>
@@ -1432,18 +1502,8 @@
             </div>
             <span class="font-mono text-xs text-neutral-400 group-open:rotate-45 transition-transform text-lg">+</span>
           </summary>
-          <div class="px-4 pb-4 pt-1 border-t border-borderSubtle/60 space-y-3 text-sm">
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-0.5">CÓMO SE JUEGA</span>
-              <p class="text-neutral-300 leading-relaxed">${game.how}</p>
-            </div>
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-0.5">EL CASTIGO / TRAGO</span>
-              <p class="text-white font-medium">${game.penalty}</p>
-            </div>
-            <div class="p-3 rounded-xl bg-bg border border-borderSubtle">
-              <p class="text-xs text-amberBeer italic">${game.verdict}</p>
-            </div>
+          <div class="px-4 pb-4 pt-2 border-t border-borderSubtle/60">
+            ${renderInteractiveGameBody(game)}
           </div>
         </details>
       `).join('');
@@ -1754,9 +1814,6 @@
     }
 
 
-    // -----------------------------------------------------------------------
-    // BIENVENIDA (PAUSA INICIAL)
-    // -----------------------------------------------------------------------
     const WELCOME_MESSAGES = [
       { title: "La lata no venía con instrucciones, pero la noche sí.", body: "Bienvenido al lado interactivo de 9410. Pasá, chusmeá y dejá que te resolvamos la previa." },
       { title: "No es solo una birra, es la excusa.", body: "Entraste al universo digital de 9410. Elegí tu próxima movida antes de que alguien ponga un tema horrible." },
@@ -1768,170 +1825,189 @@
       { title: "Bienvenidos al faro de las ideas dudosas.", body: "Entrá, probá la ruleta y prometemos no guardar registro de nada." }
     ];
     let welcomeIndex = 0;
-
     function renderWelcome() {
       const w = WELCOME_MESSAGES[welcomeIndex];
-      const t = document.getElementById('welcomeTitle');
-      const b = document.getElementById('welcomeBody');
-      const c = document.getElementById('welcomeCounter');
-      if (t) t.textContent = w.title;
-      if (b) b.textContent = w.body;
-      if (c) c.textContent = `#${String(welcomeIndex + 1).padStart(2, '0')} / ${String(WELCOME_MESSAGES.length).padStart(2, '0')}`;
+      document.getElementById('welcomeTitle').textContent = w.title;
+      document.getElementById('welcomeBody').textContent = w.body;
+      document.getElementById('welcomeCounter').textContent = `#${String(welcomeIndex + 1).padStart(2, '0')} / ${String(WELCOME_MESSAGES.length).padStart(2, '0')}`;
     }
+    function nextWelcome() { welcomeIndex = (welcomeIndex + 1) % WELCOME_MESSAGES.length; renderWelcome(); }
 
-    function nextWelcome() {
-      welcomeIndex = (welcomeIndex + 1) % WELCOME_MESSAGES.length;
-      renderWelcome();
-    }
-
-    // -----------------------------------------------------------------------
-    // BASTA! EXPRESS
-    // -----------------------------------------------------------------------
     const BASTA_LETTERS = 'ABCDEFGHIJKLMNOPRSTUV';
-    const BASTA_CATEGORIES = [
-      'Excusas para llegar tarde',
-      'Comidas de madrugada',
-      'Cosas que llevás al sur',
-      'Canciones de previa',
-      'Marcas de birra o snacks'
-    ];
+    const BASTA_CATEGORIES = ['Excusas para llegar tarde', 'Comidas de madrugada', 'Cosas que llevás al sur', 'Canciones de previa', 'Marcas de birra o snacks'];
     let bastaSec = 15.0, bastaTimer = null;
-
     function newBastaRound() {
-      clearInterval(bastaTimer);
-      bastaTimer = null;
-      bastaSec = 15.0;
+      clearInterval(bastaTimer); bastaTimer = null; bastaSec = 15.0;
       document.getElementById('bastaLetter').textContent = BASTA_LETTERS[Math.floor(Math.random() * BASTA_LETTERS.length)];
       document.getElementById('bastaCategory').textContent = BASTA_CATEGORIES[Math.floor(Math.random() * BASTA_CATEGORIES.length)];
       document.getElementById('bastaTimerDisplay').textContent = '15.0s';
-      document.getElementById('bastaTimerBtn').textContent = 'INICIAR 15s';
+      document.getElementById('bastaTimerBtn').textContent = 'INICIAR 15S';
     }
-
     function toggleBastaTimer() {
       const btn = document.getElementById('bastaTimerBtn');
       const disp = document.getElementById('bastaTimerDisplay');
-      if (bastaTimer) {
-        clearInterval(bastaTimer);
-        bastaTimer = null;
-        btn.textContent = 'CONTINUAR';
-        return;
-      }
+      if (bastaTimer) { clearInterval(bastaTimer); bastaTimer = null; btn.textContent = 'CONTINUAR'; return; }
       if (bastaSec <= 0) bastaSec = 15.0;
       btn.textContent = 'PAUSAR';
       bastaTimer = setInterval(() => {
         bastaSec = Math.max(0, +(bastaSec - 0.1).toFixed(1));
         disp.textContent = `${bastaSec.toFixed(1)}s`;
-        if (bastaSec <= 0) {
-          clearInterval(bastaTimer);
-          bastaTimer = null;
-          disp.textContent = '¡BASTA!';
-          btn.textContent = 'OTRA VEZ';
-          if (navigator.vibrate) navigator.vibrate([160, 80, 160]);
-        }
+        if (bastaSec <= 0) { clearInterval(bastaTimer); bastaTimer = null; disp.textContent = '¡BASTA!'; btn.textContent = 'OTRA VEZ'; if (navigator.vibrate) navigator.vibrate([160, 80, 160]); }
       }, 100);
     }
 
-    // -----------------------------------------------------------------------
-    // ¿QUIÉN SOY?
-    // -----------------------------------------------------------------------
     const WHO_DECK = [
       { cat: 'COMIDA FUEGUINA', word: 'Centolla' },
-      { cat: 'LUGAR / ÍCONO', word: 'Faro Les Éclaireurs' },
+      { cat: 'LUGAR / ÍCONO', word: 'Faro del Fin del Mundo' },
       { cat: 'CLÁSICO DE MESA', word: 'Choripán' },
       { cat: 'FAUNA LOCAL', word: 'Pingüino' },
       { cat: 'RITUAL', word: 'Mate' },
       { cat: 'PERSONAJE', word: 'El DJ improvisado' }
     ];
-    let whoIdx = 0, whoShown = false, whoQuestions = 0;
-
+    let whoIdx = 0, whoShown = true, whoQuestions = 0;
     function renderWho() {
       const item = WHO_DECK[whoIdx];
-      document.getElementById('whoCat').textContent = item.cat;
-      document.getElementById('whoWord').textContent = whoShown ? item.word : '• • • • •';
-      document.getElementById('whoRevealBtn').textContent = whoShown ? 'OCULTAR PALABRA' : 'MOSTRAR PALABRA';
-      document.getElementById('whoCount').textContent = whoQuestions;
+      const catEl = document.getElementById('whoCat');
+      const wordEl = document.getElementById('whoWord');
+      const btnEl = document.getElementById('whoRevealBtn');
+      const cntEl = document.getElementById('whoCount');
+      if (!wordEl) return;
+      catEl.textContent = item.cat;
+      wordEl.textContent = whoShown ? item.word : '• • • • •';
+      btnEl.textContent = whoShown ? 'OCULTAR PALABRA' : 'MOSTRAR PALABRA';
+      cntEl.textContent = whoQuestions;
     }
     function toggleWhoReveal() { whoShown = !whoShown; renderWho(); }
-    function nextWhoWord() { whoIdx = (whoIdx + 1) % WHO_DECK.length; whoShown = false; renderWho(); }
+    function nextWhoWord() { whoIdx = (whoIdx + 1) % WHO_DECK.length; whoShown = true; renderWho(); }
     function stepWhoCount(d) { whoQuestions = Math.max(0, Math.min(20, whoQuestions + d)); renderWho(); }
     function resetWhoCount() { whoQuestions = 0; renderWho(); }
 
-    // -----------------------------------------------------------------------
-    // RULETA 9410
-    // -----------------------------------------------------------------------
-    const RULETA_SLOTS = [
-      'BRINDIS 9410',
-      'SALVAVIDAS',
-      'TOMÁS 3 TRAGOS',
-      'FONDO BLANCO',
-      'REGALÁS TU BIRRA',
-      'TODOS TOMAN 1',
-      'ELEGÍS VÍCTIMA',
-      'PASÁS TURNO'
-    ];
+    const RULETA_SLOTS = ['BRINDIS OBLIGADO', 'ZAFASTE (SALVAVIDAS)', 'TOMÁS 3 TRAGOS', 'FONDO BLANCO', 'REGALÁS TU BIRRA (DER)', 'TODOS TOMAN 1 TRAGO', 'ELEGÍS QUIÉN TOMA 2', 'ÚLTIMO EN LLEGAR'];
     let ruletaAngle = 0, ruletaSpinning = false;
-
     function drawRuleta() {
       const canvas = document.getElementById('ruletaCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
-      const n = RULETA_SLOTS.length;
-      const arc = (Math.PI * 2) / n;
+      const n = RULETA_SLOTS.length, arc = (Math.PI * 2) / n;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       for (let i = 0; i < n; i++) {
         const start = ruletaAngle + i * arc;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, r, start, start + arc);
-        ctx.fillStyle = i % 2 === 0 ? '#EAB308' : '#121212';
-        ctx.fill();
-        ctx.strokeStyle = '#0A0A0A';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(start + arc / 2);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + arc);
+        ctx.fillStyle = i % 2 === 0 ? '#EAB308' : '#121212'; ctx.fill();
+        ctx.strokeStyle = '#0A0A0A'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
         ctx.fillStyle = i % 2 === 0 ? '#0A0A0A' : '#F5F5F5';
-        ctx.font = 'bold 11px monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText(RULETA_SLOTS[i], r - 10, 4);
-        ctx.restore();
+        ctx.font = 'bold 10px monospace'; ctx.textAlign = 'right';
+        ctx.fillText(RULETA_SLOTS[i].slice(0, 18), r - 10, 4); ctx.restore();
       }
-      ctx.beginPath();
-      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-      ctx.fillStyle = '#0A0A0A';
-      ctx.fill();
-      ctx.fillStyle = '#EAB308';
-      ctx.font = 'bold 10px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('9410', cx, cy + 4);
+      ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fillStyle = '#0A0A0A'; ctx.fill();
+      ctx.fillStyle = '#EAB308'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('9410', cx, cy + 4);
     }
-
     function spinRuleta() {
       if (ruletaSpinning) return;
       ruletaSpinning = true;
-      const startAngle = ruletaAngle;
-      const targetAngle = startAngle + Math.PI * 6 + Math.random() * Math.PI * 4;
-      const startTime = performance.now();
-      const duration = 2200;
-
+      const startAngle = ruletaAngle, targetAngle = startAngle + Math.PI * 6 + Math.random() * Math.PI * 4;
+      const startTime = performance.now(), duration = 2200;
       function frame(now) {
         const t = Math.min(1, (now - startTime) / duration);
-        const ease = 1 - Math.pow(1 - t, 3);
-        ruletaAngle = startAngle + (targetAngle - startAngle) * ease;
+        ruletaAngle = startAngle + (targetAngle - startAngle) * (1 - Math.pow(1 - t, 3));
         drawRuleta();
-        if (t < 1) {
-          requestAnimationFrame(frame);
-        } else {
+        if (t < 1) requestAnimationFrame(frame);
+        else {
           ruletaSpinning = false;
-          const n = RULETA_SLOTS.length;
-          const arc = (Math.PI * 2) / n;
+          const n = RULETA_SLOTS.length, arc = (Math.PI * 2) / n;
           const pointer = ((Math.PI * 1.5 - ruletaAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-          const idx = Math.floor(pointer / arc) % n;
-          document.getElementById('ruletaResult').textContent = 'Resultado: ' + RULETA_SLOTS[idx];
+          document.getElementById('ruletaResult').textContent = RULETA_SLOTS[Math.floor(pointer / arc) % n];
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    let customDuties = JSON.parse(localStorage.getItem('9410_custom_duties') || '[]');
+    function renderCustomDuties() {
+      const sel = document.getElementById('dutySelect');
+      if (!sel) return;
+      while (sel.options.length > 5) sel.remove(5);
+      customDuties.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = '★ ' + d; sel.add(o); });
+    }
+    function addCustomDuty() {
+      const inp = document.getElementById('customDutyInput');
+      const val = (inp.value || '').trim();
+      if (!val) return;
+      customDuties.push(val);
+      localStorage.setItem('9410_custom_duties', JSON.stringify(customDuties));
+      inp.value = ''; renderCustomDuties();
+      document.getElementById('dutySelect').value = val;
+      showToast('Tarea personalizada agregada');
+    }
+
+    let customWheelOptions = JSON.parse(localStorage.getItem('9410_custom_wheel') || '["BRINDIS 9410","TOMÁS 2 TRAGOS","SALVAVIDAS","ELEGÍS DJ"]');
+    let customRuletaAngle = 0, customRuletaSpinning = false;
+    function renderCustomWheelChips() {
+      const box = document.getElementById('customWheelChips');
+      if (!box) return;
+      box.innerHTML = customWheelOptions.length ? customWheelOptions.map((opt, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg border border-borderSubtle text-xs font-mono text-white">
+          ${escapeHtml(opt)} <button onclick="removeCustomWheelOption(${idx})" class="text-neutral-500 hover:text-alertRed font-bold">×</button>
+        </span>
+      `).join('') : '<span class="text-xs text-neutral-500 italic">Sumá al menos 2 opciones.</span>';
+    }
+    function addCustomWheelOption() {
+      const inp = document.getElementById('customWheelInput');
+      const val = (inp.value || '').trim();
+      if (!val) return;
+      customWheelOptions.push(val);
+      localStorage.setItem('9410_custom_wheel', JSON.stringify(customWheelOptions));
+      inp.value = ''; renderCustomWheelChips(); drawCustomRuleta();
+    }
+    function removeCustomWheelOption(idx) {
+      customWheelOptions.splice(idx, 1);
+      localStorage.setItem('9410_custom_wheel', JSON.stringify(customWheelOptions));
+      renderCustomWheelChips(); drawCustomRuleta();
+    }
+    function resetCustomWheelOptions() {
+      customWheelOptions = ["BRINDIS 9410","TOMÁS 2 TRAGOS","SALVAVIDAS","ELEGÍS DJ"];
+      localStorage.setItem('9410_custom_wheel', JSON.stringify(customWheelOptions));
+      renderCustomWheelChips(); drawCustomRuleta();
+    }
+    function drawCustomRuleta() {
+      const canvas = document.getElementById('customRuletaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
+      const items = customWheelOptions.length >= 2 ? customWheelOptions : ['OPCIÓN 1', 'OPCIÓN 2'];
+      const n = items.length, arc = (Math.PI * 2) / n;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < n; i++) {
+        const start = customRuletaAngle + i * arc;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + arc);
+        ctx.fillStyle = i % 2 === 0 ? '#EAB308' : '#121212'; ctx.fill();
+        ctx.strokeStyle = '#0A0A0A'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
+        ctx.fillStyle = i % 2 === 0 ? '#0A0A0A' : '#F5F5F5';
+        ctx.font = 'bold 10px monospace'; ctx.textAlign = 'right';
+        ctx.fillText(String(items[i]).slice(0, 18), r - 10, 4); ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fillStyle = '#0A0A0A'; ctx.fill();
+      ctx.fillStyle = '#EAB308'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('9410', cx, cy + 4);
+    }
+    function spinCustomRuleta() {
+      if (customRuletaSpinning) return;
+      const items = customWheelOptions.length >= 2 ? customWheelOptions : ['OPCIÓN 1', 'OPCIÓN 2'];
+      customRuletaSpinning = true;
+      const startAngle = customRuletaAngle, targetAngle = startAngle + Math.PI * 6 + Math.random() * Math.PI * 4;
+      const startTime = performance.now(), duration = 2200;
+      function frame(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        customRuletaAngle = startAngle + (targetAngle - startAngle) * (1 - Math.pow(1 - t, 3));
+        drawCustomRuleta();
+        if (t < 1) requestAnimationFrame(frame);
+        else {
+          customRuletaSpinning = false;
+          const n = items.length, arc = (Math.PI * 2) / n;
+          const pointer = ((Math.PI * 1.5 - customRuletaAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          document.getElementById('customRuletaResult').textContent = 'Resultado: ' + items[Math.floor(pointer / arc) % n];
         }
       }
       requestAnimationFrame(frame);
@@ -1945,8 +2021,9 @@
       renderDare();
       renderPlayersChips();
       loadHouseRule();
-      renderWho();
-      drawRuleta();
+      renderCustomDuties();
+      renderCustomWheelChips();
+      drawCustomRuleta();
     });
   </script>
 </body>
