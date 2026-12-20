@@ -153,7 +153,7 @@
         <button onclick="navigateTo('retos')" data-nav="retos" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
           <div>
             <div class="font-display font-bold text-sm tracking-wide">03. RETOS Y PRENDAS</div>
-            <div class="text-xs text-neutral-400">30 consignas suaves, picantes o absurdas</div>
+            <div class="text-xs text-neutral-400">200 consignas (50 por categoría)</div>
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
@@ -351,7 +351,7 @@
           <div class="font-display font-bold text-sm text-white">Para tomar</div>
         </button>
         <button onclick="navigateTo('retos')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
-          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">30 CARTAS</div>
+          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">200 CARTAS</div>
           <div class="font-display font-bold text-sm text-white">Retos</div>
         </button>
         <button onclick="navigateTo('herramientas')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
@@ -425,14 +425,14 @@
     <section id="view-retos" class="view-section hidden space-y-5 animate-view">
       <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">30 PRENDAS LISTAS</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">200 PRENDAS LISTAS</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Retos y Prendas</h2>
         </div>
         <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <!-- Selector de Intensidad -->
-      <div class="grid grid-cols-3 gap-2">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <button onclick="setDareIntensity('Suave')" data-dintensity="Suave" class="dintensity-btn py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase transition-all">
           Suave
         </button>
@@ -442,6 +442,13 @@
         <button onclick="setDareIntensity('Absurdo')" data-dintensity="Absurdo" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all">
           Absurdo
         </button>
+        <button onclick="setDareIntensity('+18')" data-dintensity="+18" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-alertRed/40 text-alertRed font-mono text-xs font-bold uppercase transition-all">
+          +18
+        </button>
+      </div>
+
+      <div id="adultConsentNotice" class="hidden rounded-xl border border-alertRed/40 bg-alertRed/10 px-3.5 py-2.5 text-xs text-neutral-200">
+        <strong class="text-alertRed font-mono uppercase">Modo +18:</strong> Solo para mayores de edad con consentimiento explícito y sin presión. Siempre podés pasar tomando agua o cerveza.
       </div>
 
       <!-- Carta de Reto -->
@@ -450,7 +457,7 @@
           <span id="dareBadge" class="px-2.5 py-1 rounded bg-amberBeer/15 text-amberBeer font-mono text-xs font-bold uppercase">
             NIVEL: SUAVE
           </span>
-          <span id="dareCounter" class="font-mono text-xs text-neutral-500">#01 / 10</span>
+          <span id="dareCounter" class="font-mono text-xs text-neutral-500">#01 / 50</span>
         </div>
 
         <p id="dareText" class="text-lg sm:text-xl font-medium text-white leading-relaxed min-h-[5rem]">
@@ -783,12 +790,15 @@
 
   <!-- FOOTER LEGAL LIMPIO -->
   <footer class="border-t border-borderSubtle py-5 px-4 mt-8">
-    <div class="max-w-lg mx-auto text-center space-y-1">
+    <div class="max-w-lg mx-auto text-center space-y-1.5">
       <p class="font-mono text-[10px] tracking-wider uppercase text-neutral-500">
         BEBER CON MODERACIÓN. PROHIBIDA SU VENTA A MENORES DE 18 AÑOS.
       </p>
       <p class="font-mono text-[10px] tracking-widest uppercase text-neutral-600">
         USHUAIA • TIERRA DEL FUEGO • INDUSTRIA ARGENTINA
+      </p>
+      <p class="font-mono text-[10px] tracking-wider text-neutral-400">
+        Contacto y feedback: <a href="mailto:Cerveza9410@gmail.com?subject=9410%20Cerveza%20Ushuaia" class="text-amberBeer hover:underline">Cerveza9410@gmail.com</a>
       </p>
     </div>
   </footer>
@@ -1086,7 +1096,47 @@
         { text: "Intercambiá una prenda de abrigo o accesorio con el jugador de enfrente por dos rondas.", penalty: "1 trago." },
         { text: "Decí un cumplido sincero pero exagerado a cada persona de la ronda.", penalty: "2 tragos." },
         { text: "Mostrá cuál fue tu última búsqueda en Google o YouTube.", penalty: "2 tragos." },
-        { text: "Hacé 10 sentadillas mientras brindás con el grupo.", penalty: "2 tragos." }
+        { text: "Hacé 10 sentadillas mientras brindás con el grupo.", penalty: "2 tragos." },
+        { text: "Contá cuál fue el peor regalo que recibiste en tu vida.", penalty: "1 trago largo." },
+        { text: "Mostrá el fondo de pantalla de bloqueo de tu celular.", penalty: "1 trago." },
+        { text: "Hacé piedra, papel o tijera con la persona a tu derecha; el que pierde toma.", penalty: "1 trago." },
+        { text: "Cantá 10 segundos de una canción infantil como si fuera un tema de rock.", penalty: "2 tragos." },
+        { text: "Elegí un apodo nuevo para el jugador de enfrente por el resto de la previa.", penalty: "1 trago." },
+        { text: "Mostrá la primera foto de tu galería (o la más vieja que encuentres).", penalty: "2 tragos." },
+        { text: "Contá cuál fue la materia que más te costó en el colegio.", penalty: "1 trago." },
+        { text: "Hacé el sonido de un animal patagónico o de granja sin reírte.", penalty: "2 tragos." },
+        { text: "Elegí la canción que va a sonar de fondo cuando termine esta ronda.", penalty: "1 trago." },
+        { text: "Decí cuál es tu comida favorita de madrugada y por qué.", penalty: "1 trago." },
+        { text: "Mostrá tu porcentaje de batería actual en el celular.", penalty: "1 trago si está por debajo del 30%." },
+        { text: "Contá un chiste de papá; si nadie se ríe, tomás vos.", penalty: "2 tragos." },
+        { text: "Hacé un saludo formal de noticiero presentando a la persona de tu izquierda.", penalty: "1 trago." },
+        { text: "Elegí quién de la mesa tiene la mejor risa.", penalty: "1 trago." },
+        { text: "Decí cuál fue tu primer celular y qué tenía de especial.", penalty: "1 trago." },
+        { text: "Hacé 5 flexiones o una plancha de 15 segundos.", penalty: "2 tragos." },
+        { text: "Mostrá la última alarma que tenés programada.", penalty: "1 trago." },
+        { text: "Contá cuál fue el viaje más corto pero más raro que hiciste.", penalty: "2 tragos." },
+        { text: "Brindá usando la mano contraria a la que usás siempre.", penalty: "1 trago." },
+        { text: "Decí qué serie o película recomendás siempre pero nunca terminaste.", penalty: "2 tragos." },
+        { text: "Hacé un comercial de 10 segundos vendiendo una servilleta usada.", penalty: "2 tragos." },
+        { text: "Elegí a alguien para que te dé un choque de puños en cámara lenta.", penalty: "1 trago." },
+        { text: "Contá cuál fue tu peor corte de pelo de la historia.", penalty: "2 tragos." },
+        { text: "Mostrá la última captura de pantalla que guardaste.", penalty: "2 tragos." },
+        { text: "Decí qué superpoder inútil elegirías para una previa.", penalty: "1 trago." },
+        { text: "Hacé el tono de espera de una llamada telefónica antigua.", penalty: "1 trago." },
+        { text: "Elegí un tema de conversación prohibido por las próximas 3 rondas.", penalty: "1 trago." },
+        { text: "Contá qué querías ser cuando tenías 8 años.", penalty: "1 trago." },
+        { text: "Hacé un brindis en otro idioma (real o inventado).", penalty: "1 trago." },
+        { text: "Mostrá tu playlist o artista más escuchado del año.", penalty: "1 trago." },
+        { text: "Decí cuál es el hábito más raro que tenés al despertarte.", penalty: "2 tragos." },
+        { text: "Aplaudí al ritmo que marque el grupo durante 10 segundos.", penalty: "1 trago." },
+        { text: "Contá cuál fue el peor consejo que te dieron.", penalty: "2 tragos." },
+        { text: "Elegí a la persona más puntual y a la más impuntual de la mesa.", penalty: "1 trago." },
+        { text: "Mostrá una foto de tu mascota o de un animal que te guste.", penalty: "1 trago." },
+        { text: "Decí qué helado elegirías si no existiera el chocolate.", penalty: "1 trago." },
+        { text: "Hacé una reverencia a la persona que sirvió la última ronda.", penalty: "1 trago." },
+        { text: "Contá cuál fue tu primer trabajo o changa.", penalty: "1 trago." },
+        { text: "Decí en una palabra cómo describirías esta juntada.", penalty: "1 trago." },
+        { text: "Elegí quién te debe el próximo brindis de honor.", penalty: "1 trago." }
       ],
       Picante: [
         { text: "Dejá que el grupo elija a un contacto de tu WhatsApp y mandale solo un signo de pregunta '?'.", penalty: "3 tragos largos." },
@@ -1098,7 +1148,47 @@
         { text: "Dejá que alguien de la mesa publique una historia en tu Instagram (sin cosas ofensivas, solo humor).", penalty: "Fondo blanco de medio vaso." },
         { text: "Decí quién de la ronda tiene el peor gusto musical según tu criterio.", penalty: "2 tragos." },
         { text: "Llamá a un amigo que no vino hoy y cantale el feliz cumpleaños aunque no sea su día.", penalty: "3 tragos." },
-        { text: "Mostrá tu lista de 'Mejores Amigos' o chats archivados.", penalty: "2 tragos largos." }
+        { text: "Mostrá tu lista de 'Mejores Amigos' o chats archivados.", penalty: "2 tragos largos." },
+        { text: "Decí qué es lo primero que notaste de la persona a tu izquierda al llegar.", penalty: "2 tragos." },
+        { text: "Confesá cuál es el mensaje más vergonzoso que borraste esta semana.", penalty: "3 tragos." },
+        { text: "Elegí a alguien de la mesa para que revise tu historial de Reels o TikTok durante 10 segundos.", penalty: "2 tragos largos." },
+        { text: "Contá la excusa más chanta que usaste para cancelar un plan con amigos.", penalty: "2 tragos." },
+        { text: "Respondé con total sinceridad: ¿a quién de esta mesa le confiarías las claves de tu casa?", penalty: "2 tragos." },
+        { text: "Mostrá el último audio que mandaste y no escuchaste de nuevo.", penalty: "2 tragos largos." },
+        { text: "Decí cuál es el chisme más inocente pero jugoso que sabés de alguien presente.", penalty: "3 tragos." },
+        { text: "Mandá un '¿Seguís despierto/a?' a un contacto que elija el grupo.", penalty: "3 tragos largos." },
+        { text: "Confesá a quién de la mesa le darías el peor consejo financiero.", penalty: "2 tragos." },
+        { text: "Mostrá tus solicitudes de mensajes o notas pendientes.", penalty: "2 tragos largos." },
+        { text: "Decí qué prenda de alguien de la mesa te queda mejor que a su dueño.", penalty: "2 tragos." },
+        { text: "Contá cuál fue la vez que más cerca estuviste de que te descubran una mentira.", penalty: "3 tragos." },
+        { text: "Elegí quién de la ronda sobreviviría menos tiempo sin Wi-Fi.", penalty: "2 tragos." },
+        { text: "Leé el último buscador de emojis o GIFs que usaste.", penalty: "2 tragos." },
+        { text: "Confesá qué cosa de tu pasado hoy te da vergüenza ajena.", penalty: "2 tragos largos." },
+        { text: "Decí quién de esta mesa es el más probable en caer en una estafa.", penalty: "2 tragos." },
+        { text: "Mostrá el último chat fijado o archivado (tapando datos sensibles).", penalty: "3 tragos." },
+        { text: "Contá cuál fue el peor 'visto' que clavaste o que te clavaron.", penalty: "2 tragos largos." },
+        { text: "Elegí a alguien para que lea en voz alta tu última nota del celular.", penalty: "3 tragos." },
+        { text: "Decí qué es lo más impulsivo que compraste online.", penalty: "2 tragos." },
+        { text: "Confesá si alguna vez fingiste que no te llegaba señal para cortar una charla.", penalty: "2 tragos." },
+        { text: "Mostrá el nombre con el que tenés agendada a tu última ex o cita.", penalty: "3 tragos largos." },
+        { text: "Decí qué persona de la mesa sería el peor compañero de piso.", penalty: "2 tragos." },
+        { text: "Contá cuál fue la peor resaca que te obligó a cancelar un compromiso.", penalty: "2 tragos." },
+        { text: "Elegí un contacto y mandale un sticker sin contexto.", penalty: "2 tragos largos." },
+        { text: "Decí cuál es tu mayor defecto en grupo según tus amigos.", penalty: "2 tragos." },
+        { text: "Mostrá la cantidad de pestañas abiertas que tenés en el navegador.", penalty: "2 tragos." },
+        { text: "Confesá qué rumor sobre vos mismo te dio más risa.", penalty: "2 tragos." },
+        { text: "Decí a quién de la mesa le prestarías el auto con menos miedo.", penalty: "2 tragos." },
+        { text: "Contá cuál fue la vez que llegaste tarde a un lugar importante por dormirte.", penalty: "2 tragos." },
+        { text: "Mostrá el último video que reenviaste por WhatsApp.", penalty: "2 tragos largos." },
+        { text: "Decí qué canción te delata cuando estás de mal humor.", penalty: "2 tragos." },
+        { text: "Confesá si alguna vez inventaste un plan para no ir a otro.", penalty: "2 tragos." },
+        { text: "Elegí a alguien de la mesa para que te haga una pregunta incómoda de sí/no.", penalty: "3 tragos." },
+        { text: "Contá cuál fue la peor discusión por un grupo de chat.", penalty: "2 tragos." },
+        { text: "Mostrá el último correo o notificación promocional absurda que recibiste.", penalty: "1 trago largo." },
+        { text: "Decí quién de la ronda tiene más cara de haber hecho algo hoy.", penalty: "2 tragos." },
+        { text: "Confesá qué comida juraste no volver a comer y repetiste.", penalty: "2 tragos." },
+        { text: "Elegí a quién le toca defender tu honor en el próximo debate.", penalty: "2 tragos." },
+        { text: "Decí tu veredicto: ¿quién está más cerca de quedarse dormido primero?", penalty: "2 tragos." }
       ],
       Absurdo: [
         { text: "Hablá en tercera persona sobre vos mismo durante los próximos 5 minutos.", penalty: "1 trago cada vez que te olvides." },
@@ -1110,7 +1200,99 @@
         { text: "Quedate estatua en la pose que elija el grupo durante 45 segundos.", penalty: "2 tragos." },
         { text: "Contá un chiste malo con total seriedad; si alguien se ríe, toman todos; si nadie se ríe, tomás vos.", penalty: "2 tragos." },
         { text: "Tenés que aplaudir dos veces antes de tomar cada sorbo durante los próximos 10 minutos.", penalty: "1 trago extra cada vez que falles." },
-        { text: "Dibujá un pingüino con los ojos cerrados en una servilleta y que el grupo califique la obra.", penalty: "2 tragos si reprueba." }
+        { text: "Dibujá un pingüino con los ojos cerrados en una servilleta y que el grupo califique la obra.", penalty: "2 tragos si reprueba." },
+        { text: "Hacé una entrevista radial de 20 segundos a una lata vacía de 9410.", penalty: "2 tragos." },
+        { text: "Intentá decir el abecedario al revés o llegá hasta donde puedas sin reírte.", penalty: "2 tragos." },
+        { text: "Sostené un brindis de 15 segundos hablando solo con términos meteorológicos de Ushuaia.", penalty: "2 tragos." },
+        { text: "Comé un snack o tomá un sorbo sin usar las manos (con ayuda del grupo si hace falta).", penalty: "3 tragos." },
+        { text: "Actuá durante 30 segundos como si estuvieras probando un vino de colección en vez de cerveza.", penalty: "2 tragos." },
+        { text: "Hacé el pronóstico del tiempo dramático para el living de esta casa.", penalty: "2 tragos." },
+        { text: "Pedí permiso para ir al baño como si estuvieras en primaria.", penalty: "2 tragos." },
+        { text: "Inventá el nombre de una banda indie patagónica y su primer disco.", penalty: "1 trago largo." },
+        { text: "Hacé de ascensorista anunciando pisos imaginarios cada vez que alguien hable.", penalty: "2 tragos." },
+        { text: "Traducí al 'idioma pingüino' la última frase que dijo el jugador de enfrente.", penalty: "2 tragos." },
+        { text: "Sostené una mirada seria a una silla vacía durante 20 segundos.", penalty: "2 tragos." },
+        { text: "Hacé un tutorial de 15 segundos sobre cómo abrir una puerta con estilo.", penalty: "2 tragos." },
+        { text: "Usá un acento extranjero aleatorio durante los próximos 2 minutos.", penalty: "2 tragos." },
+        { text: "Describí tu lata de 9410 como si fuera una obra de arte del Renacimiento.", penalty: "2 tragos." },
+        { text: "Hacé el sonido de un módem dial-up cuando te pidan una opinión.", penalty: "2 tragos." },
+        { text: "Caminá de costado como cangrejo hasta la heladera (o hasta el borde de la mesa).", penalty: "2 tragos." },
+        { text: "Hacé un discurso de aceptación de un premio Nobel por haber llegado a la previa.", penalty: "2 tragos." },
+        { text: "Poné cara de sorpresa extrema cada vez que alguien diga 'cerveza'.", penalty: "1 trago cada vez que falles." },
+        { text: "Armá una torre de vasos o latas vacías de 3 pisos sin que se caiga.", penalty: "2 tragos." },
+        { text: "Hacé de árbitro de VAR pidiendo repetición de la última anécdota.", penalty: "2 tragos." },
+        { text: "Deletreá tu nombre al revés sin trabarte.", penalty: "2 tragos." },
+        { text: "Hacé un brindis susurrando como si estuvieras en una biblioteca.", penalty: "1 trago." },
+        { text: "Inventá una ley absurda para la mesa y defendela 15 segundos.", penalty: "2 tragos." },
+        { text: "Hacé como que estás esquivando viento de 100 km/h en medio de la sala.", penalty: "2 tragos." },
+        { text: "Cantá la marcha de tu equipo o una cortina de TV con voz de ópera.", penalty: "2 tragos." },
+        { text: "Hacé una campaña electoral prometiendo hielo infinito.", penalty: "2 tragos." },
+        { text: "Contá una historia de terror usando solo palabras de cocina.", penalty: "2 tragos." },
+        { text: "Hacé el efecto de sonido de un sable láser cada vez que brindes.", penalty: "1 trago." },
+        { text: "Elegí un objeto de la mesa y nombralo embajador honorario.", penalty: "1 trago." },
+        { text: "Hacé una pausa dramática de 5 segundos antes de responder cualquier pregunta.", penalty: "2 tragos." },
+        { text: "Dibujá un mapa de Ushuaia de memoria en 10 segundos.", penalty: "2 tragos." },
+        { text: "Hacé de guardia real sin parpadear durante 25 segundos.", penalty: "2 tragos." },
+        { text: "Pedí un deseo soplando la espuma imaginaria de una servilleta.", penalty: "1 trago." },
+        { text: "Hacé un resumen de la noche como si fuera el tráiler de una película.", penalty: "2 tragos." },
+        { text: "Imitá a un robot quedándote sin batería lentamente.", penalty: "2 tragos." },
+        { text: "Hacé el sonido de un tren frenando cada vez que cambie el tema.", penalty: "2 tragos." },
+        { text: "Presentá a la persona de tu derecha como si fuera un boxeador antes de la pelea.", penalty: "2 tragos." },
+        { text: "Hacé una coreografía de 5 segundos con las manos sobre la mesa.", penalty: "2 tragos." },
+        { text: "Decí 'en mi época' antes de cada frase durante 1 minuto.", penalty: "2 tragos." },
+        { text: "Terminá tu próximo turno diciendo 'cambio y fuera'.", penalty: "1 trago." }
+      ],
+      "+18": [
+        { text: "Contá cuál fue tu peor cita o encuentro amoroso en 20 segundos.", penalty: "3 tragos." },
+        { text: "Elegí a alguien de la mesa y dale un cumplido con doble sentido sin pasarte de la raya.", penalty: "2 tragos largos." },
+        { text: "Mostrá el último DM o reacción a una historia que te haya parecido sugerente (sin mostrar datos privados).", penalty: "3 tragos largos." },
+        { text: "Decí qué prenda o estilo de ropa de alguien de la mesa te parece más atractivo.", penalty: "2 tragos." },
+        { text: "Jugá un duelo de miradas de 15 segundos con la persona que elija el grupo; el primero que se ríe toma.", penalty: "2 tragos." },
+        { text: "Confesá cuál es tu mayor 'red flag' cuando empezás a conocer a alguien.", penalty: "2 tragos largos." },
+        { text: "Leé en voz alta, con tono de locutor de radio nocturna, el último cumplido que recibiste.", penalty: "2 tragos." },
+        { text: "Elegí a la persona de la ronda con la que harías equipo en una escapada de fin de semana.", penalty: "2 tragos." },
+        { text: "Respondé: ¿preferís chapar en un ascensor trabado o en medio de una tormenta de nieve?", penalty: "2 tragos." },
+        { text: "Dejá que el grupo te haga UNA pregunta íntima de sí/no (podés pasar pagando la prenda).", penalty: "3 tragos largos." },
+        { text: "Contá cuál fue el lugar más insólito donde te dieron un beso.", penalty: "3 tragos." },
+        { text: "Hacé un brindis mirando fijamente a quien consideres el más fachero o facha de la mesa.", penalty: "2 tragos." },
+        { text: "Mostrá tu top 3 de canciones para armar ambiente en una cita.", penalty: "2 tragos." },
+        { text: "Confesá si alguna vez clavaste el visto a propósito después de una noche intensa.", penalty: "2 tragos largos." },
+        { text: "Elegí a alguien para que te haga una pregunta picante en el próximo turno.", penalty: "2 tragos." },
+        { text: "Contá cuál fue el peor piropo que te tiraron en la vida.", penalty: "2 tragos." },
+        { text: "Decí qué cualidad te conquista más rápido en una primera cita.", penalty: "1 trago largo." },
+        { text: "Confesá si alguna vez mentiste sobre tu altura, edad o plan de finde.", penalty: "2 tragos." },
+        { text: "Elegí a quién de la mesa le darías el premio a 'mejor chamuyo'.", penalty: "2 tragos." },
+        { text: "Contá cuál fue la cita que terminó más rápido de lo previsto.", penalty: "3 tragos." },
+        { text: "Decí qué canción pondrías para romper el hielo en una habitación.", penalty: "2 tragos." },
+        { text: "Confesá si alguna vez stalkeaste a alguien y diste 'like' sin querer.", penalty: "3 tragos largos." },
+        { text: "Elegí a la persona de la ronda con la que irías a un hotel boutique.", penalty: "2 tragos." },
+        { text: "Respondé: ¿química instantánea o conversación de horas?", penalty: "1 trago largo." },
+        { text: "Contá cuál fue el mensaje más arriesgado que mandaste de madrugada.", penalty: "3 tragos." },
+        { text: "Decí qué accesorio o perfume te llama más la atención.", penalty: "1 trago." },
+        { text: "Confesá si alguna vez volviste con un ex solo por aburrimiento.", penalty: "3 tragos largos." },
+        { text: "Elegí a alguien para que te califique del 1 al 10 tu actitud de hoy.", penalty: "2 tragos." },
+        { text: "Contá cuál fue la excusa más creativa para cortar una cita.", penalty: "2 tragos." },
+        { text: "Decí qué tipo de plan nocturno preferís: bar tranquilo o pista.", penalty: "1 trago." },
+        { text: "Confesá si alguna vez te confundiste de nombre en un momento romántico.", penalty: "3 tragos." },
+        { text: "Elegí a la persona de la ronda que mejor sabe leer el ambiente.", penalty: "2 tragos." },
+        { text: "Respondé: ¿mensaje largo y poético o directo al grano?", penalty: "1 trago." },
+        { text: "Contá cuál fue la cita más cara o más económica que tuviste.", penalty: "2 tragos." },
+        { text: "Decí qué detalle pequeño te hace perder el interés al toque.", penalty: "2 tragos." },
+        { text: "Confesá si alguna vez guardaste un contacto con clave.", penalty: "3 tragos largos." },
+        { text: "Elegí a alguien para brindar mirando fijo sin pestañear 5 segundos.", penalty: "2 tragos." },
+        { text: "Contá cuál fue la mejor anécdota de vacaciones con romance.", penalty: "2 tragos." },
+        { text: "Decí qué prenda nunca usarías en una primera cita.", penalty: "2 tragos." },
+        { text: "Confesá si alguna vez te hiciste el dormido para evitar una charla.", penalty: "2 tragos." },
+        { text: "Elegí a quién de la mesa le pedirías consejo amoroso.", penalty: "1 trago largo." },
+        { text: "Respondé: ¿sorpresa planeada o improvisación total?", penalty: "1 trago." },
+        { text: "Contá cuál fue el malentendido más gracioso en una salida.", penalty: "2 tragos." },
+        { text: "Decí qué frase de película te parece un cliché irresistible.", penalty: "2 tragos." },
+        { text: "Confesá si alguna vez revisaste el horóscopo para ver compatibilidad.", penalty: "2 tragos." },
+        { text: "Elegí a alguien para que te haga un brindis de seducción.", penalty: "2 tragos." },
+        { text: "Contá cuál fue la despedida más larga en la puerta de una casa.", penalty: "2 tragos." },
+        { text: "Decí qué bebida pedirías si no hubiera cerveza en la mesa.", penalty: "1 trago." },
+        { text: "Confesá si alguna vez te arrepentiste de no haberte animado.", penalty: "2 tragos largos." },
+        { text: "Cerrá la ronda con un brindis por las historias que sí pasaron.", penalty: "1 trago." }
       ]
     };
 
@@ -1544,11 +1726,21 @@
       currentDareIntensity = level;
       currentDareIndex = 0;
 
+      const consentEl = document.getElementById('adultConsentNotice');
+      if (consentEl) {
+        consentEl.classList.toggle('hidden', level !== '+18');
+      }
+
       document.querySelectorAll('.dintensity-btn').forEach(btn => {
-        if (btn.getAttribute('data-dintensity') === level) {
-          btn.className = "dintensity-btn py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase transition-all";
+        const val = btn.getAttribute('data-dintensity');
+        if (val === level) {
+          btn.className = val === '+18'
+            ? "dintensity-btn py-2.5 rounded-xl bg-alertRed text-white font-mono text-xs font-bold uppercase transition-all"
+            : "dintensity-btn py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase transition-all";
         } else {
-          btn.className = "dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all";
+          btn.className = val === '+18'
+            ? "dintensity-btn py-2.5 rounded-xl bg-surface border border-alertRed/40 text-alertRed font-mono text-xs font-bold uppercase transition-all"
+            : "dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all";
         }
       });
 
