@@ -94,7 +94,7 @@
   <header class="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-borderSubtle">
     <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
       <!-- Identidad de marca -->
-      <button onclick="navigateTo('bienvenida')" class="text-left focus:outline-none group">
+      <button onclick="navigateTo('inicio')" class="text-left focus:outline-none group">
         <div class="flex items-baseline gap-2">
           <span class="font-display font-bold text-2xl tracking-tight text-white group-hover:text-amberBeer transition-colors">9410</span>
           <span class="font-mono text-[11px] tracking-widest uppercase text-neutral-400">CERVEZA • USHUAIA</span>
@@ -128,8 +128,16 @@
 
         <button onclick="navigateTo('bienvenida')" data-nav="bienvenida" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
           <div>
-            <div class="font-display font-bold text-sm tracking-wide">01. BIENVENIDA 9410</div>
-            <div class="text-xs text-neutral-400">Apertura de ronda, oráculo y atajos de previa</div>
+            <div class="font-display font-bold text-sm tracking-wide">00. BIENVENIDA 9410</div>
+            <div class="text-xs text-neutral-400">Pausa inicial, frases y guía rápida</div>
+          </div>
+          <span class="font-mono text-xs text-amberBeer">→</span>
+        </button>
+
+        <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">01. INICIO & ORÁCULO 9410</div>
+            <div class="text-xs text-neutral-400">Frases del momento, regla de ronda y cronómetro</div>
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
@@ -161,7 +169,7 @@
         <button onclick="navigateTo('reglacasa')" data-nav="reglacasa" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
           <div>
             <div class="font-display font-bold text-sm tracking-wide">05. REGLA DE LA CASA</div>
-            <div class="text-xs text-neutral-400">Ley de la mesa, regla de ronda y cronómetro</div>
+            <div class="text-xs text-neutral-400">Fijá la ley oficial de esta juntada</div>
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
@@ -196,11 +204,10 @@
     <!-- =================================================================== -->
     
     <!-- =================================================================== -->
-    <!-- VISTA 01: BIENVENIDA 9410 (APERTURA + ORÁCULO + ATAJOS + SOS)      -->
+    <!-- VISTA 0: BIENVENIDA (PAUSA INICIAL)                                 -->
     <!-- =================================================================== -->
     <section id="view-bienvenida" class="view-section space-y-5 animate-view">
-      <!-- Apertura de marca (sin botones TOCAR MENÚ, OTRA ni IR DIRECTO) -->
-      <div class="bg-surface border border-borderSubtle rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-6 shadow-xl space-y-5">
         <div class="flex items-center justify-between gap-2">
           <span class="px-2.5 py-1 rounded bg-amberBeer/15 text-amberBeer font-mono text-[11px] font-bold uppercase tracking-wider">
             BIENVENIDA • 9410
@@ -216,16 +223,41 @@
           Bienvenido al lado interactivo de 9410. Pasá, chusmeá y dejá que te resolvamos la previa.
         </p>
 
-        <div class="p-3.5 rounded-xl bg-bg border-l-4 border-amberBeer space-y-0.5">
-          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-amberBeer">
-            CÓDIGO DE MESA
+        <div class="p-4 rounded-xl bg-bg border-l-4 border-amberBeer space-y-1">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberBeer">
+            CÓMO ARRANCAR
           </div>
-          <p class="text-xs sm:text-sm text-neutral-200 leading-relaxed m-0">
-            Abrí <strong class="text-white">MENÚ</strong> arriba a la derecha cuando quieras cambiar de juego, o tirá el Oráculo acá abajo.
+          <p class="text-sm text-neutral-200 leading-relaxed m-0">
+            Tocá <strong class="text-white">MENÚ</strong> y comenzá a disfrutar la experiencia 9410! Que se diviertan.
           </p>
         </div>
-      </div>
 
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <button
+            onclick="toggleMenu()"
+            class="col-span-2 py-3.5 px-4 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-[0.98] text-black font-display font-bold text-sm tracking-wider uppercase transition-all"
+          >
+            TOCAR MENÚ
+          </button>
+          <button
+            onclick="nextWelcome()"
+            class="col-span-1 py-3.5 px-3 rounded-xl bg-bg hover:bg-surfaceHover active:scale-[0.98] border border-borderSubtle text-white font-mono text-xs font-bold uppercase transition-all"
+          >
+            OTRA
+          </button>
+        </div>
+
+        <button
+          onclick="navigateTo('inicio')"
+          class="w-full py-2.5 rounded-xl bg-transparent hover:bg-white/5 border border-borderSubtle font-mono text-xs uppercase tracking-wider text-neutral-400 hover:text-white transition-all"
+        >
+          Ir directo al Oráculo 9410 →
+        </button>
+      </div>
+    </section>
+
+    <section id="view-inicio" class="view-section hidden space-y-6 animate-view">
+      
       <!-- Filtro rápido por momento de la noche -->
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
         <button onclick="setQuoteFilter('todas')" data-qfilter="todas" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-white text-black transition-all shrink-0">Todas (48)</button>
@@ -235,8 +267,9 @@
         <button onclick="setQuoteFilter('Patagonia')" data-qfilter="Patagonia" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Modo Ushuaia</button>
       </div>
 
-      <!-- TARJETA PROTAGONISTA: ORÁCULO 9410 -->
+      <!-- TARJETA PROTAGONISTA: ORÁCULO 9410 (Sin cajas anidadas) -->
       <article class="bg-surface border border-borderSubtle rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <!-- Detalle sutil superior -->
         <div class="flex items-center justify-between gap-2 mb-5">
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-1 rounded bg-white text-black font-mono text-[11px] font-extrabold tracking-wider uppercase">
@@ -249,14 +282,15 @@
           <span id="quoteNumber" class="font-mono text-xs text-neutral-500 font-bold">#10</span>
         </div>
 
-        <h2 id="quoteTitle" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white uppercase leading-tight mb-3">
+        <h1 id="quoteTitle" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white uppercase leading-tight mb-3">
           CIERRE DE NOCHE
-        </h2>
+        </h1>
 
         <p id="quoteBody" class="text-neutral-300 text-base sm:text-lg leading-relaxed mb-7 min-h-[4.5rem]">
           A las tres de la mañana todos los planes parecen brillantes y todos los panchos o kebabs parecen una necesidad vital.
         </p>
 
+        <!-- Botonera principal -->
         <div class="grid grid-cols-3 gap-2.5">
           <button 
             onclick="nextQuote()" 
@@ -275,6 +309,48 @@
           </button>
         </div>
       </article>
+
+      <!-- BLOQUE INTEGRADO: REGLA DE RONDA + CRONÓMETRO 10s -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberBeer">● REGLA DE RONDA</span>
+          <button 
+            onclick="drawRoundRule()" 
+            class="px-3 py-1.5 rounded-lg bg-bg hover:bg-surfaceHover active:scale-95 border border-borderSubtle font-mono text-xs font-bold uppercase tracking-wider text-white transition-all"
+          >
+            SORTEAR REGLA
+          </button>
+        </div>
+
+        <p id="roundRuleText" class="text-sm sm:text-base text-neutral-200 leading-relaxed">
+          Tocá <span class="text-white font-semibold">"SORTEAR REGLA"</span> para activar una ley temporal en la mesa.
+        </p>
+
+        <!-- Separador sutil -->
+        <div class="border-t border-borderSubtle pt-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">CRONÓMETRO RÁPIDO</div>
+            <div id="timerDisplay" class="font-mono text-3xl font-extrabold tracking-tight text-white">10.0s</div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button 
+              id="timerResetBtn"
+              onclick="resetTimer()" 
+              class="hidden px-3 py-2.5 rounded-xl bg-bg border border-borderSubtle font-mono text-xs text-neutral-400 hover:text-white uppercase"
+            >
+              Reset
+            </button>
+            <button 
+              id="timerStartBtn"
+              onclick="toggleTimer()" 
+              class="px-5 py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-95 text-black font-mono text-xs font-extrabold uppercase tracking-wider transition-all"
+            >
+              INICIAR 10s
+            </button>
+          </div>
+        </div>
+      </div>
 
       <!-- ACCESOS RÁPIDOS DISCRETOS A LAS OTRAS SECCIONES -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -295,7 +371,6 @@
           <div class="font-display font-bold text-sm text-white">Foto Previa</div>
         </button>
       </div>
-
 
       <!-- BOTÓN DE EMERGENCIA CON HUMOR -->
       <div class="pt-1">
@@ -319,7 +394,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">GUÍA DE MESA 9410</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Juegos para Tomar</h2>
         </div>
-        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <!-- Filtro por cantidad de jugadores -->
@@ -365,7 +440,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">200 PRENDAS LISTAS</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Retos y Prendas</h2>
         </div>
-        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <!-- Selector de Intensidad -->
@@ -424,7 +499,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">UTILIDADES CON HUMOR</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Herramientas</h2>
         </div>
-        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <!-- Pestañas internas de herramientas -->
@@ -651,7 +726,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">LEY PERSONALIZADA</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Regla de la Casa</h2>
         </div>
-        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
@@ -691,19 +766,6 @@
           </div>
         </div>
       </div>
-
-      <!-- REGLA DE RONDA + CRONÓMETRO 10s (MOVIDO A 05. REGLA DE LA CASA) -->
-      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberBeer">● REGLA DE RONDA</span>
-          <button 
-            onclick="drawRoundRule()" 
-            class="px-3 py-1.5 rounded-lg bg-bg hover:bg-surfaceHover active:scale-95 border border-borderSubtle font-mono text-xs font-bold uppercase tracking-wider text-white transition-all"
-          >
-            SORTEAR REGLA
-          </button>
-        </div>
-
     </section>
 
 
@@ -716,7 +778,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">REGISTRO DE RONDA</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Álbum de la Previa</h2>
         </div>
-        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
@@ -1509,15 +1571,6 @@
       nextQuote();
     }
 
-    const quoteDeckState = {};
-    function shuffleIds(ids) {
-      const arr = ids.slice();
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      return arr;
-    }
     function nextQuote() {
       const pool = currentQuoteFilter === 'todas'
         ? QUOTES_DB
@@ -1525,22 +1578,16 @@
 
       if (pool.length === 0) return;
 
-      const key = currentQuoteFilter;
-      let state = quoteDeckState[key];
-      if (!state || !Array.isArray(state.queue) || state.queue.length === 0) {
-        const ids = pool.map(q => q.id);
-        let queue = shuffleIds(ids);
-        const lastId = state?.lastId ?? QUOTES_DB[currentQuoteIndex]?.id;
-        if (queue.length > 1 && queue[queue.length - 1] === lastId) {
-          queue.pop();
-        }
-        state = { queue, lastId };
-        quoteDeckState[key] = state;
+      let candidate;
+      if (pool.length === 1) {
+        candidate = pool[0];
+      } else {
+        const currentId = QUOTES_DB[currentQuoteIndex]?.id;
+        do {
+          candidate = pool[Math.floor(Math.random() * pool.length)];
+        } while (candidate.id === currentId);
       }
 
-      const nextId = state.queue.pop();
-      state.lastId = nextId;
-      const candidate = pool.find(q => q.id === nextId) || pool[0];
       currentQuoteIndex = QUOTES_DB.findIndex(q => q.id === candidate.id);
       renderQuote(candidate);
     }
@@ -1569,15 +1616,13 @@
     // -----------------------------------------------------------------------
     // REGLA DE RONDA + CRONÓMETRO 10s
     // -----------------------------------------------------------------------
-    let roundRuleQueue = [];
     function drawRoundRule() {
-      if (roundRuleQueue.length === 0) {
-        roundRuleQueue = shuffleIds(ROUND_RULES.map((_, i) => i));
-        if (roundRuleQueue.length > 1 && roundRuleQueue[roundRuleQueue.length - 1] === roundRuleIndex) {
-          roundRuleQueue.pop();
-        }
-      }
-      roundRuleIndex = roundRuleQueue.pop();
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * ROUND_RULES.length);
+      } while (nextIdx === roundRuleIndex && ROUND_RULES.length > 1);
+
+      roundRuleIndex = nextIdx;
       const rule = ROUND_RULES[roundRuleIndex];
       const parts = rule.split(':');
       const el = document.getElementById('roundRuleText');
