@@ -94,7 +94,7 @@
   <header class="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-borderSubtle">
     <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
       <!-- Identidad de marca -->
-      <button onclick="navigateTo('inicio')" class="text-left focus:outline-none group">
+      <button onclick="navigateTo('bienvenida')" class="text-left focus:outline-none group">
         <div class="flex items-baseline gap-2">
           <span class="font-display font-bold text-2xl tracking-tight text-white group-hover:text-amberBeer transition-colors">9410</span>
           <span class="font-mono text-[11px] tracking-widest uppercase text-neutral-400">CERVEZA • USHUAIA</span>
@@ -128,16 +128,8 @@
 
         <button onclick="navigateTo('bienvenida')" data-nav="bienvenida" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
           <div>
-            <div class="font-display font-bold text-sm tracking-wide">00. BIENVENIDA 9410</div>
+            <div class="font-display font-bold text-sm tracking-wide">01. BIENVENIDA 9410</div>
             <div class="text-xs text-neutral-400">Pausa inicial, frases y guía rápida</div>
-          </div>
-          <span class="font-mono text-xs text-amberBeer">→</span>
-        </button>
-
-        <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
-          <div>
-            <div class="font-display font-bold text-sm tracking-wide">01. INICIO & ORÁCULO 9410</div>
-            <div class="text-xs text-neutral-400">Frases del momento, regla de ronda y cronómetro</div>
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
@@ -200,11 +192,7 @@
   <main class="flex-1 w-full max-w-lg mx-auto px-4 py-6">
 
     <!-- =================================================================== -->
-    <!-- VISTA 1: INICIO / ORÁCULO 9410 + REGLA DE RONDA + CRONÓMETRO + SOS -->
-    <!-- =================================================================== -->
-    
-    <!-- =================================================================== -->
-    <!-- VISTA 0: BIENVENIDA (PAUSA INICIAL)                                 -->
+    <!-- VISTA 1: BIENVENIDA 9410 (56 FRASES UNIFICADAS)                     -->
     <!-- =================================================================== -->
     <section id="view-bienvenida" class="view-section space-y-5 animate-view">
       <div class="bg-surface border border-borderSubtle rounded-2xl p-6 shadow-xl space-y-5">
@@ -212,7 +200,7 @@
           <span class="px-2.5 py-1 rounded bg-amberBeer/15 text-amberBeer font-mono text-[11px] font-bold uppercase tracking-wider">
             BIENVENIDA • 9410
           </span>
-          <span id="welcomeCounter" class="font-mono text-xs text-neutral-500 font-bold">#01 / 08</span>
+          <span id="welcomeCounter" class="font-mono text-xs text-neutral-500 font-bold">#01 / 56</span>
         </div>
 
         <h1 id="welcomeTitle" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white leading-tight">
@@ -234,69 +222,10 @@
 
         <div class="grid grid-cols-3 gap-2.5 pt-1">
           <button
-            onclick="toggleMenu()"
+            onclick="nextWelcome()"
             class="col-span-2 py-3.5 px-4 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-[0.98] text-black font-display font-bold text-sm tracking-wider uppercase transition-all"
           >
-            TOCAR MENÚ
-          </button>
-          <button
-            onclick="nextWelcome()"
-            class="col-span-1 py-3.5 px-3 rounded-xl bg-bg hover:bg-surfaceHover active:scale-[0.98] border border-borderSubtle text-white font-mono text-xs font-bold uppercase transition-all"
-          >
-            OTRA
-          </button>
-        </div>
-
-        <button
-          onclick="navigateTo('inicio')"
-          class="w-full py-2.5 rounded-xl bg-transparent hover:bg-white/5 border border-borderSubtle font-mono text-xs uppercase tracking-wider text-neutral-400 hover:text-white transition-all"
-        >
-          Ir directo al Oráculo 9410 →
-        </button>
-      </div>
-    </section>
-
-    <section id="view-inicio" class="view-section hidden space-y-6 animate-view">
-      
-      <!-- Filtro rápido por momento de la noche -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-        <button onclick="setQuoteFilter('todas')" data-qfilter="todas" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-white text-black transition-all shrink-0">Todas (48)</button>
-        <button onclick="setQuoteFilter('Arranque')" data-qfilter="Arranque" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Arranque</button>
-        <button onclick="setQuoteFilter('Mitad de noche')" data-qfilter="Mitad de noche" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Mitad de noche</button>
-        <button onclick="setQuoteFilter('Cierre')" data-qfilter="Cierre" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Cierre</button>
-        <button onclick="setQuoteFilter('Patagonia')" data-qfilter="Patagonia" class="qfilter-btn px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider bg-surface text-neutral-400 border border-borderSubtle hover:text-white transition-all shrink-0">Modo Ushuaia</button>
-      </div>
-
-      <!-- TARJETA PROTAGONISTA: ORÁCULO 9410 (Sin cajas anidadas) -->
-      <article class="bg-surface border border-borderSubtle rounded-2xl p-6 shadow-xl relative overflow-hidden">
-        <!-- Detalle sutil superior -->
-        <div class="flex items-center justify-between gap-2 mb-5">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded bg-white text-black font-mono text-[11px] font-extrabold tracking-wider uppercase">
-              ORÁCULO 9410
-            </span>
-            <span id="quoteCategoryTag" class="px-2.5 py-1 rounded bg-amberBeer/15 text-amberBeer font-mono text-[11px] font-bold uppercase tracking-wider">
-              CIERRE
-            </span>
-          </div>
-          <span id="quoteNumber" class="font-mono text-xs text-neutral-500 font-bold">#10</span>
-        </div>
-
-        <h1 id="quoteTitle" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white uppercase leading-tight mb-3">
-          CIERRE DE NOCHE
-        </h1>
-
-        <p id="quoteBody" class="text-neutral-300 text-base sm:text-lg leading-relaxed mb-7 min-h-[4.5rem]">
-          A las tres de la mañana todos los planes parecen brillantes y todos los panchos o kebabs parecen una necesidad vital.
-        </p>
-
-        <!-- Botonera principal -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <button 
-            onclick="nextQuote()" 
-            class="col-span-2 py-3.5 px-4 rounded-xl bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-bold text-sm tracking-wider uppercase transition-all shadow-sm"
-          >
-            TIRAR OTRA
+            Tirar Otra
           </button>
           <button 
             onclick="shareCurrentQuote()" 
@@ -307,48 +236,6 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
             </svg>
           </button>
-        </div>
-      </article>
-
-      <!-- BLOQUE INTEGRADO: REGLA DE RONDA + CRONÓMETRO 10s -->
-      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberBeer">● REGLA DE RONDA</span>
-          <button 
-            onclick="drawRoundRule()" 
-            class="px-3 py-1.5 rounded-lg bg-bg hover:bg-surfaceHover active:scale-95 border border-borderSubtle font-mono text-xs font-bold uppercase tracking-wider text-white transition-all"
-          >
-            SORTEAR REGLA
-          </button>
-        </div>
-
-        <p id="roundRuleText" class="text-sm sm:text-base text-neutral-200 leading-relaxed">
-          Tocá <span class="text-white font-semibold">"SORTEAR REGLA"</span> para activar una ley temporal en la mesa.
-        </p>
-
-        <!-- Separador sutil -->
-        <div class="border-t border-borderSubtle pt-4 flex items-center justify-between gap-4">
-          <div>
-            <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">CRONÓMETRO RÁPIDO</div>
-            <div id="timerDisplay" class="font-mono text-3xl font-extrabold tracking-tight text-white">10.0s</div>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button 
-              id="timerResetBtn"
-              onclick="resetTimer()" 
-              class="hidden px-3 py-2.5 rounded-xl bg-bg border border-borderSubtle font-mono text-xs text-neutral-400 hover:text-white uppercase"
-            >
-              Reset
-            </button>
-            <button 
-              id="timerStartBtn"
-              onclick="toggleTimer()" 
-              class="px-5 py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-95 text-black font-mono text-xs font-extrabold uppercase tracking-wider transition-all"
-            >
-              INICIAR 10s
-            </button>
-          </div>
         </div>
       </div>
 
@@ -382,7 +269,6 @@
           <span>EN CASO DE EMERGENCIA TOCAR AQUÍ</span>
         </button>
       </div>
-
     </section>
 
     <!-- =================================================================== -->
@@ -394,7 +280,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">GUÍA DE MESA 9410</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Juegos para Tomar</h2>
         </div>
-        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <!-- Filtro por cantidad de jugadores -->
@@ -440,7 +326,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">200 PRENDAS LISTAS</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Retos y Prendas</h2>
         </div>
-        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <!-- Selector de Intensidad -->
@@ -499,7 +385,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">UTILIDADES CON HUMOR</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Herramientas</h2>
         </div>
-        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <!-- Pestañas internas de herramientas -->
@@ -726,13 +612,60 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">LEY PERSONALIZADA</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Regla de la Casa</h2>
         </div>
-        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
+      <!-- 1. OPCIÓN PRINCIPAL: SORTEAR REGLA DE RONDA + CRONÓMETRO 10s -->
       <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
-        <p class="text-sm text-neutral-300 leading-relaxed">
-          Escribí una regla inventada por el grupo para esta noche. Va a quedar fijada arriba en toda la app para que nadie se haga el distraído.
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberBeer">● REGLA DE RONDA</span>
+          <button 
+            onclick="drawRoundRule()" 
+            class="px-3 py-1.5 rounded-lg bg-bg hover:bg-surfaceHover active:scale-95 border border-borderSubtle font-mono text-xs font-bold uppercase tracking-wider text-white transition-all"
+          >
+            SORTEAR REGLA
+          </button>
+        </div>
+
+        <p id="roundRuleText" class="text-sm sm:text-base text-neutral-200 leading-relaxed">
+          Tocá <span class="text-white font-semibold">"SORTEAR REGLA"</span> para activar una ley temporal en la mesa.
         </p>
+
+        <!-- Separador sutil -->
+        <div class="border-t border-borderSubtle pt-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500">CRONÓMETRO RÁPIDO</div>
+            <div id="timerDisplay" class="font-mono text-3xl font-extrabold tracking-tight text-white">10.0s</div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button 
+              id="timerResetBtn"
+              onclick="resetTimer()" 
+              class="hidden px-3 py-2.5 rounded-xl bg-bg border border-borderSubtle font-mono text-xs text-neutral-400 hover:text-white uppercase"
+            >
+              Reset
+            </button>
+            <button 
+              id="timerStartBtn"
+              onclick="toggleTimer()" 
+              class="px-5 py-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-95 text-black font-mono text-xs font-extrabold uppercase tracking-wider transition-all"
+            >
+              INICIAR 10s
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. OPCIÓN PERSONALIZADA: REGLA INVENTADA + IDEAS RÁPIDAS AL FONDO -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div class="space-y-1">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-amberBeer">OPCIÓN PERSONALIZADA</div>
+          <h3 class="font-display font-bold text-lg text-white uppercase tracking-tight">Regla inventada</h3>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Escribí una regla inventada por el grupo para esta noche. Va a quedar fijada arriba en toda la app para que nadie se haga el distraído.
+          </p>
+        </div>
 
         <textarea 
           id="houseRuleInput" 
@@ -768,7 +701,6 @@
       </div>
     </section>
 
-
     <!-- =================================================================== -->
     <!-- VISTA 6: ÁLBUM DE LA PREVIA (MARCO 9410 + LOGO + FECHA + INDEXEDDB) -->
     <!-- =================================================================== -->
@@ -778,7 +710,7 @@
           <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">REGISTRO DE RONDA</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Álbum de la Previa</h2>
         </div>
-        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+        <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
       </div>
 
       <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
@@ -792,14 +724,26 @@
           <button onclick="triggerPreviaCamera('environment')" class="py-3.5 px-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-[0.98] text-black font-display font-bold text-xs uppercase tracking-wider transition-all">
             SACAR FOTO MESA
           </button>
-          <button onclick="triggerPreviaCamera('user')" class="py-3.5 px-3 rounded-xl bg-bg hover:bg-surfaceHover active:scale-[0.98] border border-borderSubtle text-white font-mono font-bold text-xs uppercase tracking-wider transition-all">
-            SELFIE GRUPO
+          <button onclick="openPreviaGalleryPicker()" class="py-3.5 px-3 rounded-xl bg-bg hover:bg-surfaceHover active:scale-[0.98] border border-borderSubtle text-white font-mono font-bold text-xs uppercase tracking-wider transition-all">
+            SUBIR IMAGEN
           </button>
         </div>
 
         <div class="space-y-2">
           <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400">Epígrafe corto opcional (máx. 42 caracteres)</label>
           <input id="previaCaptionInput" type="text" maxlength="42" placeholder="Ej: Previa en Ushuaia • Ronda 3" oninput="redrawPreviaCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white text-xs focus:border-amberBeer focus:outline-none" />
+        </div>
+
+        <div class="bg-bg border border-borderSubtle rounded-xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <label for="previaSizeSelect" class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400">Resolución / Peso (redimensionado)</label>
+            <div id="previaEstimateInfo" class="font-mono text-[10px] text-neutral-500">Salida: 1080×1080 • JPG 82%</div>
+          </div>
+          <select id="previaSizeSelect" onchange="redrawPreviaCanvas()" class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-white font-mono text-[11px] focus:border-amberBeer focus:outline-none">
+            <option value="1080|0.82" selected>1080px • Estándar IG/WA</option>
+            <option value="720|0.76">720px • Liviano (menos MB)</option>
+            <option value="540|0.72">540px • Ultra liviano (álbum)</option>
+          </select>
         </div>
 
         <div id="previaPreviewWrapper" class="hidden space-y-3 pt-1">
@@ -1593,15 +1537,20 @@
     }
 
     function renderQuote(q) {
-      document.getElementById('quoteCategoryTag').textContent = q.cat.toUpperCase();
-      document.getElementById('quoteNumber').textContent = `#${String(q.id).padStart(2, '0')}`;
-      document.getElementById('quoteTitle').textContent = q.title;
-      document.getElementById('quoteBody').textContent = q.body;
+      const catEl = document.getElementById('quoteCategoryTag');
+      const numEl = document.getElementById('quoteNumber');
+      const titleEl = document.getElementById('quoteTitle');
+      const bodyEl = document.getElementById('quoteBody');
+      if (catEl) catEl.textContent = q.cat.toUpperCase();
+      if (numEl) numEl.textContent = `#${String(q.id).padStart(2, '0')}`;
+      if (titleEl) titleEl.textContent = q.title;
+      if (bodyEl) bodyEl.textContent = q.body;
     }
 
     function shareCurrentQuote() {
-      const q = QUOTES_DB[currentQuoteIndex];
-      const shareText = `🍺 9410 • CERVEZA USHUAIA (#${String(q.id).padStart(2, '0')})\n"${q.title}: ${q.body}"`;
+      const pool = getUnifiedPhrases();
+      const item = pool[welcomeIndex % pool.length];
+      const shareText = `🍺 9410 • CERVEZA USHUAIA (#${String((welcomeIndex % pool.length) + 1).padStart(2, '0')})\n"${item.title}: ${item.body}"`;
 
       if (navigator.share) {
         navigator.share({
@@ -2151,7 +2100,6 @@
       return div.innerHTML;
     }
 
-
     const WELCOME_MESSAGES = [
       { title: "La lata no venía con instrucciones, pero la noche sí.", body: "Bienvenido al lado interactivo de 9410. Pasá, chusmeá y dejá que te resolvamos la previa." },
       { title: "No es solo una birra, es la excusa.", body: "Entraste al universo digital de 9410. Elegí tu próxima movida antes de que alguien ponga un tema horrible." },
@@ -2163,13 +2111,21 @@
       { title: "Bienvenidos al faro de las ideas dudosas.", body: "Entrá, probá la ruleta y prometemos no guardar registro de nada." }
     ];
     let welcomeIndex = 0;
-    function renderWelcome() {
-      const w = WELCOME_MESSAGES[welcomeIndex];
-      document.getElementById('welcomeTitle').textContent = w.title;
-      document.getElementById('welcomeBody').textContent = w.body;
-      document.getElementById('welcomeCounter').textContent = `#${String(welcomeIndex + 1).padStart(2, '0')} / ${String(WELCOME_MESSAGES.length).padStart(2, '0')}`;
+    function getUnifiedPhrases() {
+      return WELCOME_MESSAGES.concat(QUOTES_DB);
     }
-    function nextWelcome() { welcomeIndex = (welcomeIndex + 1) % WELCOME_MESSAGES.length; renderWelcome(); }
+    function renderWelcome() {
+      const pool = getUnifiedPhrases();
+      const item = pool[welcomeIndex % pool.length];
+      document.getElementById('welcomeTitle').textContent = item.title;
+      document.getElementById('welcomeBody').textContent = item.body;
+      document.getElementById('welcomeCounter').textContent = `#${String((welcomeIndex % pool.length) + 1).padStart(2, '0')} / ${String(pool.length).padStart(2, '0')}`;
+    }
+    function nextWelcome() {
+      const pool = getUnifiedPhrases();
+      welcomeIndex = (welcomeIndex + 1) % pool.length;
+      renderWelcome();
+    }
 
     const BASTA_LETTERS = 'ABCDEFGHIJKLMNOPRSTUV';
     const BASTA_CATEGORIES = ['Excusas para llegar tarde', 'Comidas de madrugada', 'Cosas que llevás al sur', 'Canciones de previa', 'Marcas de birra o snacks'];
@@ -2351,7 +2307,6 @@
       requestAnimationFrame(frame);
     }
 
-
     // -----------------------------------------------------------------------
     // SECCIÓN 6: ÁLBUM DE LA PREVIA (MARCO 9410 + INDEXEDDB SIN VENCIMIENTO)
     // -----------------------------------------------------------------------
@@ -2426,6 +2381,14 @@
       input.click();
     }
 
+    function openPreviaGalleryPicker() {
+      const input = document.getElementById('previaPhotoInput');
+      if (!input) return;
+      input.removeAttribute('capture');
+      input.value = '';
+      input.click();
+    }
+
     function formatPreviaDate(d) {
       const dd = String(d.getDate()).padStart(2, '0');
       const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -2443,6 +2406,7 @@
         const img = new Image();
         img.onload = function() {
           currentPreviaImg = img;
+          currentPreviaTiltDeg = -2.5;
           currentPreviaDateStr = formatPreviaDate(new Date());
           document.getElementById('previaPreviewWrapper').classList.remove('hidden');
           redrawPreviaCanvas();
@@ -2452,60 +2416,66 @@
       reader.readAsDataURL(file);
     }
 
+    function getPreviaSizeConfig() {
+      const sel = document.getElementById('previaSizeSelect');
+      const raw = sel ? sel.value : '1080|0.82';
+      const [s, q] = raw.split('|');
+      return { size: parseInt(s, 10) || 1080, quality: parseFloat(q) || 0.82 };
+    }
+
+    let currentPreviaTiltDeg = -2.5;
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
     function redrawPreviaCanvas() {
       if (!currentPreviaImg) return;
       const canvas = document.getElementById('previaFrameCanvas');
       const ctx = canvas.getContext('2d');
 
-      const targetW = 900;
-      const targetH = 1125;
+      const sizeConfig = getPreviaSizeConfig();
+      const targetW = sizeConfig.size;
+      const targetH = sizeConfig.size;
       canvas.width = targetW;
       canvas.height = targetH;
+      const estEl = document.getElementById('previaEstimateInfo');
+      if (estEl) estEl.textContent = `Salida: ${targetW}×${targetH} • JPG ${Math.round(sizeConfig.quality * 100)}%`;
+
+      const scaleFactor = targetW / 1080;
 
       ctx.fillStyle = '#0A0A0A';
       ctx.fillRect(0, 0, targetW, targetH);
 
-      ctx.strokeStyle = '#262626';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(18, 18, targetW - 36, targetH - 36);
+      const outerPad = 24 * scaleFactor;
+      const cardX = outerPad;
+      const cardY = outerPad;
+      const cardW = targetW - outerPad * 2;
+      const cardH = targetH - outerPad * 2;
 
-      ctx.fillStyle = '#121212';
-      ctx.fillRect(32, 32, targetW - 64, 110);
-
-      ctx.fillStyle = '#EAB308';
-      ctx.beginPath();
-      ctx.moveTo(68, 116);
-      ctx.lineTo(78, 62);
-      ctx.lineTo(90, 62);
-      ctx.lineTo(100, 116);
-      ctx.closePath();
+      drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, 28 * scaleFactor);
+      ctx.fillStyle = '#1C1C1C';
       ctx.fill();
-      ctx.fillStyle = '#0A0A0A';
-      ctx.fillRect(72, 82, 24, 10);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(76, 54, 16, 8);
+      ctx.lineWidth = Math.max(1.5, 3 * scaleFactor);
+      ctx.strokeStyle = '#2B2B2B';
+      ctx.stroke();
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 46px "Space Grotesk", sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('9410', 118, 96);
+      ctx.save();
+      drawRoundedRectPath(ctx, cardX + 4 * scaleFactor, cardY + 4 * scaleFactor, cardW - 8 * scaleFactor, cardH - 8 * scaleFactor, 25 * scaleFactor);
+      ctx.clip();
 
-      ctx.fillStyle = '#A3A3A3';
-      ctx.font = 'bold 18px "JetBrains Mono", monospace';
-      ctx.fillText('CERVEZA • USHUAIA', 118, 120);
-
-      ctx.fillStyle = '#EAB308';
-      ctx.font = 'bold 22px "JetBrains Mono", monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText('@9410Cerveza', targetW - 54, 96);
-
-      const photoX = 32;
-      const photoY = 156;
-      const photoW = targetW - 64;
-      const photoH = 790;
+      ctx.fillStyle = '#1E1E1E';
+      ctx.fillRect(cardX, cardY, cardW, cardH);
 
       const imgRatio = currentPreviaImg.width / currentPreviaImg.height;
-      const boxRatio = photoW / photoH;
+      const boxRatio = cardW / cardH;
       let sx = 0, sy = 0, sw = currentPreviaImg.width, sh = currentPreviaImg.height;
       if (imgRatio > boxRatio) {
         sw = currentPreviaImg.height * boxRatio;
@@ -2514,29 +2484,73 @@
         sh = currentPreviaImg.width / boxRatio;
         sy = (currentPreviaImg.height - sh) / 2;
       }
-      ctx.drawImage(currentPreviaImg, sx, sy, sw, sh, photoX, photoY, photoW, photoH);
 
-      ctx.strokeStyle = '#EAB308';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(photoX, photoY, photoW, photoH);
+      const tiltRad = (currentPreviaTiltDeg * Math.PI) / 180;
+      const photoW = cardW * 0.94;
+      const photoH = cardH * 0.90;
+      ctx.save();
+      ctx.translate(targetW / 2, targetH / 2);
+      ctx.rotate(tiltRad);
+      ctx.drawImage(
+        currentPreviaImg,
+        sx, sy, sw, sh,
+        -photoW / 2,
+        -photoH / 2,
+        photoW,
+        photoH
+      );
+      ctx.restore();
 
-      ctx.fillStyle = '#121212';
-      ctx.fillRect(32, 960, targetW - 64, 133);
+      const topGrad = ctx.createLinearGradient(0, cardY, 0, cardY + 230 * scaleFactor);
+      topGrad.addColorStop(0, 'rgba(10, 10, 10, 0.86)');
+      topGrad.addColorStop(0.65, 'rgba(10, 10, 10, 0.35)');
+      topGrad.addColorStop(1, 'rgba(10, 10, 10, 0)');
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(cardX, cardY, cardW, 230 * scaleFactor);
+
+      const botGrad = ctx.createLinearGradient(0, cardY + cardH - 250 * scaleFactor, 0, cardY + cardH);
+      botGrad.addColorStop(0, 'rgba(10, 10, 10, 0)');
+      botGrad.addColorStop(0.45, 'rgba(10, 10, 10, 0.58)');
+      botGrad.addColorStop(1, 'rgba(10, 10, 10, 0.92)');
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(cardX, cardY + cardH - 250 * scaleFactor, cardW, 250 * scaleFactor);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 ${Math.round(66 * scaleFactor)}px "Space Grotesk", sans-serif`;
+      ctx.fillText('9410', cardX + 38 * scaleFactor, cardY + 96 * scaleFactor);
+
+      ctx.fillStyle = '#D4D4D4';
+      ctx.font = `700 ${Math.round(18 * scaleFactor)}px "JetBrains Mono", monospace`;
+      ctx.fillText('CERVEZA • USHUAIA', cardX + 40 * scaleFactor, cardY + 126 * scaleFactor);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#EAB308';
+      ctx.font = `700 ${Math.round(22 * scaleFactor)}px "JetBrains Mono", monospace`;
+      ctx.fillText('@9410Cerveza', cardX + cardW - 38 * scaleFactor, cardY + 76 * scaleFactor);
+
+      ctx.fillStyle = '#E5E5E5';
+      ctx.font = `600 ${Math.round(16 * scaleFactor)}px "JetBrains Mono", monospace`;
+      ctx.fillText(currentPreviaDateStr || '', cardX + cardW - 38 * scaleFactor, cardY + 106 * scaleFactor);
 
       const caption = (document.getElementById('previaCaptionInput')?.value || '').trim();
-      ctx.fillStyle = '#F5F5F5';
-      ctx.font = 'bold 26px "Space Grotesk", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(caption || 'LA PREVIA OFICIAL DEL FIN DEL MUNDO', 54, 1012);
+      ctx.fillStyle = '#F5F5F5';
+      ctx.font = `700 ${Math.round(26 * scaleFactor)}px "Space Grotesk", sans-serif`;
+      ctx.fillText(caption || 'LA PREVIA OFICIAL • FIN DEL MUNDO', cardX + 38 * scaleFactor, cardY + cardH - 44 * scaleFactor);
 
-      ctx.fillStyle = '#EAB308';
-      ctx.font = 'bold 20px "JetBrains Mono", monospace';
-      ctx.fillText(currentPreviaDateStr, 54, 1054);
-
-      ctx.fillStyle = '#737373';
-      ctx.font = 'bold 18px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillText('TIERRA DEL FUEGO', targetW - 54, 1054);
+      ctx.fillStyle = '#EAB308';
+      ctx.font = `800 ${Math.round(56 * scaleFactor)}px "Space Grotesk", sans-serif`;
+      ctx.fillText('9410', cardX + cardW - 38 * scaleFactor, cardY + cardH - 34 * scaleFactor);
+
+      const barY = cardY + cardH - 12 * scaleFactor;
+      ctx.fillStyle = '#EAB308';
+      ctx.fillRect(cardX + 24 * scaleFactor, barY, cardW * 0.66, 6 * scaleFactor);
+      ctx.fillStyle = '#CA8A04';
+      ctx.fillRect(cardX + 24 * scaleFactor + cardW * 0.68, barY, cardW * 0.26, 6 * scaleFactor);
+
+      ctx.restore();
     }
 
     function savePreviaToLocalAlbum() {
@@ -2564,7 +2578,7 @@
         } catch (e) {
           showToast('Espacio del dispositivo lleno');
         }
-      }, 'image/jpeg', 0.82);
+      }, 'image/jpeg', getPreviaSizeConfig().quality);
     }
 
     function downloadPreviaPhoto() {
@@ -2572,7 +2586,7 @@
       const canvas = document.getElementById('previaFrameCanvas');
       const link = document.createElement('a');
       link.download = `9410-previa-${Date.now()}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.88);
+      link.href = canvas.toDataURL('image/jpeg', Math.min(0.92, getPreviaSizeConfig().quality + 0.06));
       link.click();
       showToast('Descargada para IG / WhatsApp');
     }
@@ -2644,7 +2658,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderPreviaAlbum();
       renderWelcome();
-      renderQuote(QUOTES_DB[currentQuoteIndex]);
       renderGamesList('todos');
       renderDare();
       renderPlayersChips();
