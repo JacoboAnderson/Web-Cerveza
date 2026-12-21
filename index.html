@@ -737,12 +737,12 @@
         <div class="bg-bg border border-borderSubtle rounded-xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <label for="previaSizeSelect" class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400">Resolución / Peso (redimensionado)</label>
-            <div id="previaEstimateInfo" class="font-mono text-[10px] text-neutral-500">Salida: 1080×1080 • JPG 82%</div>
+            <div id="previaEstimateInfo" class="font-mono text-[10px] text-neutral-500">Salida: Rectangular (auto) • JPG 82%</div>
           </div>
           <select id="previaSizeSelect" onchange="redrawPreviaCanvas()" class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-white font-mono text-[11px] focus:border-amberBeer focus:outline-none">
-            <option value="1080|0.82" selected>1080px • Estándar IG/WA</option>
-            <option value="720|0.76">720px • Liviano (menos MB)</option>
-            <option value="540|0.72">540px • Ultra liviano (álbum)</option>
+            <option value="1080|0.82" selected>1080px • Rectangular (IG/WA)</option>
+            <option value="720|0.76">720px • Rectangular liviano</option>
+            <option value="540|0.72">540px • Rectangular ultra liviano</option>
           </select>
         </div>
 
@@ -2442,14 +2442,19 @@
       const ctx = canvas.getContext('2d');
 
       const sizeConfig = getPreviaSizeConfig();
-      const targetW = sizeConfig.size;
-      const targetH = sizeConfig.size;
+      const baseLongSide = sizeConfig.size;
+      const rawRatio = currentPreviaImg.width / currentPreviaImg.height;
+      const isPortrait = rawRatio < 1;
+      const rectRatio = isPortrait ? (4 / 5) : (5 / 4);
+
+      const targetW = isPortrait ? Math.round(baseLongSide * rectRatio) : baseLongSide;
+      const targetH = isPortrait ? baseLongSide : Math.round(baseLongSide / rectRatio);
       canvas.width = targetW;
       canvas.height = targetH;
       const estEl = document.getElementById('previaEstimateInfo');
-      if (estEl) estEl.textContent = `Salida: ${targetW}×${targetH} • JPG ${Math.round(sizeConfig.quality * 100)}%`;
+      if (estEl) estEl.textContent = `Salida: ${targetW}×${targetH} (${isPortrait ? 'Vertical' : 'Horizontal'}) • JPG ${Math.round(sizeConfig.quality * 100)}%`;
 
-      const scaleFactor = targetW / 1080;
+      const scaleFactor = baseLongSide / 1080;
 
       ctx.fillStyle = '#0A0A0A';
       ctx.fillRect(0, 0, targetW, targetH);
@@ -2461,7 +2466,7 @@
       const cardH = targetH - outerPad * 2;
 
       drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, 28 * scaleFactor);
-      ctx.fillStyle = '#1C1C1C';
+      ctx.fillStyle = '#1F1F1F';
       ctx.fill();
       ctx.lineWidth = Math.max(1.5, 3 * scaleFactor);
       ctx.strokeStyle = '#2B2B2B';
@@ -2471,13 +2476,17 @@
       drawRoundedRectPath(ctx, cardX + 4 * scaleFactor, cardY + 4 * scaleFactor, cardW - 8 * scaleFactor, cardH - 8 * scaleFactor, 25 * scaleFactor);
       ctx.clip();
 
-      ctx.fillStyle = '#1E1E1E';
+      // Fondo gris oscuro visible detrás de la foto inclinada
+      ctx.fillStyle = '#222222';
       ctx.fillRect(cardX, cardY, cardW, cardH);
 
-      const imgRatio = currentPreviaImg.width / currentPreviaImg.height;
-      const boxRatio = cardW / cardH;
+      const tiltRad = (currentPreviaTiltDeg * Math.PI) / 180;
+      const photoBoxW = cardW * 0.86;
+      const photoBoxH = cardH * 0.78;
+      const boxRatio = photoBoxW / photoBoxH;
+
       let sx = 0, sy = 0, sw = currentPreviaImg.width, sh = currentPreviaImg.height;
-      if (imgRatio > boxRatio) {
+      if (rawRatio > boxRatio) {
         sw = currentPreviaImg.height * boxRatio;
         sx = (currentPreviaImg.width - sw) / 2;
       } else {
@@ -2485,19 +2494,19 @@
         sy = (currentPreviaImg.height - sh) / 2;
       }
 
-      const tiltRad = (currentPreviaTiltDeg * Math.PI) / 180;
-      const photoW = cardW * 0.94;
-      const photoH = cardH * 0.90;
       ctx.save();
       ctx.translate(targetW / 2, targetH / 2);
       ctx.rotate(tiltRad);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+      ctx.shadowBlur = 24 * scaleFactor;
+      ctx.shadowOffsetY = 10 * scaleFactor;
       ctx.drawImage(
         currentPreviaImg,
         sx, sy, sw, sh,
-        -photoW / 2,
-        -photoH / 2,
-        photoW,
-        photoH
+        -photoBoxW / 2,
+        -photoBoxH / 2,
+        photoBoxW,
+        photoBoxH
       );
       ctx.restore();
 
