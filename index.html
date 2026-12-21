@@ -137,7 +137,7 @@
         <button onclick="navigateTo('juegos')" data-nav="juegos" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
           <div>
             <div class="font-display font-bold text-sm tracking-wide">02. JUEGOS PARA TOMAR</div>
-            <div class="text-xs text-neutral-400">15 juegos explicados + Basta!, Quién Soy? y Ruleta</div>
+            <div class="text-xs text-neutral-400">14 juegos explicados + Basta!, Quién Soy? y Ruleta</div>
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
@@ -145,7 +145,7 @@
         <button onclick="navigateTo('retos')" data-nav="retos" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
           <div>
             <div class="font-display font-bold text-sm tracking-wide">03. RETOS Y PRENDAS</div>
-            <div class="text-xs text-neutral-400">200 consignas (50 por categoría)</div>
+            <div class="text-xs text-neutral-400">250 consignas (Varias categorías)</div>
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
@@ -242,7 +242,7 @@
       <!-- ACCESOS RÁPIDOS DISCRETOS A LAS OTRAS SECCIONES -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <button onclick="navigateTo('juegos')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
-          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">15 JUEGOS</div>
+          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">14 JUEGOS</div>
           <div class="font-display font-bold text-sm text-white">Para tomar</div>
         </button>
         <button onclick="navigateTo('retos')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
@@ -253,26 +253,16 @@
           <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">4 UTILS</div>
           <div class="font-display font-bold text-sm text-white">Previa</div>
         </button>
-        <button onclick="navigateTo('album')" class="p-3.5 rounded-xl bg-surface border border-amberBeer/40 hover:border-amberBeer text-left transition-all">
+        <button onclick="navigateTo('album')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
           <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">CÁMARA 9410</div>
           <div class="font-display font-bold text-sm text-white">Foto Previa</div>
         </button>
       </div>
 
-      <!-- BOTÓN DE EMERGENCIA CON HUMOR -->
-      <div class="pt-1">
-        <button 
-          onclick="triggerEmergency()" 
-          class="w-full py-3.5 px-4 rounded-xl bg-alertRed/10 hover:bg-alertRed/20 active:scale-[0.99] border border-alertRed/50 emergency-pulse text-alertRed font-mono text-xs font-bold tracking-widest uppercase transition-all flex items-center justify-center gap-2"
-        >
-          <span class="w-2 h-2 rounded-full bg-alertRed animate-ping"></span>
-          <span>EN CASO DE EMERGENCIA TOCAR AQUÍ</span>
-        </button>
-      </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- VISTA 2: JUEGOS PARA TOMAR (15 JUEGOS + GENERADORES EN VIVO)        -->
+    <!-- VISTA 2: JUEGOS PARA TOMAR (14 JUEGOS + GENERADORES EN VIVO)        -->
     <!-- =================================================================== -->
     <section id="view-juegos" class="view-section hidden space-y-5 animate-view">
       <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
@@ -285,7 +275,7 @@
 
       <!-- Filtro por cantidad de jugadores -->
       <div class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button onclick="filterGames('todos')" data-gfilter="todos" class="gfilter-btn px-3 py-1.5 rounded-lg bg-white text-black font-mono text-xs font-bold uppercase shrink-0">Todos (15)</button>
+        <button onclick="filterGames('todos')" data-gfilter="todos" class="gfilter-btn px-3 py-1.5 rounded-lg bg-white text-black font-mono text-xs font-bold uppercase shrink-0">Todos (14)</button>
         <button onclick="filterGames('pareja')" data-gfilter="pareja" class="gfilter-btn px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs uppercase shrink-0">De a 2+</button>
         <button onclick="filterGames('grupo')" data-gfilter="grupo" class="gfilter-btn px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs uppercase shrink-0">Grupo (4+)</button>
         <button onclick="filterGames('sin-elementos')" data-gfilter="sin-elementos" class="gfilter-btn px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs uppercase shrink-0">Sin cartas/dados</button>
@@ -313,17 +303,17 @@
         </div>
       </div>
 
-      <!-- Contenedor de Acordeón de 15 Juegos -->
+      <!-- Contenedor de Acordeón de 14 Juegos -->
       <div id="gamesListContainer" class="space-y-3"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- VISTA 3: RETOS Y PRENDAS (200 CONSIGNAS: 50 POR INTENSIDAD)       -->
+    <!-- VISTA 3: RETOS Y PRENDAS (250 CONSIGNAS: 50 POR INTENSIDAD)       -->
     <!-- =================================================================== -->
     <section id="view-retos" class="view-section hidden space-y-5 animate-view">
       <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">200 PRENDAS LISTAS</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">250 PRENDAS LISTAS</span>
           <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Retos y Prendas</h2>
         </div>
         <button onclick="navigateTo('bienvenida')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
@@ -580,7 +570,7 @@
           <p class="text-xs text-neutral-400">Cargá las opciones que quiera la mesa (mínimo 2) y girá tu propio faro.</p>
 
           <div class="flex gap-2">
-            <input id="customWheelInput" type="text" placeholder="Ej: Fondo blanco, Elegís DJ, Invitás ronda..." onkeydown="if(event.key==='Enter') addCustomWheelOption()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white text-sm focus:border-amberBeer focus:outline-none" />
+            <input id="customWheelInput" type="text" placeholder="Ej: Fondo blanco, Elegís la musica, Invitás ronda..." onkeydown="if(event.key==='Enter') addCustomWheelOption()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white text-sm focus:border-amberBeer focus:outline-none" />
             <button onclick="addCustomWheelOption()" class="px-4 py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase">Sumar</button>
           </div>
 
@@ -601,6 +591,18 @@
           </div>
         </div>
       </div>
+
+<!-- BOTÓN DE EMERGENCIA CON HUMOR -->
+      <div class="pt-1">
+        <button 
+          onclick="triggerEmergency()" 
+          class="w-full py-3.5 px-4 rounded-xl bg-alertRed/10 hover:bg-alertRed/20 active:scale-[0.99] border border-alertRed/50 emergency-pulse text-alertRed font-mono text-xs font-bold tracking-widest uppercase transition-all flex items-center justify-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-alertRed animate-ping"></span>
+          <span>EN CASO DE EMERGENCIA TOCAR AQUÍ</span>
+        </button>
+      </div>
+
     </section>
 
     <!-- =================================================================== -->
@@ -839,7 +841,7 @@
       { id: 7, cat: "Arranque", title: "EL DJ DE LA PREVIA", body: "El que agarra primero el Bluetooth tiene el poder absoluto, pero al tercer tema lento pierde la concesión." },
       { id: 8, cat: "Arranque", title: "BRINDIS DE APERTURA", body: "Por los que dijeron 'voy un ratito nomás' y van a terminar cerrando el lugar." },
       { id: 9, cat: "Arranque", title: "TEMPERATURA PERFECTA", body: "Una cerveza fría en la mano es la prueba irrefutable de que todavía hay esperanza en la humanidad." },
-      { id: 10, cat: "Cierre", title: "CIERRE DE NOCHE", body: "A las tres de la mañana todos los planes parecen brillantes y todos los panchos o kebabs parecen necesarios." },
+      { id: 10, cat: "Cierre", title: "CIERRE DE NOCHE", body: "A las tres de la mañana todos los planes parecen brillantes y todos los panchos parecen necesarios." },
       { id: 11, cat: "Mitad de noche", title: "FILOSOFÍA DE BARRA", body: "Pasada la medianoche, cualquier grupo de amigos está capacitado para resolver la economía mundial en diez minutos." },
       { id: 12, cat: "Mitad de noche", title: "EL HISTORIADOR", body: "En toda ronda hay un momento exacto en que alguien arranca con '¿te acordás en 2016 cuando...?'." },
       { id: 13, cat: "Mitad de noche", title: "LA ÚLTIMA Y NOS VAMOS", body: "La frase 'tomamos una más y nos vamos' tiene exactamente la misma validez legal que los términos y condiciones." },
@@ -929,7 +931,7 @@
     ];
 
     // -----------------------------------------------------------------------
-    // 4. BASE DE DATOS DE 15 JUEGOS PARA TOMAR + CONSIGNAS EN VIVO
+    // 4. BASE DE DATOS DE 14 JUEGOS PARA TOMAR + CONSIGNAS EN VIVO
     // -----------------------------------------------------------------------
     const GAMES_DB = [
       {
@@ -1012,15 +1014,6 @@
         how: "Un jugador es designado como el Maestro del Pulgar. En cualquier momento de la charla, apoya discretamente su pulgar en el borde de la mesa. El resto debe imitarlo apenas lo note.",
         penalty: "El último en apoyar el pulgar toma un trago y pasa a ser el nuevo Maestro.",
         verdict: "Veredicto 9410: Genera una paranoia hermosa en medio de cualquier conversación."
-      },
-      {
-        id: "preguntarapida",
-        name: "Bomba de 10 Segundos",
-        players: "2 a 12 jugadores",
-        tags: ["pareja", "grupo", "sin-elementos"],
-        how: "Usando el cronómetro de 10s de la pantalla de Inicio, un jugador le pide al de al lado que nombre 3 cosas de un tema antes de que llegue a cero (ej: '3 excusas para faltar al laburo').",
-        penalty: "Si suena el cero antes de terminar la tercera respuesta, toma el que respondía.",
-        verdict: "Veredicto 9410: La presión del reloj hace que te olvides hasta cómo te llamás."
       },
       {
         id: "impostor",
@@ -1420,6 +1413,8 @@
     // Dares state
     let currentDareIntensity = 'Suave';
     let currentDareIndex = 0;
+    const dareHistoryByIntensity = {};
+    const dareBagByIntensity = {};
 
     // Players state (localStorage)
     let playersList = JSON.parse(localStorage.getItem('9410_players') || '["Lucas", "Sofi", "Nico", "Mati"]');
@@ -1808,9 +1803,73 @@
     // -----------------------------------------------------------------------
     // SECCIÓN 3: RETOS Y PRENDAS
     // -----------------------------------------------------------------------
+    function shuffleIndices(len, excludeIdx) {
+      const arr = [];
+      for (let i = 0; i < len; i++) arr.push(i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      if (excludeIdx !== undefined && arr.length > 1 && arr[0] === excludeIdx) {
+        const swap = 1 + Math.floor(Math.random() * (arr.length - 1));
+        const tmp = arr[0];
+        arr[0] = arr[swap];
+        arr[swap] = tmp;
+      }
+      return arr;
+    }
+
+    function pickNextDareIndex(level) {
+      const list = DARES_DB[level];
+      const len = list.length;
+      if (len <= 1) return 0;
+
+      if (!dareHistoryByIntensity[level]) dareHistoryByIntensity[level] = [];
+      const history = dareHistoryByIntensity[level];
+      const cooldown = Math.min(len - 1, Math.max(1, Math.floor(len * 0.6)));
+      const recentSet = new Set(history.slice(-cooldown));
+
+      let bag = dareBagByIntensity[level];
+      if (!bag || bag.length === 0) {
+        const lastIdx = history.length ? history[history.length - 1] : undefined;
+        bag = shuffleIndices(len, lastIdx);
+      }
+
+      let chosenIdx = -1;
+      for (let i = bag.length - 1; i >= 0; i--) {
+        if (!recentSet.has(bag[i])) {
+          chosenIdx = bag.splice(i, 1)[0];
+          break;
+        }
+      }
+
+      if (chosenIdx === -1) {
+        const lastIdx = history.length ? history[history.length - 1] : -1;
+        const candidates = [];
+        for (let i = 0; i < len; i++) {
+          if (i !== lastIdx) candidates.push(i);
+        }
+        chosenIdx = candidates[Math.floor(Math.random() * candidates.length)];
+        bag = shuffleIndices(len, chosenIdx);
+      }
+
+      dareBagByIntensity[level] = bag;
+      history.push(chosenIdx);
+      if (history.length > len * 2) history.shift();
+      return chosenIdx;
+    }
+
     function setDareIntensity(level) {
       currentDareIntensity = level;
-      currentDareIndex = 0;
+      const list = DARES_DB[level];
+      const history = dareHistoryByIntensity[level];
+      if (history && history.length > 0) {
+        currentDareIndex = history[history.length - 1];
+      } else {
+        currentDareIndex = pickNextDareIndex(level);
+      }
 
       const consentEl = document.getElementById('adultConsentNotice');
       if (consentEl) {
@@ -1834,8 +1893,7 @@
     }
 
     function nextDare() {
-      const list = DARES_DB[currentDareIntensity];
-      currentDareIndex = (currentDareIndex + 1) % list.length;
+      currentDareIndex = pickNextDareIndex(currentDareIntensity);
       renderDare();
     }
 
@@ -2111,19 +2169,57 @@
       { title: "Bienvenidos al faro de las ideas dudosas.", body: "Entrá, probá la ruleta y prometemos no guardar registro de nada." }
     ];
     let welcomeIndex = 0;
+    let welcomePool = [];
+    let welcomeOrder = [];
+    let welcomeOrderPos = -1;
     function getUnifiedPhrases() {
       return WELCOME_MESSAGES.concat(QUOTES_DB);
     }
+    function buildWelcomeOrder(poolLen) {
+      const rest = [];
+      for (let i = 1; i < poolLen; i++) rest.push(i);
+      for (let i = rest.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = rest[i];
+        rest[i] = rest[j];
+        rest[j] = tmp;
+      }
+      if (welcomeOrder.length > 0 && rest.length > 1 && rest[0] === welcomeOrder[welcomeOrder.length - 1]) {
+        const swapIdx = 1 + Math.floor(Math.random() * (rest.length - 1));
+        const tmp = rest[0];
+        rest[0] = rest[swapIdx];
+        rest[swapIdx] = tmp;
+      }
+      welcomeOrder = [0].concat(rest);
+      welcomeOrderPos = 0;
+    }
     function renderWelcome() {
       const pool = getUnifiedPhrases();
-      const item = pool[welcomeIndex % pool.length];
+      welcomePool = pool;
+      if (welcomeOrder.length !== pool.length) {
+        buildWelcomeOrder(pool.length);
+      }
+      const idx = welcomeOrder[welcomeOrderPos] ?? 0;
+      welcomeIndex = idx;
+      const item = pool[idx];
       document.getElementById('welcomeTitle').textContent = item.title;
       document.getElementById('welcomeBody').textContent = item.body;
-      document.getElementById('welcomeCounter').textContent = `#${String((welcomeIndex % pool.length) + 1).padStart(2, '0')} / ${String(pool.length).padStart(2, '0')}`;
+      document.getElementById('welcomeCounter').textContent = `#${String(welcomeOrderPos + 1).padStart(2, '0')} / ${String(pool.length).padStart(2, '0')}`;
     }
     function nextWelcome() {
       const pool = getUnifiedPhrases();
-      welcomeIndex = (welcomeIndex + 1) % pool.length;
+      welcomePool = pool;
+      if (welcomeOrder.length !== pool.length || welcomeOrderPos < 0) {
+        buildWelcomeOrder(pool.length);
+      }
+      if (welcomeOrderPos + 1 < welcomeOrder.length) {
+        welcomeOrderPos += 1;
+      } else {
+        buildWelcomeOrder(pool.length);
+        if (welcomeOrder.length > 1) {
+          welcomeOrderPos = 1;
+        }
+      }
       renderWelcome();
     }
 
@@ -2155,8 +2251,7 @@
       { cat: 'LUGAR / ÍCONO', word: 'Faro del Fin del Mundo' },
       { cat: 'CLÁSICO DE MESA', word: 'Choripán' },
       { cat: 'FAUNA LOCAL', word: 'Pingüino' },
-      { cat: 'RITUAL', word: 'Mate' },
-      { cat: 'PERSONAJE', word: 'El DJ improvisado' }
+      { cat: 'RITUAL', word: 'Mate' }
     ];
     let whoIdx = 0, whoShown = true, whoQuestions = 0;
     function renderWho() {
@@ -2176,7 +2271,7 @@
     function stepWhoCount(d) { whoQuestions = Math.max(0, Math.min(20, whoQuestions + d)); renderWho(); }
     function resetWhoCount() { whoQuestions = 0; renderWho(); }
 
-    const RULETA_SLOTS = ['BRINDIS OBLIGADO', 'ZAFASTE (SALVAVIDAS)', 'TOMÁS 3 TRAGOS', 'FONDO BLANCO', 'REGALÁS TU BIRRA (DER)', 'TODOS TOMAN 1 TRAGO', 'ELEGÍS QUIÉN TOMA 2', 'ÚLTIMO EN LLEGAR'];
+    const RULETA_SLOTS = ['BRINDIS OBLIGADO', 'ZAFASTE', 'TOMÁS 3 TRAGOS', 'FONDO BLANCO', 'REGALÁS TU BIRRA (DER)', 'TODOS TOMAN 1 TRAGO', 'ELEGÍS QUIÉN TOMA 2', 'ÚLTIMO EN LLEGAR'];
     let ruletaAngle = 0, ruletaSpinning = false;
     function drawRuleta() {
       const canvas = document.getElementById('ruletaCanvas');
@@ -2236,7 +2331,7 @@
       showToast('Tarea personalizada agregada');
     }
 
-    let customWheelOptions = JSON.parse(localStorage.getItem('9410_custom_wheel') || '["BRINDIS 9410","TOMÁS 2 TRAGOS","SALVAVIDAS","ELEGÍS DJ"]');
+    let customWheelOptions = JSON.parse(localStorage.getItem('9410_custom_wheel') || '["BRINDIS 9410","TOMÁS 2 TRAGOS","ZAFASTE","ELEGÍS LA MUSICA"]');
     let customRuletaAngle = 0, customRuletaSpinning = false;
     function renderCustomWheelChips() {
       const box = document.getElementById('customWheelChips');
@@ -2261,7 +2356,7 @@
       renderCustomWheelChips(); drawCustomRuleta();
     }
     function resetCustomWheelOptions() {
-      customWheelOptions = ["BRINDIS 9410","TOMÁS 2 TRAGOS","SALVAVIDAS","ELEGÍS DJ"];
+      customWheelOptions = ["BRINDIS 9410","TOMÁS 2 TRAGOS","ZAFASTE","ELEGÍS LA MUSICA"];
       localStorage.setItem('9410_custom_wheel', JSON.stringify(customWheelOptions));
       renderCustomWheelChips(); drawCustomRuleta();
     }
@@ -2668,6 +2763,7 @@
       renderPreviaAlbum();
       renderWelcome();
       renderGamesList('todos');
+      currentDareIndex = pickNextDareIndex(currentDareIntensity);
       renderDare();
       renderPlayersChips();
       loadHouseRule();
