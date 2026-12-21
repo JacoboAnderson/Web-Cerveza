@@ -173,6 +173,14 @@
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
+
+        <button onclick="navigateTo('album')" data-nav="album" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
+          <div>
+            <div class="font-display font-bold text-sm tracking-wide">06. ÁLBUM DE LA PREVIA</div>
+            <div class="text-xs text-neutral-400">Sacá foto con marco 9410, fecha y descargala</div>
+          </div>
+          <span class="font-mono text-xs text-amberBeer">→</span>
+        </button>
       </div>
     </nav>
   </header>
@@ -345,7 +353,7 @@
       </div>
 
       <!-- ACCESOS RÁPIDOS DISCRETOS A LAS OTRAS SECCIONES -->
-      <div class="grid grid-cols-3 gap-2.5">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <button onclick="navigateTo('juegos')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
           <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">15 JUEGOS</div>
           <div class="font-display font-bold text-sm text-white">Para tomar</div>
@@ -357,6 +365,10 @@
         <button onclick="navigateTo('herramientas')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
           <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">4 UTILS</div>
           <div class="font-display font-bold text-sm text-white">Previa</div>
+        </button>
+        <button onclick="navigateTo('album')" class="p-3.5 rounded-xl bg-surface border border-amberBeer/40 hover:border-amberBeer text-left transition-all">
+          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">CÁMARA 9410</div>
+          <div class="font-display font-bold text-sm text-white">Foto Previa</div>
         </button>
       </div>
 
@@ -415,12 +427,12 @@
         </div>
       </div>
 
-      <!-- Contenedor de Acordeón de 12 Juegos -->
+      <!-- Contenedor de Acordeón de 15 Juegos -->
       <div id="gamesListContainer" class="space-y-3"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- VISTA 3: RETOS Y PRENDAS (30 CONSIGNAS POR INTENSIDAD)              -->
+    <!-- VISTA 3: RETOS Y PRENDAS (200 CONSIGNAS: 50 POR INTENSIDAD)       -->
     <!-- =================================================================== -->
     <section id="view-retos" class="view-section hidden space-y-5 animate-view">
       <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
@@ -756,6 +768,69 @@
       </div>
     </section>
 
+
+    <!-- =================================================================== -->
+    <!-- VISTA 6: ÁLBUM DE LA PREVIA (MARCO 9410 + LOGO + FECHA + INDEXEDDB) -->
+    <!-- =================================================================== -->
+    <section id="view-album" class="view-section hidden space-y-5 animate-view">
+      <div class="flex items-end justify-between border-b border-borderSubtle pb-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amberBeer">REGISTRO DE RONDA</span>
+          <h2 class="font-display font-bold text-2xl text-white uppercase tracking-tight">Álbum de la Previa</h2>
+        </div>
+        <button onclick="navigateTo('inicio')" class="font-mono text-xs text-neutral-400 hover:text-white underline">← Volver</button>
+      </div>
+
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <p class="text-xs text-neutral-300 leading-relaxed">
+          Sacá la foto de la mesa o del grupo. Se arma sola con el marco oficial <strong class="text-white">9410</strong>, <strong class="text-amberBeer">@9410Cerveza</strong> y la fecha de hoy, comprimida lista para compartir.
+        </p>
+
+        <input id="previaPhotoInput" type="file" accept="image/*" capture="environment" onchange="handlePreviaPhoto(event)" class="hidden" />
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="triggerPreviaCamera('environment')" class="py-3.5 px-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-[0.98] text-black font-display font-bold text-xs uppercase tracking-wider transition-all">
+            SACAR FOTO MESA
+          </button>
+          <button onclick="triggerPreviaCamera('user')" class="py-3.5 px-3 rounded-xl bg-bg hover:bg-surfaceHover active:scale-[0.98] border border-borderSubtle text-white font-mono font-bold text-xs uppercase tracking-wider transition-all">
+            SELFIE GRUPO
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400">Epígrafe corto opcional (máx. 42 caracteres)</label>
+          <input id="previaCaptionInput" type="text" maxlength="42" placeholder="Ej: Previa en Ushuaia • Ronda 3" oninput="redrawPreviaCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white text-xs focus:border-amberBeer focus:outline-none" />
+        </div>
+
+        <div id="previaPreviewWrapper" class="hidden space-y-3 pt-1">
+          <div class="rounded-xl overflow-hidden border border-borderSubtle bg-bg">
+            <canvas id="previaFrameCanvas" class="w-full h-auto block"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="downloadPreviaPhoto()" class="py-3.5 px-3 rounded-xl bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-bold text-xs uppercase tracking-wider transition-all">
+              DESCARGAR (IG / WA)
+            </button>
+            <button onclick="savePreviaToLocalAlbum()" class="py-3.5 px-3 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-[0.98] text-black font-display font-bold text-xs uppercase tracking-wider transition-all">
+              GUARDAR EN ÁLBUM
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-amberBeer">ESTE DISPOSITIVO • SIN VENCIMIENTO</span>
+            <h3 class="font-display font-bold text-base text-white uppercase">Tus fotos de la previa (<span id="albumCount">0</span>)</h3>
+          </div>
+          <button onclick="clearLocalAlbum()" class="font-mono text-[10px] uppercase text-neutral-500 hover:text-alertRed underline">Vaciar</button>
+        </div>
+
+        <div id="previaAlbumGrid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL DE EMERGENCIA (RESPUESTAS IRÓNICAS SIN GROSERÍAS) -->
@@ -1083,7 +1158,7 @@
     };
 
     // -----------------------------------------------------------------------
-    // 5. BASE DE DATOS DE 30 RETOS Y PRENDAS (10 POR INTENSIDAD)
+    // 5. BASE DE DATOS DE 200 RETOS Y PRENDAS (50 POR INTENSIDAD)
     // -----------------------------------------------------------------------
     const DARES_DB = {
       Suave: [
@@ -1243,61 +1318,61 @@
         { text: "Terminá tu próximo turno diciendo 'cambio y fuera'.", penalty: "1 trago." }
       ],
       "+18": [
-        { text: "Contá cuál fue tu peor cita o encuentro amoroso en 20 segundos.", penalty: "3 tragos." },
-        { text: "Elegí a alguien de la mesa y dale un cumplido con doble sentido sin pasarte de la raya.", penalty: "2 tragos largos." },
-        { text: "Mostrá el último DM o reacción a una historia que te haya parecido sugerente (sin mostrar datos privados).", penalty: "3 tragos largos." },
-        { text: "Decí qué prenda o estilo de ropa de alguien de la mesa te parece más atractivo.", penalty: "2 tragos." },
-        { text: "Jugá un duelo de miradas de 15 segundos con la persona que elija el grupo; el primero que se ríe toma.", penalty: "2 tragos." },
-        { text: "Confesá cuál es tu mayor 'red flag' cuando empezás a conocer a alguien.", penalty: "2 tragos largos." },
-        { text: "Leé en voz alta, con tono de locutor de radio nocturna, el último cumplido que recibiste.", penalty: "2 tragos." },
-        { text: "Elegí a la persona de la ronda con la que harías equipo en una escapada de fin de semana.", penalty: "2 tragos." },
-        { text: "Respondé: ¿preferís chapar en un ascensor trabado o en medio de una tormenta de nieve?", penalty: "2 tragos." },
-        { text: "Dejá que el grupo te haga UNA pregunta íntima de sí/no (podés pasar pagando la prenda).", penalty: "3 tragos largos." },
-        { text: "Contá cuál fue el lugar más insólito donde te dieron un beso.", penalty: "3 tragos." },
-        { text: "Hacé un brindis mirando fijamente a quien consideres el más fachero o facha de la mesa.", penalty: "2 tragos." },
-        { text: "Mostrá tu top 3 de canciones para armar ambiente en una cita.", penalty: "2 tragos." },
-        { text: "Confesá si alguna vez clavaste el visto a propósito después de una noche intensa.", penalty: "2 tragos largos." },
-        { text: "Elegí a alguien para que te haga una pregunta picante en el próximo turno.", penalty: "2 tragos." },
-        { text: "Contá cuál fue el peor piropo que te tiraron en la vida.", penalty: "2 tragos." },
-        { text: "Decí qué cualidad te conquista más rápido en una primera cita.", penalty: "1 trago largo." },
-        { text: "Confesá si alguna vez mentiste sobre tu altura, edad o plan de finde.", penalty: "2 tragos." },
-        { text: "Elegí a quién de la mesa le darías el premio a 'mejor chamuyo'.", penalty: "2 tragos." },
-        { text: "Contá cuál fue la cita que terminó más rápido de lo previsto.", penalty: "3 tragos." },
-        { text: "Decí qué canción pondrías para romper el hielo en una habitación.", penalty: "2 tragos." },
-        { text: "Confesá si alguna vez stalkeaste a alguien y diste 'like' sin querer.", penalty: "3 tragos largos." },
-        { text: "Elegí a la persona de la ronda con la que irías a un hotel boutique.", penalty: "2 tragos." },
-        { text: "Respondé: ¿química instantánea o conversación de horas?", penalty: "1 trago largo." },
-        { text: "Contá cuál fue el mensaje más arriesgado que mandaste de madrugada.", penalty: "3 tragos." },
-        { text: "Decí qué accesorio o perfume te llama más la atención.", penalty: "1 trago." },
-        { text: "Confesá si alguna vez volviste con un ex solo por aburrimiento.", penalty: "3 tragos largos." },
-        { text: "Elegí a alguien para que te califique del 1 al 10 tu actitud de hoy.", penalty: "2 tragos." },
-        { text: "Contá cuál fue la excusa más creativa para cortar una cita.", penalty: "2 tragos." },
-        { text: "Decí qué tipo de plan nocturno preferís: bar tranquilo o pista.", penalty: "1 trago." },
-        { text: "Confesá si alguna vez te confundiste de nombre en un momento romántico.", penalty: "3 tragos." },
-        { text: "Elegí a la persona de la ronda que mejor sabe leer el ambiente.", penalty: "2 tragos." },
-        { text: "Respondé: ¿mensaje largo y poético o directo al grano?", penalty: "1 trago." },
-        { text: "Contá cuál fue la cita más cara o más económica que tuviste.", penalty: "2 tragos." },
-        { text: "Decí qué detalle pequeño te hace perder el interés al toque.", penalty: "2 tragos." },
-        { text: "Confesá si alguna vez guardaste un contacto con clave.", penalty: "3 tragos largos." },
-        { text: "Elegí a alguien para brindar mirando fijo sin pestañear 5 segundos.", penalty: "2 tragos." },
-        { text: "Contá cuál fue la mejor anécdota de vacaciones con romance.", penalty: "2 tragos." },
-        { text: "Decí qué prenda nunca usarías en una primera cita.", penalty: "2 tragos." },
-        { text: "Confesá si alguna vez te hiciste el dormido para evitar una charla.", penalty: "2 tragos." },
-        { text: "Elegí a quién de la mesa le pedirías consejo amoroso.", penalty: "1 trago largo." },
-        { text: "Respondé: ¿sorpresa planeada o improvisación total?", penalty: "1 trago." },
-        { text: "Contá cuál fue el malentendido más gracioso en una salida.", penalty: "2 tragos." },
-        { text: "Decí qué frase de película te parece un cliché irresistible.", penalty: "2 tragos." },
-        { text: "Confesá si alguna vez revisaste el horóscopo para ver compatibilidad.", penalty: "2 tragos." },
-        { text: "Elegí a alguien para que te haga un brindis de seducción.", penalty: "2 tragos." },
-        { text: "Contá cuál fue la despedida más larga en la puerta de una casa.", penalty: "2 tragos." },
-        { text: "Decí qué bebida pedirías si no hubiera cerveza en la mesa.", penalty: "1 trago." },
-        { text: "Confesá si alguna vez te arrepentiste de no haberte animado.", penalty: "2 tragos largos." },
-        { text: "Cerrá la ronda con un brindis por las historias que sí pasaron.", penalty: "1 trago." }
+        { text: "Girar la lata en el centro de la mesa: a quien apunte le das un beso en el cuello o en la oreja.", penalty: "3 tragos largos." },
+        { text: "La mesa elige una zona permitida (cuello, clavícula, muñeca, oreja o mejilla) y le das un beso lento a la persona de tu izquierda.", penalty: "3 tragos largos." },
+        { text: "Sacate una prenda o accesorio (buzo, camisa, cinturón, zapatilla o media) y quedate así por 3 rondas.", penalty: "Fondo blanco de medio vaso." },
+        { text: "Elegí a alguien de la ronda para hacer un pico corto de 3 segundos sin reírse.", penalty: "3 tragos largos." },
+        { text: "Susurrale al oído a la persona de tu derecha qué es lo que más te atrae de ella; no puede repetirlo en voz alta.", penalty: "2 tragos largos." },
+        { text: "Vendate los ojos 15 segundos y adiviná quién de la mesa te está tocando el cuello o la cara.", penalty: "2 tragos si errás o arrugás." },
+        { text: "Sentate en las piernas de la persona que elija el grupo durante toda la próxima ronda.", penalty: "3 tragos largos." },
+        { text: "La persona de enfrente te desabrocha un botón o te acomoda una prenda usando solo una mano.", penalty: "2 tragos largos." },
+        { text: "Duelo de respiración: acercá tu cara a 3 centímetros de la persona que elijas durante 15 segundos sin apartar la mirada ni reírte.", penalty: "El primero que se corre toma 3 tragos." },
+        { text: "Dale un mordisco suave en el lóbulo de la oreja o en el hombro a quien elija la mesa.", penalty: "3 tragos largos." },
+        { text: "Elegí a dos personas de la ronda para que se den un beso en la mejilla bien cerca de la comisura.", penalty: "2 tragos cada uno si arrugan." },
+        { text: "Tomá un trago directo de la lata o vaso que te sostenga otra persona sin usar tus manos.", penalty: "2 tragos extra." },
+        { text: "Intercambiá la remera o el buzo con la persona de la mesa que elija el grupo.", penalty: "3 tragos largos." },
+        { text: "Dejá que la persona de tu izquierda te pase un hielo por el cuello y la clavícula durante 10 segundos.", penalty: "2 tragos largos." },
+        { text: "Elegí a alguien y decile frente a todos cuál sería tu primera movida si estuvieran solos.", penalty: "3 tragos largos." },
+        { text: "La mesa vota quién tiene los labios más tentadores de la ronda; esa persona elige a quién darle un pico.", penalty: "3 tragos." },
+        { text: "Hacé un masaje de hombros y cuello de 20 segundos a quien esté a tu derecha mientras te mira a los ojos.", penalty: "2 tragos." },
+        { text: "Botellita express: girás una lata vacía; si apunta a alguien, esa persona decide si te da un beso o te saca una prenda.", penalty: "3 tragos largos." },
+        { text: "Mostrá tu posición favorita para dormir o abrazar usando a la persona de enfrente como modelo durante 10 segundos.", penalty: "2 tragos largos." },
+        { text: "Dejá que el grupo elija a alguien para que te dé un beso sorpresa en cualquier parte arriba de los hombros.", penalty: "3 tragos." },
+        { text: "Sacate las zapatillas y las medias hasta que vuelva a tocar tu turno.", penalty: "2 tragos largos." },
+        { text: "Elegí a alguien de la mesa y apoyá tu frente contra la suya con los ojos cerrados durante 15 segundos.", penalty: "2 tragos." },
+        { text: "Contá en voz baja pero audible cuál fue tu fantasía más recurrente este año.", penalty: "3 tragos largos." },
+        { text: "La persona de tu izquierda elige una parte de tu brazo, cuello o cara para dejarte una marca de beso.", penalty: "3 tragos." },
+        { text: "Jugá al juego del papel o carta boca a boca con la persona que elija el grupo; si se cae, hay pico o 3 tragos.", penalty: "3 tragos largos." },
+        { text: "Elegí a alguien para que te dé de comer un snack o un sorbo directo a la boca.", penalty: "2 tragos." },
+        { text: "Quedate sin remera o quedate en musculosa/top durante las próximas 2 rondas (si tenés abrigo arriba, sacate el abrigo).", penalty: "3 tragos largos." },
+        { text: "Decí con qué dos personas de esta mesa armarías un trío hipotético sin dar explicaciones.", penalty: "3 tragos largos." },
+        { text: "La persona de enfrente te toma de la cintura y te acerca para brindar cuerpo a cuerpo.", penalty: "2 tragos." },
+        { text: "Elegí a alguien y recorrele con un dedo desde la muñeca hasta el cuello bien despacio.", penalty: "2 tragos largos." },
+        { text: "Confesá qué parte del cuerpo te fijás primero cuando alguien te gusta en una previa.", penalty: "2 tragos." },
+        { text: "Beso en la comisura de los labios a la persona que salió sorteada en el último turno (o girá una lata ahora).", penalty: "3 tragos largos." },
+        { text: "Dejá que la persona de tu derecha te perfume o te pase hielo por detrás de la oreja.", penalty: "2 tragos." },
+        { text: "Hacé un baile lento pegado de 15 segundos con quien elija la mayoría de la mesa.", penalty: "3 tragos largos." },
+        { text: "Elegí a alguien para que te haga una pregunta íntima sin filtro; si no respondés con la verdad, te sacás una prenda.", penalty: "3 tragos." },
+        { text: "Mostrá el último chat o foto subida de tono que tengas en el teléfono (tapando nombres si querés) o pagá prenda.", penalty: "3 tragos largos." },
+        { text: "La mesa elige dos personas: tienen que darse un beso en el cuello al mismo tiempo.", penalty: "3 tragos cada uno." },
+        { text: "Elegí quién de la ronda besa mejor según tu intuición y comprobá si tenés razón con un pico.", penalty: "3 tragos largos." },
+        { text: "Sacate el cinturón, reloj, cadenita o una prenda exterior y entregásela al dueño de casa hasta el final de la noche.", penalty: "2 tragos." },
+        { text: "Susurrá una propuesta indecente en tono totalmente serio al oído de la persona que está enfrente.", penalty: "2 tragos largos." },
+        { text: "Dejá que alguien de la mesa te dé un beso en la axila, en la panza o en el cuello (vota el grupo).", penalty: "3 tragos largos." },
+        { text: "Elegí a una persona para compartir la misma lata tomando los dos en el mismo turno.", penalty: "2 tragos." },
+        { text: "Contá cuál fue el lugar más arriesgado o público donde tuviste un encuentro íntimo.", penalty: "3 tragos largos." },
+        { text: "La persona de tu izquierda te guía la mano hasta donde ella quiera del brazo, hombro o cintura por 10 segundos.", penalty: "2 tragos." },
+        { text: "Duelo de seducción: tenés 10 segundos para convencer a alguien de la mesa de que te dé un beso.", penalty: "3 tragos si no lo lográs." },
+        { text: "Elegí a alguien para darle tres besos seguidos: uno en la frente, uno en la mejilla y uno en el cuello.", penalty: "3 tragos largos." },
+        { text: "Confesá si alguna vez tuviste ganas de besar a alguien que está hoy en esta mesa.", penalty: "3 tragos largos." },
+        { text: "Dejá que el grupo elija qué prenda te tenés que sacar o desabrochar durante una ronda.", penalty: "3 tragos." },
+        { text: "Terminá el turno dándole un beso en la mano o en el cuello a la persona que vos elijas de la ronda.", penalty: "2 tragos." },
+        { text: "Ronda final +18: todos los que quieran se dan un pico grupal o brindan sacándose una prenda.", penalty: "Fondo blanco de lo que quede en la lata." }
       ]
     };
 
     // -----------------------------------------------------------------------
-    // 6. BASE DE DATOS DE EXCUSAS EXPRESS (24 EXCUSAS POR CATEGORÍA)
+    // 6. BASE DE DATOS DE EXCUSAS EXPRESS (24 EXCUSAS EN TOTAL: 6 POR CATEGORÍA)
     // -----------------------------------------------------------------------
     const EXCUSES_DB = {
       irse: [
@@ -1391,6 +1466,18 @@
     }
 
     function navigateTo(viewId) {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        const sb = document.getElementById('timerStartBtn');
+        if (sb) sb.textContent = 'CONTINUAR';
+      }
+      if (typeof bastaTimer !== 'undefined' && bastaTimer) {
+        clearInterval(bastaTimer);
+        bastaTimer = null;
+        const bb = document.getElementById('bastaTimerBtn');
+        if (bb) bb.textContent = 'CONTINUAR';
+      }
       currentView = viewId;
       toggleMenu(true);
 
@@ -1973,6 +2060,16 @@
     // UTILIDADES GENERALES (PORTAPAPELES, TOAST, ESCAPE HTML)
     // -----------------------------------------------------------------------
     function copyTextFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Copiado al portapapeles');
+        }).catch(() => legacyCopy(text));
+      } else {
+        legacyCopy(text);
+      }
+    }
+
+    function legacyCopy(text) {
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
@@ -2204,8 +2301,298 @@
       requestAnimationFrame(frame);
     }
 
+
+    // -----------------------------------------------------------------------
+    // SECCIÓN 6: ÁLBUM DE LA PREVIA (MARCO 9410 + INDEXEDDB SIN VENCIMIENTO)
+    // -----------------------------------------------------------------------
+    const IDB_NAME = '9410_previa_db';
+    const IDB_STORE = 'photos';
+    const LEGACY_ALBUM_KEY = '9410_previa_album_v1';
+    let currentPreviaImg = null;
+    let currentPreviaDateStr = '';
+    let idbInstance = null;
+
+    function openAlbumDB() {
+      return new Promise((resolve, reject) => {
+        if (idbInstance) return resolve(idbInstance);
+        if (!('indexedDB' in window)) return reject(new Error('no-idb'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => {
+          idbInstance = e.target.result;
+          resolve(idbInstance);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function migrateLegacyAlbumIfAny() {
+      try {
+        const raw = localStorage.getItem(LEGACY_ALBUM_KEY);
+        if (!raw) return;
+        const items = JSON.parse(raw);
+        if (!Array.isArray(items) || items.length === 0) return;
+        const db = await openAlbumDB();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        const store = tx.objectStore(IDB_STORE);
+        for (const it of items) {
+          if (it && it.blob) {
+            store.put({ id: it.id || Date.now() + Math.random(), createdAt: it.createdAt || Date.now(), dateStr: it.dateStr || '', blob: it.blob });
+          } else if (it && it.dataUrl) {
+            const res = await fetch(it.dataUrl);
+            const blob = await res.blob();
+            store.put({ id: it.id || Date.now() + Math.random(), createdAt: it.createdAt || Date.now(), dateStr: it.dateStr || '', blob });
+          }
+        }
+        await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        localStorage.removeItem(LEGACY_ALBUM_KEY);
+      } catch (_) {}
+    }
+
+    async function getAllAlbumPhotos() {
+      const db = await openAlbumDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const rows = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          resolve(rows);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function triggerPreviaCamera(facing) {
+      const input = document.getElementById('previaPhotoInput');
+      if (!input) return;
+      input.setAttribute('capture', facing || 'environment');
+      input.value = '';
+      input.click();
+    }
+
+    function formatPreviaDate(d) {
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm}/${yyyy} • ${hh}:${min} HS`;
+    }
+
+    function handlePreviaPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          currentPreviaImg = img;
+          currentPreviaDateStr = formatPreviaDate(new Date());
+          document.getElementById('previaPreviewWrapper').classList.remove('hidden');
+          redrawPreviaCanvas();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function redrawPreviaCanvas() {
+      if (!currentPreviaImg) return;
+      const canvas = document.getElementById('previaFrameCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const targetW = 900;
+      const targetH = 1125;
+      canvas.width = targetW;
+      canvas.height = targetH;
+
+      ctx.fillStyle = '#0A0A0A';
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      ctx.strokeStyle = '#262626';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 18, targetW - 36, targetH - 36);
+
+      ctx.fillStyle = '#121212';
+      ctx.fillRect(32, 32, targetW - 64, 110);
+
+      ctx.fillStyle = '#EAB308';
+      ctx.beginPath();
+      ctx.moveTo(68, 116);
+      ctx.lineTo(78, 62);
+      ctx.lineTo(90, 62);
+      ctx.lineTo(100, 116);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#0A0A0A';
+      ctx.fillRect(72, 82, 24, 10);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(76, 54, 16, 8);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 46px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('9410', 118, 96);
+
+      ctx.fillStyle = '#A3A3A3';
+      ctx.font = 'bold 18px "JetBrains Mono", monospace';
+      ctx.fillText('CERVEZA • USHUAIA', 118, 120);
+
+      ctx.fillStyle = '#EAB308';
+      ctx.font = 'bold 22px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('@9410Cerveza', targetW - 54, 96);
+
+      const photoX = 32;
+      const photoY = 156;
+      const photoW = targetW - 64;
+      const photoH = 790;
+
+      const imgRatio = currentPreviaImg.width / currentPreviaImg.height;
+      const boxRatio = photoW / photoH;
+      let sx = 0, sy = 0, sw = currentPreviaImg.width, sh = currentPreviaImg.height;
+      if (imgRatio > boxRatio) {
+        sw = currentPreviaImg.height * boxRatio;
+        sx = (currentPreviaImg.width - sw) / 2;
+      } else {
+        sh = currentPreviaImg.width / boxRatio;
+        sy = (currentPreviaImg.height - sh) / 2;
+      }
+      ctx.drawImage(currentPreviaImg, sx, sy, sw, sh, photoX, photoY, photoW, photoH);
+
+      ctx.strokeStyle = '#EAB308';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(photoX, photoY, photoW, photoH);
+
+      ctx.fillStyle = '#121212';
+      ctx.fillRect(32, 960, targetW - 64, 133);
+
+      const caption = (document.getElementById('previaCaptionInput')?.value || '').trim();
+      ctx.fillStyle = '#F5F5F5';
+      ctx.font = 'bold 26px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(caption || 'LA PREVIA OFICIAL DEL FIN DEL MUNDO', 54, 1012);
+
+      ctx.fillStyle = '#EAB308';
+      ctx.font = 'bold 20px "JetBrains Mono", monospace';
+      ctx.fillText(currentPreviaDateStr, 54, 1054);
+
+      ctx.fillStyle = '#737373';
+      ctx.font = 'bold 18px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('TIERRA DEL FUEGO', targetW - 54, 1054);
+    }
+
+    function savePreviaToLocalAlbum() {
+      if (!currentPreviaImg) return;
+      const canvas = document.getElementById('previaFrameCanvas');
+      canvas.toBlob(async (blob) => {
+        if (!blob) {
+          showToast('No se pudo procesar la imagen');
+          return;
+        }
+        try {
+          const db = await openAlbumDB();
+          const id = Date.now() + Math.floor(Math.random() * 1000);
+          const record = {
+            id,
+            createdAt: Date.now(),
+            dateStr: currentPreviaDateStr,
+            blob
+          };
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(record);
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+          await renderPreviaAlbum();
+          showToast('Guardada en el dispositivo (sin límite)');
+        } catch (e) {
+          showToast('Espacio del dispositivo lleno');
+        }
+      }, 'image/jpeg', 0.82);
+    }
+
+    function downloadPreviaPhoto() {
+      if (!currentPreviaImg) return;
+      const canvas = document.getElementById('previaFrameCanvas');
+      const link = document.createElement('a');
+      link.download = `9410-previa-${Date.now()}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.88);
+      link.click();
+      showToast('Descargada para IG / WhatsApp');
+    }
+
+    async function deleteAlbumPhoto(id) {
+      try {
+        const db = await openAlbumDB();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(id);
+        await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        await renderPreviaAlbum();
+        showToast('Foto eliminada');
+      } catch (_) {
+        showToast('No se pudo borrar');
+      }
+    }
+
+    async function clearLocalAlbum() {
+      try {
+        const db = await openAlbumDB();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).clear();
+        await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        await renderPreviaAlbum();
+        showToast('Álbum vaciado');
+      } catch (_) {
+        showToast('No se pudo vaciar');
+      }
+    }
+
+    let activeObjectUrls = [];
+    async function renderPreviaAlbum() {
+      const grid = document.getElementById('previaAlbumGrid');
+      const countEl = document.getElementById('albumCount');
+      if (!grid) return;
+      activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
+      activeObjectUrls = [];
+
+      let items = [];
+      try {
+        await migrateLegacyAlbumIfAny();
+        items = await getAllAlbumPhotos();
+      } catch (_) {
+        items = [];
+      }
+
+      if (countEl) countEl.textContent = items.length;
+      if (items.length === 0) {
+        grid.innerHTML = `<p class="col-span-2 text-xs text-neutral-500 italic">Todavía no hay fotos guardadas en este teléfono. Sacá la primera arriba.</p>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(it => {
+        const url = URL.createObjectURL(it.blob);
+        activeObjectUrls.push(url);
+        return `
+          <div class="bg-bg border border-borderSubtle rounded-xl overflow-hidden flex flex-col">
+            <img src="${url}" alt="Previa 9410" class="w-full aspect-[4/5] object-cover" />
+            <div class="p-2 flex items-center justify-between gap-1">
+              <a href="${url}" download="9410-${it.id}.jpg" class="font-mono text-[10px] uppercase text-amberBeer hover:underline">Bajar</a>
+              <button onclick="deleteAlbumPhoto(${it.id})" class="font-mono text-[10px] uppercase text-neutral-500 hover:text-alertRed">Borrar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // Inicialización al cargar la página
     window.addEventListener('DOMContentLoaded', () => {
+      renderPreviaAlbum();
       renderWelcome();
       renderQuote(QUOTES_DB[currentQuoteIndex]);
       renderGamesList('todos');
