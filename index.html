@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>9410 • CERVEZA • USHUAIA</title>
-  <meta name="description" content="La previa oficial de 9410 Cerveza Ushuaia. Sin anuncios, gratis y directo al grano." />
+  <meta name="description" content="La previa oficial de 9410 Cerveza Ushuaia." />
   <meta name="theme-color" content="#0A0A0A" />
   
   <!-- Tailwind CSS -->
@@ -129,7 +129,7 @@
         <button onclick="navigateTo('bienvenida')" data-nav="bienvenida" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
           <div>
             <div class="font-display font-bold text-sm tracking-wide">01. BIENVENIDA 9410</div>
-            <div class="text-xs text-neutral-400">Pausa inicial, frases y guía rápida</div>
+            <div class="text-xs text-neutral-400">Bienvenido al lado interactivo de 9410</div>
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
@@ -137,7 +137,7 @@
         <button onclick="navigateTo('juegos')" data-nav="juegos" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-left transition-colors hover:bg-white/5 text-neutral-300">
           <div>
             <div class="font-display font-bold text-sm tracking-wide">02. JUEGOS PARA TOMAR</div>
-            <div class="text-xs text-neutral-400">14 juegos explicados + Basta!, Quién Soy? y Ruleta</div>
+            <div class="text-xs text-neutral-400">14 juegos explicados, Basta!, Quién Soy? y Ruleta</div>
           </div>
           <span class="font-mono text-xs text-amberBeer">→</span>
         </button>
@@ -225,7 +225,7 @@
             onclick="nextWelcome()"
             class="col-span-2 py-3.5 px-4 rounded-xl bg-amberBeer hover:bg-amberBeerDark active:scale-[0.98] text-black font-display font-bold text-sm tracking-wider uppercase transition-all"
           >
-            Tirar Otra
+            Frases de la noche
           </button>
           <button 
             onclick="shareCurrentQuote()" 
@@ -246,7 +246,7 @@
           <div class="font-display font-bold text-sm text-white">Para tomar</div>
         </button>
         <button onclick="navigateTo('retos')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
-          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">200 CARTAS</div>
+          <div class="font-mono text-[10px] text-amberBeer uppercase mb-1">250 CARTAS</div>
           <div class="font-display font-bold text-sm text-white">Retos</div>
         </button>
         <button onclick="navigateTo('herramientas')" class="p-3.5 rounded-xl bg-surface border border-borderSubtle hover:border-neutral-600 text-left transition-all">
@@ -324,13 +324,13 @@
         <button onclick="setDareIntensity('Suave')" data-dintensity="Suave" class="dintensity-btn py-2.5 rounded-xl bg-white text-black font-mono text-xs font-bold uppercase transition-all">
           Suave
         </button>
-        <button onclick="setDareIntensity('Picante')" data-dintensity="Picante" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all">
+        <button onclick="setDareIntensity('Intermedio')" data-dintensity="Picante" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all">
           Picante
         </button>
         <button onclick="setDareIntensity('Absurdo')" data-dintensity="Absurdo" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-borderSubtle text-neutral-400 font-mono text-xs font-bold uppercase transition-all">
           Absurdo
         </button>
-        <button onclick="setDareIntensity('+18')" data-dintensity="+18" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-alertRed/40 text-alertRed font-mono text-xs font-bold uppercase transition-all">
+        <button onclick="setDareIntensity('Picante')" data-dintensity="+18" class="dintensity-btn py-2.5 rounded-xl bg-surface border border-alertRed/40 text-alertRed font-mono text-xs font-bold uppercase transition-all">
           +18
         </button>
       </div>
@@ -538,10 +538,10 @@
           <label class="block font-mono text-[11px] uppercase text-neutral-400">¿Para qué sorteamos?</label>
           <select id="dutySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-borderSubtle text-white font-mono text-xs uppercase focus:border-amberBeer focus:outline-none">
             <option value="abrir la próxima ronda de 9410">Abrir / servir la próxima ronda</option>
-            <option value="poner el próximo tema en el parlante">Elegir el próximo tema</option>
+            <option value="Encargado de la musica">Encargado de la musica</option>
             <option value="hacerse cargo de pedir la comida">Pedir la comida / juntar la plata</option>
             <option value="ir a buscar hielo o vasos">Ir a buscar hielo o vasos</option>
-            <option value="tomar un trago de honor ahora mismo">Tomar un trago de honor ahora</option>
+            <option value="Quien organiza la proxima previa">Quien organiza la proxima previa</option>
           </select>
           <div class="flex gap-2">
             <input id="customDutyInput" type="text" placeholder="O escribí tu propia tarea (ej. contar un chiste malo)" onkeydown="if(event.key==='Enter') addCustomDuty()" class="flex-1 px-3.5 py-2 rounded-xl bg-bg border border-borderSubtle text-white text-xs focus:border-amberBeer focus:outline-none" />
@@ -623,7 +623,7 @@
           <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberBeer">● REGLA DE RONDA</span>
           <button 
             onclick="drawRoundRule()" 
-            class="px-3 py-1.5 rounded-lg bg-bg hover:bg-surfaceHover active:scale-95 border border-borderSubtle font-mono text-xs font-bold uppercase tracking-wider text-white transition-all"
+            class="px-3 py-1.5 rounded-lg bg-amberBeer hover:bg-amberBeerDark active:scale-95 border border-borderSubtle font-mono text-xs font-bold uppercase tracking-wider text-black transition-all"
           >
             SORTEAR REGLA
           </button>
