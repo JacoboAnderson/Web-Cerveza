@@ -833,54 +833,54 @@
     // 1. BASE DE DATOS DE FRASES / ORÁCULO 9410 (48 FRASES ORIGINALES)
     // -----------------------------------------------------------------------
     const QUOTES_DB = [
-      { id: 1, cat: "Arranque", title: "PRIMERA LATA", body: "La primera 9410 no se toma por sed, se toma para avisarle al cerebro que terminó la jornada laboral." },
-      { id: 2, cat: "Arranque", title: "LEY DE LA PREVIA", body: "Nadie dice 'hoy salimos tranqui' y cumple. Es una frase protocolar para engañar a la conciencia." },
-      { id: 3, cat: "Arranque", title: "EL QUE TRAE HIELO", body: "El amigo que cae con hielo sin que se lo pidan tiene inmunidad diplomática durante toda la noche." },
-      { id: 4, cat: "Arranque", title: "SONIDO DE LATA", body: "Ese 'psssht' al abrir la primera lata arregla un porcentaje altísimo de los problemas de la semana." },
-      { id: 5, cat: "Arranque", title: "PUNTO DE ENCUENTRO", body: "Cuando alguien dice 'estoy saliendo', en realidad recién está buscando las llaves y poniéndose las zapatillas." },
-      { id: 6, cat: "Arranque", title: "LA PICADA INICIAL", body: "Regla básica de supervivencia: nunca subestimes el poder del maní antes de la segunda ronda." },
-      { id: 7, cat: "Arranque", title: "EL DJ DE LA PREVIA", body: "El que agarra primero el Bluetooth tiene el poder absoluto, pero al tercer tema lento pierde la concesión." },
-      { id: 8, cat: "Arranque", title: "BRINDIS DE APERTURA", body: "Por los que dijeron 'voy un ratito nomás' y van a terminar cerrando el lugar." },
-      { id: 9, cat: "Arranque", title: "TEMPERATURA PERFECTA", body: "Una cerveza fría en la mano es la prueba irrefutable de que todavía hay esperanza en la humanidad." },
-      { id: 10, cat: "Cierre", title: "CIERRE DE NOCHE", body: "A las tres de la mañana todos los planes parecen brillantes y todos los panchos parecen necesarios." },
-      { id: 11, cat: "Mitad de noche", title: "FILOSOFÍA DE BARRA", body: "Pasada la medianoche, cualquier grupo de amigos está capacitado para resolver la economía mundial en diez minutos." },
-      { id: 12, cat: "Mitad de noche", title: "EL HISTORIADOR", body: "En toda ronda hay un momento exacto en que alguien arranca con '¿te acordás en 2016 cuando...?'." },
-      { id: 13, cat: "Mitad de noche", title: "LA ÚLTIMA Y NOS VAMOS", body: "La frase 'tomamos una más y nos vamos' tiene exactamente la misma validez legal que los términos y condiciones." },
-      { id: 14, cat: "Mitad de noche", title: "VOLUMEN DE VOZ", body: "A mayor cantidad de rondas, menor es la distancia física entre dos personas y más alto hablan." },
-      { id: 15, cat: "Mitad de noche", title: "EL DESAPARECIDO", body: "Siempre hay uno que va al baño y vuelve veinte minutos después con tres amigos nuevos y una anécdota." },
-      { id: 16, cat: "Mitad de noche", title: "CONSEJO DE AMIGO", body: "Si tenés que preguntar '¿che, le mando mensaje?', la respuesta del Oráculo 9410 es siempre: guardá ese teléfono." },
-      { id: 17, cat: "Mitad de noche", title: "PROYECTO MILLONARIO", body: "El 90% de las pymes que se fundan mentalmente en una previa mueren al mediodía siguiente." },
-      { id: 18, cat: "Mitad de noche", title: "EL FOTÓGRAFO", body: "Saquen la foto grupal ahora, porque en una hora nadie va a salir mirando a la misma cámara." },
-      { id: 19, cat: "Mitad de noche", title: "SEGUNDA RONDA", body: "La segunda lata confirma que la noche arrancó en serio. La tercera ya es compromiso con la causa." },
-      { id: 20, cat: "Mitad de noche", title: "EL QUE SABE DE TODO", body: "Después de dos cervezas todos somos directores técnicos, sommeliers y expertos en geopolítica." },
-      { id: 21, cat: "Mitad de noche", title: "EFECTO PARLANTE", body: "Cuando suena un clásico de los 2000, nadie pregunta quién lo puso: se canta y se levanta el vaso." },
-      { id: 22, cat: "Cierre", title: "HORA DE LA VERDAD", body: "A las cuatro de la mañana no existe gente fea ni música mala, solo gente con sueño que no lo quiere admitir." },
-      { id: 23, cat: "Cierre", title: "LOGÍSTICA DE VUELTA", body: "Organizar cómo vuelve cada uno a su casa a las 4 AM requiere más ingeniería que mandar un cohete." },
-      { id: 24, cat: "Cierre", title: "EL VALIENTE", body: "Siempre queda uno que dice '¿y si seguimos en casa?' cuando el resto ya está buscando el abrigo." },
-      { id: 25, cat: "Cierre", title: "AGUA ESTRATÉGICA", body: "Tomarte un vaso de agua antes de dormir es el mejor regalo que tu yo de hoy le puede hacer a tu yo de mañana." },
-      { id: 26, cat: "Cierre", title: "EL MENSAJE DE AVISO", body: "Mandar 'llegué bien' al grupo es el sello oficial de una noche ejecutada con éxito." },
-      { id: 27, cat: "Cierre", title: "DESAYUNO DE CAMPEONES", body: "Si sobró pizza fría de anoche, hoy no se cocina: se celebra." },
-      { id: 28, cat: "Cierre", title: "SILENCIO DE DOMINGO", body: "El grupo de WhatsApp en silencio hasta las 2 de la tarde es señal de que la previa estuvo a la altura." },
-      { id: 29, cat: "Patagonia", title: "CÓDIGO POSTAL 9410", body: "En el fin del mundo el frío se combate con abrigo, buena compañía y una 9410 bien fría igual." },
-      { id: 30, cat: "Patagonia", title: "CLIMA FUEGUINO", body: "En Ushuaia podés salir con sol, brindar con viento de 80 km/h y volver con nieve en la misma noche." },
-      { id: 31, cat: "Patagonia", title: "PREVIA BAJO TECHO", body: "Cuando afuera chifla el viento del canal, la mejor excursión es del sillón a la heladera." },
-      { id: 32, cat: "Patagonia", title: "NOCHE ETERNA DE VERANO", body: "En diciembre te ponés a charlar con una birra y cuando mirás el reloj son las dos de la mañana y sigue claro." },
-      { id: 33, cat: "Patagonia", title: "INVIERNO AUSTRAL", body: "A las cinco de la tarde ya es de noche: técnicamente habilita arrancar la previa mucho antes." },
-      { id: 34, cat: "Patagonia", title: "ORGULLO DEL SUR", body: "De Ushuaia para el mundo. Si aguantás el viento de la costa, aguantás cualquier ronda." },
-      { id: 35, cat: "Patagonia", title: "PLAN DE FINDE", body: "No importa si es centro, Andorra o el Martial: donde se destapa una 9410, se arma punto de encuentro." },
-      { id: 36, cat: "Patagonia", title: "FRÍO NATURAL", body: "La única ventaja de vivir en el fin del mundo es que dejás las latas en el balcón y tenés heladera gratis." },
-      { id: 37, cat: "Arranque", title: "EL PUNTUAL", body: "Llegar puntual a una juntada es llegar quince minutos antes que el dueño de casa termine de ordenar." },
-      { id: 38, cat: "Mitad de noche", title: "DEBATE INÚTIL", body: "Si llevan veinte minutos discutiendo sobre una película que ninguno vio entera, es hora de brindar." },
-      { id: 39, cat: "Mitad de noche", title: "EL TRADUCTOR", body: "Todos tenemos un amigo que después de tres cervezas empieza a hablar en neutro o a imitar acentos." },
-      { id: 40, cat: "Cierre", title: "EL QUE SE QUEDA DORMIDO", body: "Dormirse en el sillón con la luz prendida te convierte automáticamente en patrimonio fotográfico del grupo." },
-      { id: 41, cat: "Arranque", title: "LA PRIMERA IMPRESIÓN", body: "No hay hielo que no se rompa con una buena charla y una cerveza bien servida." },
-      { id: 42, cat: "Mitad de noche", title: "PROMESAS DE GIMNASIO", body: "El lunes arrancamos todos a entrenar, hoy se entrena el codo." },
-      { id: 43, cat: "Cierre", title: "EL ÚLTIMO SORBO", body: "Ese último trago de la lata que quedó tibio es solo para los verdaderos soldados de la ronda." },
-      { id: 44, cat: "Patagonia", title: "RUTA 3 KM FIN", body: "Acá termina la ruta, pero recién empieza la noche." },
-      { id: 45, cat: "Arranque", title: "ETIQUETA DE MESA", body: "Regla de oro: nunca se deja una lata vacía dando vueltas si hay una llena esperando en la heladera." },
-      { id: 46, cat: "Mitad de noche", title: "CONFESIONES", body: "Lo que se dice en la ronda de 9410 queda bajo secreto de sumario hasta el próximo asado." },
-      { id: 47, cat: "Cierre", title: "CONDUCTOR DESIGNADO", body: "Aplauso de pie para el que hoy toma agua o gaseosa para llevar a todos sanos y salvos." },
-      { id: 48, cat: "Patagonia", title: "ESPÍRITU 9410", body: "Sin vueltas, sin humo y con humor: así se disfruta una buena cerveza en el sur." }
+      { id: 1, cat: "Arranque", title: "Primera lata", body: "La primera 9410 no se toma por sed, se toma para avisarle al cerebro que empezo la previa." },
+      { id: 2, cat: "Arranque", title: "Ley de la previa", body: "Nadie dice 'hoy salimos tranqui' y cumple. Es una frase protocolar para engañar a la conciencia." },
+      { id: 3, cat: "Arranque", title: "El que trae hielo", body: "El amigo que cae con hielo sin que se lo pidan tiene inmunidad diplomática durante toda la noche." },
+      { id: 4, cat: "Arranque", title: "Sonido de lata", body: "Ese 'psssht' al abrir la primera lata arregla un porcentaje altísimo de los problemas de la semana." },
+      { id: 5, cat: "Arranque", title: "Punto de encuentro", body: "Cuando alguien dice 'estoy saliendo', en realidad recién está buscando las llaves y poniéndose las zapatillas." },
+      { id: 6, cat: "Arranque", title: "La picada inicial", body: "Regla básica de supervivencia: nunca subestimes el poder del maní antes de la segunda ronda." },
+      { id: 7, cat: "Arranque", title: "El DJ de la previa", body: "El que agarra primero el Bluetooth tiene el poder absoluto, pero al tercer tema lento pierde la concesión." },
+      { id: 8, cat: "Arranque", title: "Brindis de apertura", body: "Por los que dijeron 'voy un ratito nomás' y van a terminar cerrando el lugar." },
+      { id: 9, cat: "Arranque", title: "Temperatura perfecta", body: "Una cerveza fría en la mano es la prueba irrefutable de que todavía hay esperanza en la humanidad." },
+      { id: 10, cat: "Cierre", title: "Cierre de noche", body: "A las tres de la mañana todos los planes parecen brillantes y todos los panchos parecen necesarios." },
+      { id: 11, cat: "Mitad de noche", title: "Filosofía de barra", body: "Pasada la medianoche, cualquier grupo de amigos está capacitado para resolver la economía mundial en diez minutos." },
+      { id: 12, cat: "Mitad de noche", title: "El historiador", body: "En toda ronda hay un momento exacto en que alguien arranca con '¿te acordás en 2016 cuando...?'." },
+      { id: 13, cat: "Mitad de noche", title: "La última y nos vamos", body: "La frase 'tomamos una más y nos vamos' tiene exactamente la misma validez legal que los términos y condiciones." },
+      { id: 14, cat: "Mitad de noche", title: "Volumen de voz", body: "A mayor cantidad de rondas, menor es la distancia física entre dos personas y más alto hablan." },
+      { id: 15, cat: "Mitad de noche", title: "El desaparecido", body: "Siempre hay uno que va al baño y vuelve veinte minutos después con tres amigos nuevos y una anécdota." },
+      { id: 16, cat: "Mitad de noche", title: "Consejo de amigo", body: "Si tenés que preguntar '¿che, le mando mensaje?', la respuesta del Oráculo 9410 es siempre: guardá ese teléfono." },
+      { id: 17, cat: "Mitad de noche", title: "Proyecto millonario", body: "El 90% de las pymes que se fundan mentalmente en una previa mueren al mediodía siguiente." },
+      { id: 18, cat: "Mitad de noche", title: "El fotógrafo", body: "Saquen la foto grupal ahora, porque en una hora nadie va a salir mirando a la misma cámara." },
+      { id: 19, cat: "Mitad de noche", title: "Segunda ronda", body: "La segunda lata confirma que la noche arrancó en serio. La tercera ya es compromiso con la causa." },
+      { id: 20, cat: "Mitad de noche", title: "El que sabe de todo", body: "Después de dos cervezas todos somos directores técnicos, cheff's y expertos en política." },
+      { id: 21, cat: "Mitad de noche", title: "Efecto parlante", body: "Cuando suena un clásico de los 2000, nadie pregunta quién lo puso: se canta y se levanta el vaso." },
+      { id: 22, cat: "Cierre", title: "Hora de la verdad", body: "A las cuatro de la mañana no existe gente fea ni música mala, solo gente con sueño que no lo quiere admitir." },
+      { id: 23, cat: "Cierre", title: "Logística de vuelta", body: "Organizar cómo vuelve cada uno a su casa a las 4 AM requiere más ingeniería que mandar un cohete." },
+      { id: 24, cat: "Cierre", title: "El valiente", body: "Siempre queda uno que dice '¿y si seguimos en casa?' cuando el resto ya está buscando la campera." },
+      { id: 25, cat: "Cierre", title: "Agua estratégica", body: "Tomarte un vaso de agua antes de dormir es el mejor regalo que tu yo de hoy le puede hacer a tu yo de mañana." },
+      { id: 26, cat: "Cierre", title: "El mensaje de aviso", body: "Mandar 'llegué bien' al grupo es el sello oficial de una noche ejecutada con éxito." },
+      { id: 27, cat: "Cierre", title: "Desayuno de campeones", body: "Si sobró pizza fría de anoche, hoy no se cocina: se celebra." },
+      { id: 28, cat: "Cierre", title: "Silencio de domingo", body: "El grupo de WhatsApp en silencio hasta las 2 de la tarde es señal de que la previa estuvo a la altura." },
+      { id: 29, cat: "Patagonia", title: "Código postal 9410", body: "En el fin del mundo el frío se combate con abrigo, buena compañía y una 9410 bien igual de fría." },
+      { id: 30, cat: "Patagonia", title: "Clima fueguino", body: "En Ushuaia podés salir con sol, brindar con viento de 80 km/h y volver con nieve en la misma noche." },
+      { id: 31, cat: "Patagonia", title: "Previa bajo techo", body: "Cuando afuera chifla el viento del canal, la mejor excursión es del sillón a la heladera." },
+      { id: 32, cat: "Patagonia", title: "Noche eterna de verano", body: "En diciembre te ponés a charlar con una birra y cuando mirás el reloj son las dos de la mañana y sigue claro." },
+      { id: 33, cat: "Patagonia", title: "Invierno austral", body: "A las cinco de la tarde ya es de noche: técnicamente habilita arrancar la previa mucho antes." },
+      { id: 34, cat: "Patagonia", title: "Orgullo del sur", body: "De Ushuaia para el mundo. Si aguantás el viento de la costa, aguantás cualquier ronda." },
+      { id: 35, cat: "Patagonia", title: "Plan de finde", body: "No importa si es centro, Andorra o el Martial: donde se destapa una 9410, se arma punto de encuentro." },
+      { id: 36, cat: "Patagonia", title: "Frío natural", body: "La única ventaja de vivir en el fin del mundo es que dejás las latas afuera y tenés heladera gratis." },
+      { id: 37, cat: "Arranque", title: "El puntual", body: "Llegar puntual a una juntada es llegar quince minutos antes que el dueño de casa termine de ordenar." },
+      { id: 38, cat: "Mitad de noche", title: "Debate inútil", body: "Si llevan veinte minutos debatiendo y ninguno tiene razon, es hora de brindar." },
+      { id: 39, cat: "Mitad de noche", title: "El traductor", body: "Todos tenemos un amigo que después de tres cervezas empieza a hablar en neutro o a imitar acentos." },
+      { id: 40, cat: "Cierre", title: "El que se queda dormido", body: "Dormirse en el sillón con la luz prendida te convierte automáticamente en patrimonio fotográfico del grupo." },
+      { id: 41, cat: "Arranque", title: "La primera impresión", body: "No hay hielo que no se rompa con una buena charla y una cerveza bien servida." },
+      { id: 42, cat: "Mitad de noche", title: "Promesas de gimnasio", body: "El lunes arrancamos todos a entrenar, hoy se entrena el codo." },
+      { id: 43, cat: "Cierre", title: "El último sorbo", body: "Ese último trago de la lata que quedó tibio es solo para los valientes de la ronda." },
+      { id: 44, cat: "Patagonia", title: "Ruta 3 km fin", body: "Acá termina la ruta, pero recién empieza la noche." },
+      { id: 45, cat: "Arranque", title: "Etiqueta de mesa", body: "Regla de oro: nunca se deja una lata vacía dando vueltas si hay una llena esperando en la heladera." },
+      { id: 46, cat: "Mitad de noche", title: "Confesiones", body: "Lo que se dice en la ronda de 9410 queda bajo secreto de sumario hasta el próximo asado." },
+      { id: 47, cat: "Cierre", title: "Conductor designado", body: "Aplauso de pie para el que hoy toma agua o gaseosa para llevar a todos sanos y salvos." },
+      { id: 48, cat: "Patagonia", title: "Espíritu 9410", body: "Sin vueltas y con humor: así se disfruta una buena cerveza en el sur." }
     ];
 
     // -----------------------------------------------------------------------
@@ -923,7 +923,7 @@
       "Tranquilo. Respirá hondo, mirá alrededor y confirmá que nadie esté mandando un mensaje del que se va a arrepentir.",
       "Este botón es decorativo para gente ansiosa. Ya cumpliste tu cuota de curiosidad por hoy.",
       "Emergencia detectada: nivel de charla filosófica peligrosamente alto. Se recomienda brindar urgente.",
-      "No pasa nada grave, pero ya que tocaste acá, te toca contar una anécdota corta.",
+      "No pasa nada grave, pero ya que tocaste acá, te toca contar una anécdota graciosa.",
       "El protocolo de emergencia de Ushuaia sugiere ponerse campera si salís afuera y pedir comida si tenés hambre.",
       "¿De verdad pensaste que iba a pasar algo? Seguí disfrutando la juntada.",
       "Aviso del sistema: el botón rojo siempre tienta, pero la respuesta sigue siendo que tomes un sorbo.",
@@ -949,7 +949,7 @@
         name: "Verdad o Trago",
         players: "2 a 12 jugadores",
         tags: ["pareja", "grupo", "sin-elementos"],
-        how: "Un jugador le hace una pregunta directa e incómoda a otro. El interpelado tiene dos caminos: responder con total honestidad o tomar dos tragos largos sin dar explicaciones.",
+        how: "Un jugador le hace una pregunta directa e incómoda a otro. El interrogado tiene dos caminos: responder con total honestidad o tomar dos tragos largos sin dar explicaciones.",
         penalty: "2 tragos largos si elegís el silencio.",
         verdict: "Veredicto 9410: Ideal para medir cuánto vale la dignidad de tus amigos frente a dos sorbos de cerveza."
       },
@@ -1036,10 +1036,10 @@
       },
       {
         id: "basta",
-        name: "Basta! Express (15s)",
+        name: "Basta! Express",
         players: "2 a 15 jugadores",
         tags: ["pareja", "grupo", "sin-elementos"],
-        how: "Letra + categoría con reloj de 15 segundos.",
+        how: "Letra + categoría. En ronda, cada uno dice una palabra de la categoria que comience con la letra indicada sin repetir ni demorar más de 10 segundos.",
         penalty: "1 trago si te quedás en blanco o repetís.",
         verdict: "Veredicto 9410: Reflejos bajo presión."
       },
@@ -1048,18 +1048,18 @@
         name: "¿Quién Soy?",
         players: "3 a 15 jugadores",
         tags: ["grupo", "sin-elementos"],
-        how: "Mostrale la palabra solo al que adivina; el resto responde Sí o No hasta 20 preguntas.",
+        how: "Todos miran la palabra menos el que adivina; el resto solo responde Sí o No hasta 20 preguntas.",
         penalty: "2 tragos si no adivina.",
-        verdict: "Veredicto 9410: Clásico fueguino."
+        verdict: "Veredicto 9410: Despues de las 3 AM y varias latas, es dificil saber quien sos."
       },
       {
         id: "ruleta9410",
         name: "Ruleta 9410",
         players: "2 a 15 jugadores",
         tags: ["pareja", "grupo", "sin-elementos"],
-        how: "Girás el faro sin puntos y cumplís lo que marque.",
+        how: "Girás el faro y cumplís lo que marque.",
         penalty: "Según casillero.",
-        verdict: "Veredicto 9410: Azar de mesa."
+        verdict: "Veredicto 9410: Estas listo/a para pagar lo que te toque?."
       }
     ];
 
@@ -1071,8 +1071,8 @@
         "Yo nunca me dormí en una juntada y me desperté cuando ya no quedaba nadie.",
         "Yo nunca fingí que conocía una canción para no quedar afuera del momento.",
         "Yo nunca revisé el celular de alguien con el permiso moral de la curiosidad.",
-        "Yo nunca pedí comida a las 4 de la mañana y me dormí antes de que llegue el delivery.",
-        "Yo nunca inventé una excusa médica o familiar para no ir a un cumpleaños."
+        "Yo nunca pedí comida y me dormí antes de que llegue el delivery.",
+        "Yo nunca inventé una excusa médica o familiar para no ir a un compromiso."
       ],
       verdad: [
         "¿Quién de esta mesa es el que peor maneja las situaciones después de tres cervezas?",
@@ -1091,8 +1091,7 @@
         "Lugares o barrios de Ushuaia / Tierra del Fuego",
         "Comidas ideales para bajar el bajón de madrugada",
         "Películas que todo el mundo vio al menos dos veces",
-        "Cosas que hacés cuando te quedás sin batería en la calle"
-      ]
+              ]
     };
 
     // -----------------------------------------------------------------------
@@ -1692,7 +1691,7 @@
               <span id="whoCat" class="px-2.5 py-1 rounded bg-amberBeer/15 border border-amberBeer/40 text-amberBeer font-mono text-[10px] font-bold uppercase">COMIDA FUEGUINA</span>
             </div>
             <p class="text-xs text-neutral-300 leading-relaxed">
-              Mostrale la palabra solo al que adivina. El resto pregunta por sí o por no: <em class="text-neutral-400">"¿Es comida? ¿Es blanco? ¿Es un superhéroe?"</em>
+              Todos miran la palabra menos el que adivina; el resto solo responde Sí o No: <em class="text-neutral-400">"¿Es comida? ¿Es blanco? ¿Es un superhéroe?"</em>
             </p>
             <div class="bg-bg border border-borderSubtle rounded-xl p-5 text-center">
               <div class="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-1">PALABRA SECRETA</div>
